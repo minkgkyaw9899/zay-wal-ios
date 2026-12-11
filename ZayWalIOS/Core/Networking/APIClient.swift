@@ -26,7 +26,7 @@ nonisolated struct APIClient: Sendable {
     ) async throws -> Response {
         let data = try await perform(path, body: body, accessToken: accessToken)
         do {
-            return try JSONDecoder().decode(Response.self, from: data)
+            return try JSONDecoder().decode(SuccessEnvelope<Response>.self, from: data).data
         } catch {
             throw AuthError.server
         }
@@ -64,15 +64,31 @@ nonisolated struct APIClient: Sendable {
         return data
     }
 
-    private struct ErrorBody: Decodable {
-        let code: String
-        let retryAfter: Int?
-        let attemptsLeft: Int?
+    /// Success envelope from `zaywal-docs/api/CONVENTIONS.md`: `{ success, data, meta }`.
+    private struct SuccessEnvelope<Payload: Decodable>: Decodable {
+        let data: Payload
+    }
+
+    /// Error envelope: `{ success: false, error: { code, message, details? }, meta }`.
+    /// Clients switch on `code` and show their own localized text, never `message`.
+    private struct ErrorEnvelope: Decodable {
+        struct Detail: Decodable {
+            let code: String
+            let details: Details?
+        }
+        struct Details: Decodable {
+            let retryAfter: Int?
+            let attemptsLeft: Int?
+        }
+        let error: Detail
     }
 
     private static func error(from data: Data, status: Int) -> AuthError {
-        if let body = try? JSONDecoder().decode(ErrorBody.self, from: data) {
-            return AuthError(code: body.code, retryAfter: body.retryAfter, attemptsLeft: body.attemptsLeft)
+        if let body = try? JSONDecoder().decode(ErrorEnvelope.self, from: data) {
+            return AuthError(
+                code: body.error.code,
+                retryAfter: body.error.details?.retryAfter,
+                attemptsLeft: body.error.details?.attemptsLeft)
         }
         return status == 401 ? .sessionExpired : .server
     }

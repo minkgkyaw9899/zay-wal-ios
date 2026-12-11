@@ -15,7 +15,7 @@ nonisolated enum AuthError: Error, Equatable, Sendable {
     case server
     case notConfigured
 
-    /// Builds an error from the server's `{ code, retryAfter?, attemptsLeft? }` body.
+    /// Builds an error from the server's error envelope (`error.code`, `error.details`).
     init(code: String, retryAfter: Int?, attemptsLeft: Int?) {
         switch code {
         case "otp_expired": self = .otpExpired
@@ -25,6 +25,7 @@ nonisolated enum AuthError: Error, Equatable, Sendable {
         case "invalid_credentials": self = .invalidCredentials
         case "weak_password": self = .weakPassword
         case "validation_failed": self = .validationFailed
+        case "token_invalid", "token_expired": self = .sessionExpired
         default: self = .server
         }
     }
