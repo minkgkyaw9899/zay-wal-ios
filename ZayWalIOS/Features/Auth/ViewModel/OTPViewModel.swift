@@ -27,6 +27,8 @@ final class OTPViewModel {
         self.resend = resend
     }
 
+    func endRateLimit() { if error?.isRateLimited == true { error = nil } }
+
     func isExpired(at date: Date) -> Bool { date >= expiresAt }
     func canResend(at date: Date) -> Bool { date >= resendAt && !isResending }
 

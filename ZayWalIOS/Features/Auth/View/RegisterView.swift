@@ -55,7 +55,7 @@ struct RegisterView: View {
             PrimaryButton(title: "Send code", isLoading: model.isLoading) {
                 Task { await model.sendCode() }
             }
-            .disabled(!model.canSendCode)
+            .disabled(!model.canSendCode || model.isRateLimited)
         }
     }
 
@@ -85,14 +85,14 @@ struct RegisterView: View {
             PrimaryButton(title: "Create account", isLoading: model.isLoading) {
                 Task { await model.complete() }
             }
-            .disabled(!model.canComplete)
+            .disabled(!model.canComplete || model.isRateLimited)
         }
     }
 
     @ViewBuilder
     private var errorBanner: some View {
         if let error = model.error {
-            StatusBanner(kind: .error, message: error.message)
+            ErrorBanner(error: error, onRateLimitEnd: model.endRateLimit)
         }
     }
 }

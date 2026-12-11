@@ -58,6 +58,13 @@ final class RegisterViewModel {
         }
     }
 
+    var isRateLimited: Bool { error?.isRateLimited == true }
+
+    /// Typing must not clear a rate limit, only the countdown ending does.
+    func clearError() { if !isRateLimited { error = nil } }
+
+    func endRateLimit() { if isRateLimited { error = nil } }
+
     /// Back from the code step, so the user can fix a mistyped email.
     func editEmail() {
         otp = nil
@@ -76,7 +83,7 @@ final class RegisterViewModel {
             error = nil
         } catch let failure as AuthError {
             error = failure
-            if failure == .validationFailed || failure == .sessionExpired { editEmail() }
+            if failure == .sessionExpired { editEmail() }
         } catch {
             self.error = .server
         }

@@ -31,10 +31,10 @@ nonisolated struct VerificationToken: Codable, Equatable, Sendable {
 }
 
 nonisolated enum Email {
-    /// Light client check only. The server is the authority.
+    /// Light client check only. The server is the authority (plain ASCII, at most 254 characters).
     static func isValid(_ value: String) -> Bool {
         let parts = value.split(separator: "@", omittingEmptySubsequences: false)
-        guard parts.count == 2, !parts[0].isEmpty, parts[1].contains("."),
+        guard value.utf8.count <= 254, value.allSatisfy(\.isASCII), parts.count == 2, !parts[0].isEmpty, parts[1].contains("."),
               !parts[1].hasPrefix("."), !parts[1].hasSuffix("."),
               !value.contains(" ") else { return false }
         return true
@@ -47,8 +47,10 @@ nonisolated enum Email {
 
 nonisolated enum Password {
     static let minimumLength = 8
+    /// Server limit is 128 bytes, so a very long passphrase is stopped here.
+    static let maximumBytes = 128
 
     static func isValid(_ value: String) -> Bool {
-        value.count >= minimumLength
+        value.count >= minimumLength && value.utf8.count <= maximumBytes
     }
 }

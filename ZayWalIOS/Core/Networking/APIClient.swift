@@ -5,18 +5,25 @@ import Foundation
 nonisolated struct APIClient: Sendable {
     let baseURL: URL
     private let session: URLSession
+    /// App language code (`my`, `en`, `vi`) sent as `Accept-Language` for the OTP email.
+    private let languageCode: @Sendable () -> String
 
     /// Reads the base URL from the app configuration. Returns nil when it is
     /// missing or not https, so the app falls back to the fake repository.
     static func fromConfiguration(bundle: Bundle = .main) -> APIClient? {
         guard let raw = bundle.object(forInfoDictionaryKey: "ZAYWAL_API_BASE_URL") as? String,
-              let url = URL(string: raw), url.scheme == "https" else { return nil }
-        return APIClient(baseURL: url)
+              let url = URL(string: raw), url.scheme == "https", url.host() != nil else { return nil }
+        return APIClient(baseURL: url, languageCode: { LanguageStore.currentCode() })
     }
 
-    init(baseURL: URL, session: URLSession = .shared) {
+    init(
+        baseURL: URL,
+        session: URLSession = .shared,
+        languageCode: @escaping @Sendable () -> String = { "en" }
+    ) {
         self.baseURL = baseURL
         self.session = session
+        self.languageCode = languageCode
     }
 
     func send<Response: Decodable>(
@@ -28,7 +35,8 @@ nonisolated struct APIClient: Sendable {
         do {
             return try JSONDecoder().decode(SuccessEnvelope<Response>.self, from: data).data
         } catch {
-            throw AuthError.server
+            // A 2xx that is not the envelope (proxy page, captive portal) is a network problem.
+            throw AuthError.network
         }
     }
 
@@ -37,14 +45,19 @@ nonisolated struct APIClient: Sendable {
         body: some Encodable,
         accessToken: String? = nil
     ) async throws {
-        _ = try await perform(path, body: body, accessToken: accessToken)
+        let data = try await perform(path, body: body, accessToken: accessToken)
+        guard (try? JSONDecoder().decode(SuccessEnvelope<Ignored>.self, from: data)) != nil else {
+            throw AuthError.network
+        }
     }
 
     private func perform(_ path: String, body: some Encodable, accessToken: String?) async throws -> Data {
         var request = URLRequest(url: baseURL.appending(path: path))
         request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.timeoutInterval = 20
+        request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue(languageCode(), forHTTPHeaderField: "Accept-Language")
         if let accessToken {
             request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
         }
@@ -57,9 +70,9 @@ nonisolated struct APIClient: Sendable {
         } catch {
             throw AuthError.network
         }
-        guard let http = response as? HTTPURLResponse else { throw AuthError.server }
+        guard let http = response as? HTTPURLResponse else { throw AuthError.network }
         guard (200..<300).contains(http.statusCode) else {
-            throw Self.error(from: data, status: http.statusCode)
+            throw Self.error(from: data)
         }
         return data
     }
@@ -68,6 +81,9 @@ nonisolated struct APIClient: Sendable {
     private struct SuccessEnvelope<Payload: Decodable>: Decodable {
         let data: Payload
     }
+
+    /// Payload we do not read (for example `{}` after logout).
+    private struct Ignored: Decodable {}
 
     /// Error envelope: `{ success: false, error: { code, message, details? }, meta }`.
     /// Clients switch on `code` and show their own localized text, never `message`.
@@ -83,13 +99,14 @@ nonisolated struct APIClient: Sendable {
         let error: Detail
     }
 
-    private static func error(from data: Data, status: Int) -> AuthError {
+    private static func error(from data: Data) -> AuthError {
         if let body = try? JSONDecoder().decode(ErrorEnvelope.self, from: data) {
             return AuthError(
                 code: body.error.code,
                 retryAfter: body.error.details?.retryAfter,
                 attemptsLeft: body.error.details?.attemptsLeft)
         }
-        return status == 401 ? .sessionExpired : .server
+        // Not the envelope (proxy page, captive portal, TLS middlebox): treat as a network error.
+        return .network
     }
 }

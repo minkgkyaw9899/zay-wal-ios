@@ -277,17 +277,6 @@
         }
       }
     },
-    "Choose a new password": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "စကားဝှက်အသစ် ရွေးပါ"
-          }
-        }
-      }
-    },
     "Change password": {
       "extractionState": "manual",
       "localizations": {
@@ -581,6 +570,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "ဝင်ရောက်ထားပါသည်။"
+          }
+        }
+      }
+    },
+    "Too many tries. Try again in %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကြိမ်များလွန်းနေပါသည်။ %@ အကြာတွင် ထပ်စမ်းကြည့်ပါ။"
+          }
+        }
+      }
+    },
+    "An account with this email already exists. Go back and log in instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအီးမေးလ်ဖြင့် အကောင့်ရှိပြီးဖြစ်ပါသည်။ နောက်သို့ပြန်သွားပြီး အကောင့်ဝင်ပါ။"
+          }
+        }
+      }
+    },
+    "The service is busy right now. Try again later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဝန်ဆောင်မှု လောလောဆယ် အလုပ်များနေပါသည်။ နောက်မှ ထပ်စမ်းကြည့်ပါ။"
           }
         }
       }

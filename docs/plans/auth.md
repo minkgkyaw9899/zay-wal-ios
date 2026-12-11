@@ -98,3 +98,12 @@ Apple or Google sign-in, biometric unlock, account deletion (BUSINESS_LOGIC 4, l
 - **Shared with Android:** `../zaywal-docs/design/DESIGN_SYSTEM.md` and `tokens.json` (uncommitted until reviewed).
 - **UI review fixes applied:** VoiceOver access to the code field, announced banners, locale-aware countdown, wrapping code boxes at accessibility sizes, tint token, keyboard handling.
 - **Verified in simulator** (idb, fake repository, fake emails): register, wrong and expired OTP, resend cooldown, forgot password, login errors, relaunch persistence, Light and Dark, Burmese at the largest text size. **Not tested:** Reduce Transparency, Increase Contrast, Reduce Motion, landscape at the largest size. No automated tests exist for iOS (decided).
+
+## Update 2026-12-11 (bind to the real server)
+Docs: `api/CONVENTIONS.md` 0.2 and `handoff/MOBILE_AUTH_API_INTEGRATION.md`.
+- Base URL from build settings: `Config/Info.plist` holds `ZAYWAL_API_BASE_URL = $(ZAYWAL_API_BASE_URL)`. Debug is `https://localhost:8443`, Release is empty, so Release fails fast. Clearing the Debug value falls back to the fake repository. No ATS exception. Dev CA is trusted per simulator with `xcrun simctl keychain booted add-root-cert`.
+- `APIClient`: `Content-Type` with charset, `Accept-Language` from the app language, 20 s timeout, any non-envelope reply is a network error.
+- New errors `conflict` and `unavailable`. `rate_limited` shows a live countdown (`ErrorBanner`), blocks the button until it ends, never retries by itself.
+- `SessionStore`: Keychain holds refresh token and user only (key `session.v2`), access token in memory, single-flight refresh, session kept on network, unavailable, server and rate-limit failures, cleared on `token_invalid` and `token_expired`.
+- Register and reset only restart the flow on an expired or used token, not on `validation_failed`.
+- Client limits: email ASCII and at most 254 characters, password at most 128 bytes.

@@ -31,13 +31,13 @@ struct LoginView: View {
                     SecureFieldRow(title: "Password", text: $model.password)
                 }
                 if let error = model.error {
-                    StatusBanner(kind: .error, message: error.message)
+                    ErrorBanner(error: error, onRateLimitEnd: model.endRateLimit)
                 }
                 VStack(spacing: Space.s) {
                     PrimaryButton(title: "Log in", isLoading: model.isLoading) {
                         Task { await model.login() }
                     }
-                    .disabled(!model.canSubmit)
+                    .disabled(!model.canSubmit || model.isRateLimited)
                     Button("Forgot password?", action: onForgotPassword)
                         .frame(minHeight: 44)
                 }

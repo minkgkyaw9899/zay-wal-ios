@@ -20,6 +20,10 @@ extension AuthError {
             "Password must be at least \(Password.minimumLength) characters."
         case .validationFailed:
             "Some details are not valid. Check them and try again."
+        case .conflict:
+            "An account with this email already exists. Go back and log in instead."
+        case .unavailable:
+            "The service is busy right now. Try again later."
         case .sessionExpired:
             "This step expired. Start again from your email."
         case .network:

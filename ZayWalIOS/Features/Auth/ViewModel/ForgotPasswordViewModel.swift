@@ -48,6 +48,13 @@ final class ForgotPasswordViewModel {
         }
     }
 
+    var isRateLimited: Bool { error?.isRateLimited == true }
+
+    /// Typing must not clear a rate limit, only the countdown ending does.
+    func clearError() { if !isRateLimited { error = nil } }
+
+    func endRateLimit() { if isRateLimited { error = nil } }
+
     func editEmail() {
         otp = nil
         error = nil
@@ -63,7 +70,7 @@ final class ForgotPasswordViewModel {
             onFinished()
         } catch let failure as AuthError {
             error = failure
-            if failure == .sessionExpired || failure == .validationFailed { editEmail() }
+            if failure == .sessionExpired { editEmail() }
         } catch {
             self.error = .server
         }

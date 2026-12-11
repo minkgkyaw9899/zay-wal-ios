@@ -55,7 +55,7 @@ struct ForgotPasswordView: View {
             PrimaryButton(title: "Send code", isLoading: model.isLoading) {
                 Task { await model.sendCode() }
             }
-            .disabled(!model.canSendCode)
+            .disabled(!model.canSendCode || model.isRateLimited)
         }
     }
 
@@ -83,14 +83,14 @@ struct ForgotPasswordView: View {
             PrimaryButton(title: "Change password", isLoading: model.isLoading) {
                 Task { await model.reset() }
             }
-            .disabled(!model.canReset)
+            .disabled(!model.canReset || model.isRateLimited)
         }
     }
 
     @ViewBuilder
     private var errorBanner: some View {
         if let error = model.error {
-            StatusBanner(kind: .error, message: error.message)
+            ErrorBanner(error: error, onRateLimitEnd: model.endRateLimit)
         }
     }
 }

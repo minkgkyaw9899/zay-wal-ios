@@ -42,7 +42,7 @@ struct OTPView: View {
 
             // After expiry only the expiry message matters, not an old wrong-code error.
             if let error = model.error, !expired || error == .otpExpired {
-                StatusBanner(kind: .error, message: error.message)
+                ErrorBanner(error: error, onRateLimitEnd: model.endRateLimit)
             }
 
             if expired {

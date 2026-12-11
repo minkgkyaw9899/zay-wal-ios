@@ -10,10 +10,17 @@ nonisolated enum AuthError: Error, Equatable, Sendable {
     case invalidCredentials
     case weakPassword
     case validationFailed
+    case conflict
+    case unavailable
     case sessionExpired
     case network
     case server
     case notConfigured
+
+    var isRateLimited: Bool {
+        if case .rateLimited = self { return true }
+        return false
+    }
 
     /// Builds an error from the server's error envelope (`error.code`, `error.details`).
     init(code: String, retryAfter: Int?, attemptsLeft: Int?) {
@@ -25,6 +32,8 @@ nonisolated enum AuthError: Error, Equatable, Sendable {
         case "invalid_credentials": self = .invalidCredentials
         case "weak_password": self = .weakPassword
         case "validation_failed": self = .validationFailed
+        case "conflict": self = .conflict
+        case "unavailable": self = .unavailable
         case "token_invalid", "token_expired": self = .sessionExpired
         default: self = .server
         }

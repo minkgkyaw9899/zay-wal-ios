@@ -17,7 +17,12 @@ final class LoginViewModel {
 
     var canSubmit: Bool { Email.isValid(Email.normalized(email)) && !password.isEmpty }
 
-    func clearError() { error = nil }
+    var isRateLimited: Bool { error?.isRateLimited == true }
+
+    /// Typing must not clear a rate limit, only the countdown ending does.
+    func clearError() { if !isRateLimited { error = nil } }
+
+    func endRateLimit() { if isRateLimited { error = nil } }
 
     /// After a password reset the old password is wrong, so start clean.
     func resetPassword() { password = ""; error = nil }
