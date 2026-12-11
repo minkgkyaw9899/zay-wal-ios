@@ -17,7 +17,9 @@ struct OTPField: View {
                 .opacity(0.011)
                 .accessibilityLabel(Text("Verification code"))
                 .onChange(of: code) { _, new in
-                    let digits = String(new.filter(\.isNumber).prefix(length))
+                    // Keep digits only (paste with spaces or dashes works). Digits from other
+                    // scripts, such as Burmese, become plain 0 to 9 because the server expects ASCII.
+                    let digits = String(new.compactMap { $0.wholeNumberValue.flatMap { (0...9).contains($0) ? Character(String($0)) : nil } }.prefix(length))
                     if digits != new { code = digits }
                 }
 

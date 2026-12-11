@@ -26,9 +26,9 @@ struct LoginView: View {
                     StatusBanner(kind: .success, message: notice)
                 }
                 VStack(alignment: .leading, spacing: Space.l) {
-                    TextFieldRow(title: "Email", text: $model.email,
+                    TextFieldRow(title: "Email", placeholder: "name@example.com", text: $model.email,
                                  contentType: .username, keyboard: .emailAddress)
-                    SecureFieldRow(title: "Password", text: $model.password)
+                    SecureFieldRow(title: "Password", placeholder: "Your password", text: $model.password)
                 }
                 if let error = model.error {
                     ErrorBanner(error: error, onRateLimitEnd: model.endRateLimit)

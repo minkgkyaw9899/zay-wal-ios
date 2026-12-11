@@ -3,6 +3,7 @@ import SwiftUI
 /// Labelled single-line input. The label sits above the field.
 struct TextFieldRow: View {
     let title: LocalizedStringKey
+    let placeholder: LocalizedStringKey
     @Binding var text: String
     var contentType: UITextContentType?
     var keyboard: UIKeyboardType = .default
@@ -17,7 +18,7 @@ struct TextFieldRow: View {
                 .font(.subheadline)
                 .foregroundStyle(Token.textSecondary)
                 .accessibilityHidden(true)
-            TextField(text: $text, prompt: Text(verbatim: "")) { Text(title) }
+            TextField(text: $text, prompt: Text(placeholder).foregroundStyle(Token.textSecondary)) { Text(title) }
                 .accessibilityLabel(Text(title))
                 .focused($isFocused)
                 .textContentType(contentType)

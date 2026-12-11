@@ -54,6 +54,7 @@ final class OTPViewModel {
         do {
             try await verify(code)
             error = nil
+            code = ""
         } catch let failure as AuthError {
             apply(failure)
             code = ""

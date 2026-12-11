@@ -46,7 +46,7 @@ struct ForgotPasswordView: View {
         VStack(alignment: .leading, spacing: Space.xl) {
             AuthHeader(title: "Forgot your password?",
                        subtitle: "Enter your email and we will send a code if there is an account for it.")
-            TextFieldRow(title: "Email", text: $model.email,
+            TextFieldRow(title: "Email", placeholder: "name@example.com", text: $model.email,
                          contentType: .emailAddress, keyboard: .emailAddress,
                          submitLabel: .send) {
                 Task { await model.sendCode() }
@@ -74,7 +74,7 @@ struct ForgotPasswordView: View {
         VStack(alignment: .leading, spacing: Space.xl) {
             AuthHeader(title: "Choose a new password")
             VStack(alignment: .leading, spacing: Space.s) {
-                SecureFieldRow(title: "New password", text: $model.newPassword, contentType: .newPassword)
+                SecureFieldRow(title: "New password", placeholder: "Choose a new password", text: $model.newPassword, contentType: .newPassword)
                 Text("Use at least \(Password.minimumLength) characters.")
                     .font(.footnote)
                     .foregroundStyle(Token.textSecondary)

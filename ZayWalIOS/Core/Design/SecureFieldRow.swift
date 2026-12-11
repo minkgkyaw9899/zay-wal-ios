@@ -3,10 +3,13 @@ import SwiftUI
 /// Labelled password input with a show/hide toggle.
 struct SecureFieldRow: View {
     let title: LocalizedStringKey
+    let placeholder: LocalizedStringKey
     @Binding var text: String
     var contentType: UITextContentType = .password
     @State private var isRevealed = false
     @FocusState private var isFocused: Bool
+
+    private var prompt: Text { Text(placeholder).foregroundStyle(Token.textSecondary) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
@@ -17,9 +20,9 @@ struct SecureFieldRow: View {
             HStack {
                 Group {
                     if isRevealed {
-                        TextField(text: $text, prompt: Text(verbatim: "")) { Text(title) }
+                        TextField(text: $text, prompt: prompt) { Text(title) }
                     } else {
-                        SecureField(text: $text, prompt: Text(verbatim: "")) { Text(title) }
+                        SecureField(text: $text, prompt: prompt) { Text(title) }
                     }
                 }
                 .accessibilityLabel(Text(title))

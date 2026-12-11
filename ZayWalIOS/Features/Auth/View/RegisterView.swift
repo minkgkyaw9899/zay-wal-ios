@@ -46,7 +46,7 @@ struct RegisterView: View {
         VStack(alignment: .leading, spacing: Space.xl) {
             AuthHeader(title: "What is your email?",
                        subtitle: "We will send a code to confirm it is yours.")
-            TextFieldRow(title: "Email", text: $model.email,
+            TextFieldRow(title: "Email", placeholder: "name@example.com", text: $model.email,
                          contentType: .emailAddress, keyboard: .emailAddress,
                          submitLabel: .send) {
                 Task { await model.sendCode() }
@@ -74,9 +74,9 @@ struct RegisterView: View {
         VStack(alignment: .leading, spacing: Space.xl) {
             AuthHeader(title: "Almost done")
             VStack(alignment: .leading, spacing: Space.l) {
-                TextFieldRow(title: "Your name", text: $model.displayName,
+                TextFieldRow(title: "Your name", placeholder: "How housemates see you", text: $model.displayName,
                              contentType: .name, capitalization: .words)
-                SecureFieldRow(title: "Password", text: $model.password, contentType: .newPassword)
+                SecureFieldRow(title: "Password", placeholder: "Create a password", text: $model.password, contentType: .newPassword)
                 Text("Use at least \(Password.minimumLength) characters.")
                     .font(.footnote)
                     .foregroundStyle(Token.textSecondary)

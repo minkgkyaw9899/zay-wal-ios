@@ -606,6 +606,50 @@
           }
         }
       }
+    },
+    "Your password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်စကားဝှက်"
+          }
+        }
+      }
+    },
+    "How housemates see you": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်သားများ သင့်ကို မြင်ရမည့်အမည်"
+          }
+        }
+      }
+    },
+    "Create a password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် ဖန်တီးပါ"
+          }
+        }
+      }
+    },
+    "Choose a new password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်အသစ် ရွေးပါ"
+          }
+        }
+      }
     }
   }
 }
