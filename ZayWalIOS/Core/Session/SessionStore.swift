@@ -70,6 +70,12 @@ final class SessionStore {
         return try await task.value
     }
 
+    /// Current access token, or nil right after an offline start (refresh first).
+    func currentAccessToken() -> String? { accessToken }
+
+    /// Ends the session on this device without calling the server (it already rejected us).
+    func endSession() { clear() }
+
     func signIn(_ session: AuthSession) {
         refreshToken = session.refreshToken
         accessToken = session.accessToken

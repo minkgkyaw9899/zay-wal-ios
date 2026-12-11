@@ -26,12 +26,23 @@ nonisolated struct APIClient: Sendable {
         self.languageCode = languageCode
     }
 
+    private enum Method: String { case get = "GET", post = "POST" }
+
+    /// Reads with no body (`GET`), for protected routes.
+    func get<Response: Decodable>(_ path: String, accessToken: String? = nil) async throws -> Response {
+        try decode(try await perform(path, method: .get, body: nil, accessToken: accessToken))
+    }
+
     func send<Response: Decodable>(
         _ path: String,
         body: some Encodable,
         accessToken: String? = nil
     ) async throws -> Response {
-        let data = try await perform(path, body: body, accessToken: accessToken)
+        let data = try await perform(path, method: .post, body: try JSONEncoder().encode(body), accessToken: accessToken)
+        return try decode(data)
+    }
+
+    private func decode<Response: Decodable>(_ data: Data) throws -> Response {
         do {
             return try JSONDecoder().decode(SuccessEnvelope<Response>.self, from: data).data
         } catch {
@@ -45,15 +56,15 @@ nonisolated struct APIClient: Sendable {
         body: some Encodable,
         accessToken: String? = nil
     ) async throws {
-        let data = try await perform(path, body: body, accessToken: accessToken)
+        let data = try await perform(path, method: .post, body: try JSONEncoder().encode(body), accessToken: accessToken)
         guard (try? JSONDecoder().decode(SuccessEnvelope<Ignored>.self, from: data)) != nil else {
             throw AuthError.network
         }
     }
 
-    private func perform(_ path: String, body: some Encodable, accessToken: String?) async throws -> Data {
+    private func perform(_ path: String, method: Method, body: Data?, accessToken: String?) async throws -> Data {
         var request = URLRequest(url: baseURL.appending(path: path))
-        request.httpMethod = "POST"
+        request.httpMethod = method.rawValue
         request.timeoutInterval = 20
         request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
@@ -61,7 +72,7 @@ nonisolated struct APIClient: Sendable {
         if let accessToken {
             request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
         }
-        request.httpBody = try JSONEncoder().encode(body)
+        request.httpBody = body
 
         let data: Data
         let response: URLResponse
@@ -72,7 +83,7 @@ nonisolated struct APIClient: Sendable {
         }
         guard let http = response as? HTTPURLResponse else { throw AuthError.network }
         guard (200..<300).contains(http.statusCode) else {
-            throw Self.error(from: data)
+            throw Self.error(from: data, status: http.statusCode)
         }
         return data
     }
@@ -99,12 +110,13 @@ nonisolated struct APIClient: Sendable {
         let error: Detail
     }
 
-    private static func error(from data: Data) -> AuthError {
+    private static func error(from data: Data, status: Int) -> AuthError {
         if let body = try? JSONDecoder().decode(ErrorEnvelope.self, from: data) {
             return AuthError(
                 code: body.error.code,
                 retryAfter: body.error.details?.retryAfter,
-                attemptsLeft: body.error.details?.attemptsLeft)
+                attemptsLeft: body.error.details?.attemptsLeft,
+                status: status)
         }
         // Not the envelope (proxy page, captive portal, TLS middlebox): treat as a network error.
         return .network
