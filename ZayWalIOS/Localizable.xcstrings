@@ -1,0 +1,589 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Log in": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကောင့်ဝင်ရန်"
+          }
+        }
+      }
+    },
+    "Create account": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကောင့်ဖွင့်ရန်"
+          }
+        }
+      }
+    },
+    "Email": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အီးမေးလ်"
+          }
+        }
+      }
+    },
+    "Password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်"
+          }
+        }
+      }
+    },
+    "Forgot password?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် မေ့နေပါသလား။"
+          }
+        }
+      }
+    },
+    "Your name": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အမည်"
+          }
+        }
+      }
+    },
+    "Language": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဘာသာစကား"
+          }
+        }
+      }
+    },
+    "New password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်အသစ်"
+          }
+        }
+      }
+    },
+    "Hide password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်ကို ဖျောက်ရန်"
+          }
+        }
+      }
+    },
+    "Show password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်ကို ပြရန်"
+          }
+        }
+      }
+    },
+    "Verification code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အတည်ပြုကုဒ်"
+          }
+        }
+      }
+    },
+    "Enter the code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ကို ထည့်ပါ"
+          }
+        }
+      }
+    },
+    "We sent a 6-digit code to %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ သို့ ဂဏန်း ၆ လုံးပါ ကုဒ်တစ်ခု ပို့ထားပါသည်။"
+          }
+        }
+      }
+    },
+    "Code expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် သက်တမ်းကုန်သွားပါပြီ"
+          }
+        }
+      }
+    },
+    "Code expires in %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် သက်တမ်းကုန်ရန် %@ ကျန်သည်"
+          }
+        }
+      }
+    },
+    "Send a new code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်အသစ် ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Resend code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ကို ပြန်ပို့ရန်"
+          }
+        }
+      }
+    },
+    "What is your email?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ် ဘာလဲ။"
+          }
+        }
+      }
+    },
+    "We will send a code to confirm it is yours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ်ဖြစ်ကြောင်း အတည်ပြုရန် ကုဒ်တစ်ခု ပို့ပေးပါမည်။"
+          }
+        }
+      }
+    },
+    "Send code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Use a different email": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအီးမေးလ် သုံးရန်"
+          }
+        }
+      }
+    },
+    "Almost done": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးခါနီးပါပြီ"
+          }
+        }
+      }
+    },
+    "Use at least %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အနည်းဆုံး စာလုံး %lld လုံး သုံးပါ။"
+          }
+        }
+      }
+    },
+    "Forgot your password?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် မေ့နေပါသလား။"
+          }
+        }
+      }
+    },
+    "Enter your email and we will send a code if there is an account for it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ်ကို ထည့်ပါ။ အကောင့်ရှိလျှင် ကုဒ်တစ်ခု ပို့ပေးပါမည်။"
+          }
+        }
+      }
+    },
+    "Choose a new password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်အသစ် ရွေးပါ"
+          }
+        }
+      }
+    },
+    "Change password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် ပြောင်းရန်"
+          }
+        }
+      }
+    },
+    "Password changed. Log in with your new password.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် ပြောင်းပြီးပါပြီ။ စကားဝှက်အသစ်ဖြင့် ဝင်ရောက်ပါ။"
+          }
+        }
+      }
+    },
+    "Log out": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထွက်ရန်"
+          }
+        }
+      }
+    },
+    "This code has expired. Send a new code to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤကုဒ် သက်တမ်းကုန်သွားပါပြီ။ ဆက်လုပ်ရန် ကုဒ်အသစ် ပို့ပါ။"
+          }
+        }
+      }
+    },
+    "That code is not right. Tries left: %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် မှားနေပါသည်။ ကျန်သည့်အကြိမ်ရေ - %lld"
+          }
+        }
+      }
+    },
+    "That code is not right. Check it and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် မှားနေပါသည်။ ပြန်စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "Too many wrong codes. Send a new code to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်မှားခြင်း များလွန်းပါသည်။ ဆက်လုပ်ရန် ကုဒ်အသစ် ပို့ပါ။"
+          }
+        }
+      }
+    },
+    "Too many tries. Wait a moment, then try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကြိုးစားမှု များလွန်းပါသည်။ ခဏစောင့်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "Email or password is not right. Check them, or reset your password.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အီးမေးလ် သို့မဟုတ် စကားဝှက် မမှန်ပါ။ ပြန်စစ်ပါ၊ သို့မဟုတ် စကားဝှက်ကို ပြန်သတ်မှတ်ပါ။"
+          }
+        }
+      }
+    },
+    "Password must be at least %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်သည် အနည်းဆုံး စာလုံး %lld လုံး ရှိရပါမည်။"
+          }
+        }
+      }
+    },
+    "Some details are not valid. Check them and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အချို့အချက်အလက်များ မမှန်ကန်ပါ။ ပြန်စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "This step expired. Start again from your email.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဆင့် သက်တမ်းကုန်သွားပါပြီ။ အီးမေးလ်မှ ပြန်စပါ။"
+          }
+        }
+      }
+    },
+    "No connection. Check your internet and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အင်တာနက် မရပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "Something went wrong on our side. Try again in a moment.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်တို့ဘက်တွင် အမှားတစ်ခု ဖြစ်နေပါသည်။ ခဏနေမှ ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "The app is not set up to reach the server.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အက်ပ်ကို ဆာဗာနှင့် ချိတ်ဆက်ရန် မသတ်မှတ်ရသေးပါ။"
+          }
+        }
+      }
+    },
+    "Resend code in %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ကို ပြန်ပို့ရန် %@ စောင့်ပါ"
+          }
+        }
+      }
+    },
+    "Error": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမှား"
+          }
+        }
+      }
+    },
+    "Success": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အောင်မြင်ပါသည်"
+          }
+        }
+      }
+    },
+    "Loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖွင့်နေသည်"
+          }
+        }
+      }
+    },
+    "Shared household costs, made clear.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အတူနေသူများ၏ ဘုံကုန်ကျစရိတ်၊ ရှင်းလင်းလွယ်ကူစွာ။"
+          }
+        }
+      }
+    },
+    "Everyone adds expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း ကုန်ကျစရိတ် ထည့်နိုင်သည်"
+          }
+        }
+      }
+    },
+    "Split fairly by days present": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရှိနေသည့်ရက်အလိုက် မျှတစွာ ခွဲဝေသည်"
+          }
+        }
+      }
+    },
+    "No money moves in the app": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အက်ပ်အတွင်း ငွေမလွှဲပါ"
+          }
+        }
+      }
+    },
+    "Welcome back": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြန်လည်ကြိုဆိုပါသည်"
+          }
+        }
+      }
+    },
+    "Log in with your email and password.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ်နှင့် စကားဝှက်ဖြင့် ဝင်ရောက်ပါ။"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဆင့် %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "You are signed in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဝင်ရောက်ထားပါသည်။"
+          }
+        }
+      }
+    }
+  }
+}
