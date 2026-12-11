@@ -4,5 +4,16 @@
 <dict>
 	<key>ZAYWAL_API_BASE_URL</key>
 	<string>$(ZAYWAL_API_BASE_URL)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>asia.invisigate.zaywal.invite</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>zaywal</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

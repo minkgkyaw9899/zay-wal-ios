@@ -1,14 +1,26 @@
 import SwiftUI
 
 @main struct MyApp: App {
-    @State private var session = SessionStore(repository: makeAuthRepository())
+    @State private var session: SessionStore
     @State private var languageStore = LanguageStore()
+    @State private var inbox = InviteInbox()
+    @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
+    private let spaces: any SpaceRepository
+
+    init() {
+        let store = SessionStore(repository: makeAuthRepository())
+        _session = State(initialValue: store)
+        spaces = makeSpaceRepository(session: store)
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView(session: session)
+            RootView(session: session, spaces: spaces)
                 .tint(Token.primary)
                 .environment(languageStore)
+                .environment(inbox)
+                .preferredColorScheme(theme.colorScheme)
+                .onOpenURL { inbox.receive(url: $0) }
                 .environment(\.locale, languageStore.locale)
                 .task { await session.restore() }
         }
@@ -17,6 +29,8 @@ import SwiftUI
 
 struct RootView: View {
     let session: SessionStore
+    let spaces: any SpaceRepository
+    @Environment(InviteInbox.self) private var inbox
 
     var body: some View {
         switch session.state {
@@ -26,7 +40,8 @@ struct RootView: View {
         case .signedOut:
             AuthFlow(session: session)
         case .signedIn(let user):
-            HomePlaceholderView(user: user) {
+            MainTabView(user: user, repository: spaces) {
+                inbox.clear()
                 Task { await session.signOut() }
             }
         }

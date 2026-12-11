@@ -26,6 +26,10 @@ extension AuthError {
             "The service is busy right now. Try again later."
         case .sessionExpired:
             "This step expired. Start again from your email."
+        case .unauthorized:
+            "Your session ended. Log in again to continue."
+        case .rejected:
+            "Something went wrong on our side. Try again in a moment."
         case .network:
             "No connection. Check your internet and try again."
         case .server:
