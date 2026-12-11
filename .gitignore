@@ -1,0 +1,12 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.DS_Store
+
+# Local build configuration (API base URL etc.), never commit
+Config/*.local.xcconfig
+
+# Local Claude settings
+.claude/settings.local.json
