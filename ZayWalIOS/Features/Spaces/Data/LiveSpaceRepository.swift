@@ -6,7 +6,7 @@ nonisolated struct LiveSpaceRepository: SpaceRepository {
     private struct Items: Decodable { let items: [SpaceSummary] }
     private struct SpaceReply: Decodable { let space: SpaceSummary }
     private struct InviteReply: Decodable { let invite: Invite }
-    private struct CreateBody: Encodable { let name: String; let currency: Currency; let timezone: String }
+    private struct CreateBody: Encodable { let id: String; let name: String; let currency: Currency; let timezone: String }
     private struct EmptyBody: Encodable {}
     private struct TokenBody: Encodable { let token: String }
 
@@ -15,9 +15,9 @@ nonisolated struct LiveSpaceRepository: SpaceRepository {
         return reply.items
     }
 
-    func createSpace(name: String, currency: Currency, timezone: String) async throws -> SpaceSummary {
+    func createSpace(id: UUID, name: String, currency: Currency, timezone: String) async throws -> SpaceSummary {
         let reply: SpaceReply = try await call {
-            try await client.send("v1/spaces", body: CreateBody(name: name, currency: currency, timezone: timezone))
+            try await client.send("v1/spaces", body: CreateBody(id: id.uuidString.lowercased(), name: name, currency: currency, timezone: timezone))
         }
         return reply.space
     }

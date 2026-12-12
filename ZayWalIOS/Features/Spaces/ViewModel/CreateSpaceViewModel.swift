@@ -5,11 +5,14 @@ import Observation
 final class CreateSpaceViewModel {
     static let maximumNameLength = 60
 
-    var name = ""
-    var currency: Currency = .mmk
+    var name = "" { didSet { if name != oldValue { requestID = UUID() } } }
+    var currency: Currency = .mmk { didSet { if currency != oldValue { requestID = UUID() } } }
     private(set) var error: SpaceError?
     private(set) var isLoading = false
 
+    /// Idempotency key for this request. Kept across retries so a lost reply never makes a second
+    /// space. A new key is made when the name or currency changes, or after a conflict.
+    private var requestID = UUID()
     private let repository: any SpaceRepository
     private let onCreated: (SpaceSummary) -> Void
 
@@ -39,10 +42,12 @@ final class CreateSpaceViewModel {
         defer { isLoading = false }
         do {
             let space = try await repository.createSpace(
-                name: trimmedName, currency: currency, timezone: TimeZone.current.identifier)
+                id: requestID, name: trimmedName, currency: currency, timezone: TimeZone.current.identifier)
             onCreated(space)
         } catch {
-            self.error = SpaceError.from(error)
+            let failure = SpaceError.from(error)
+            if failure == .api(.conflict) { requestID = UUID() }
+            self.error = failure
         }
     }
 }

@@ -20,12 +20,20 @@ final class FakeSpaceRepository: SpaceRepository, @unchecked Sendable {
         return lock.withLock { items }
     }
 
-    func createSpace(name: String, currency: Currency, timezone: String) async throws -> SpaceSummary {
+    func createSpace(id: UUID, name: String, currency: Currency, timezone: String) async throws -> SpaceSummary {
         try await delay()
+        let key = id.uuidString.lowercased()
         let space = SpaceSummary(
-            id: UUID().uuidString.lowercased(), name: name, currency: currency, role: .owner, memberCount: 1)
-        lock.withLock { items.insert(space, at: 0) }
-        return space
+            id: key, name: name, currency: currency, timezone: timezone, role: .owner, memberCount: 1)
+        // Same id and body replays the first result, like the real server. A different body is a conflict.
+        return try lock.withLock {
+            if let existing = items.first(where: { $0.id == key }) {
+                guard existing.name == name, existing.currency == currency else { throw AuthError.conflict }
+                return existing
+            }
+            items.insert(space, at: 0)
+            return space
+        }
     }
 
     func createInvite(spaceID: String) async throws -> Invite {
@@ -58,7 +66,7 @@ final class FakeSpaceRepository: SpaceRepository, @unchecked Sendable {
         case Self.validToken, Self.memberToken:
             let space = SpaceSummary(
                 id: "00000000-0000-4000-8000-000000000001", name: "Sunrise House",
-                currency: .mmk, role: .editor, memberCount: token == Self.memberToken ? 3 : 4)
+                currency: .mmk, timezone: "Asia/Yangon", role: .editor, memberCount: token == Self.memberToken ? 3 : 4)
             lock.withLock { if !items.contains(where: { $0.id == space.id }) { items.append(space) } }
             return JoinResult(space: space, alreadyMember: token == Self.memberToken)
         case Self.fullToken: throw SpaceError.spaceFull

@@ -3,12 +3,15 @@ import UniformTypeIdentifiers
 
 struct InviteView: View {
     let spaceName: String
+    let timeZone: TimeZone
     @State private var model: InviteViewModel
     @State private var didCopy = false
     @Environment(\.dismiss) private var dismiss
 
     init(space: SpaceSummary, repository: any SpaceRepository) {
         spaceName = space.name
+        // An unknown zone falls back to the device zone, never a crash.
+        timeZone = TimeZone(identifier: space.timezone) ?? .current
         _model = State(initialValue: InviteViewModel(spaceID: space.id, repository: repository))
     }
 
@@ -25,7 +28,7 @@ struct InviteView: View {
                             .frame(maxWidth: 320)
                             .accessibilityLabel("Invite QR code")
                         if let expiry = invite.expiryDate {
-                            Text("Expires \(expiry.formatted(date: .abbreviated, time: .shortened))")
+                            Text("Expires \(expiry.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, timeZone: timeZone)))")
                                 .font(.subheadline)
                                 .foregroundStyle(Token.textSecondary)
                         }

@@ -22,7 +22,12 @@ import SwiftUI
                 .preferredColorScheme(theme.colorScheme)
                 .onOpenURL { inbox.receive(url: $0) }
                 .environment(\.locale, languageStore.locale)
-                .task { await session.restore() }
+                .task {
+                    await session.restore()
+                    #if DEBUG
+                    await DebugAutoLogin.run(session)
+                    #endif
+                }
         }
     }
 }

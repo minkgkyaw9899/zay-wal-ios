@@ -6,6 +6,8 @@ nonisolated struct SpaceSummary: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let name: String
     let currency: Currency
+    /// IANA name. Days and invite expiry are shown in this zone, not the device zone.
+    let timezone: String
     let role: SpaceRole
     let memberCount: Int
 }
