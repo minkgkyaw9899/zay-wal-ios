@@ -1,0 +1,46 @@
+import Foundation
+
+/// Days are evaluated in the Space timezone, never the device zone (BUSINESS_LOGIC 7.1, 13).
+/// A day travels as "YYYY-MM-DD".
+nonisolated struct LedgerCalendar: Sendable {
+    let timeZone: TimeZone
+    private let calendar: Calendar
+
+    /// Falls back to Yangon like the server when the identifier is unknown.
+    init(timeZoneIdentifier: String) {
+        let zone = TimeZone(identifier: timeZoneIdentifier) ?? TimeZone(identifier: "Asia/Yangon") ?? .gmt
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        self.timeZone = zone
+        self.calendar = calendar
+    }
+
+    /// Today's day in the Space timezone.
+    func today(now: Date = .now) -> String { day(from: now) }
+
+    func day(from date: Date) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04ld-%02ld-%02ld", parts.year ?? 1970, parts.month ?? 1, parts.day ?? 1)
+    }
+
+    /// Noon of that day in the Space timezone, so it never slips across midnight.
+    func date(from day: String) -> Date? {
+        let pieces = day.split(separator: "-").compactMap { Int($0) }
+        guard pieces.count == 3 else { return nil }
+        return calendar.date(from: DateComponents(
+            timeZone: timeZone, year: pieces[0], month: pieces[1], day: pieces[2], hour: 12))
+    }
+
+    /// "Fri, 12 Dec" in the user's language, in the Space timezone.
+    func label(for day: String, locale: Locale) -> String {
+        guard let date = date(from: day) else { return day }
+        var style = Date.FormatStyle(timeZone: timeZone).weekday(.abbreviated).day().month(.abbreviated)
+        style.locale = locale
+        return date.formatted(style)
+    }
+
+    func addingDays(_ days: Int, to day: String) -> String {
+        guard let start = date(from: day), let moved = calendar.date(byAdding: .day, value: days, to: start) else { return day }
+        return self.day(from: moved)
+    }
+}

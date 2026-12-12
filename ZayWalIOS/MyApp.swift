@@ -6,16 +6,18 @@ import SwiftUI
     @State private var inbox = InviteInbox()
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
     private let spaces: any SpaceRepository
+    private let ledger: any LedgerRepository
 
     init() {
         let store = SessionStore(repository: makeAuthRepository())
         _session = State(initialValue: store)
         spaces = makeSpaceRepository(session: store)
+        ledger = makeLedgerRepository(session: store)
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView(session: session, spaces: spaces)
+            RootView(session: session, spaces: spaces, ledger: ledger)
                 .tint(Token.primary)
                 .environment(languageStore)
                 .environment(inbox)
@@ -35,6 +37,7 @@ import SwiftUI
 struct RootView: View {
     let session: SessionStore
     let spaces: any SpaceRepository
+    let ledger: any LedgerRepository
     @Environment(InviteInbox.self) private var inbox
 
     var body: some View {
@@ -45,7 +48,7 @@ struct RootView: View {
         case .signedOut:
             AuthFlow(session: session)
         case .signedIn(let user):
-            MainTabView(user: user, repository: spaces) {
+            MainTabView(user: user, repository: spaces, ledger: ledger) {
                 inbox.clear()
                 Task { await session.signOut() }
             }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     let repository: any SpaceRepository
+    let ledger: any LedgerRepository
     /// An invite that arrived by link. Home shows its preview, then clears it.
     @Binding var incomingToken: String?
 
@@ -20,8 +21,9 @@ struct HomeView: View {
         }
     }
 
-    init(repository: any SpaceRepository, incomingToken: Binding<String?>) {
+    init(repository: any SpaceRepository, ledger: any LedgerRepository, incomingToken: Binding<String?>) {
         self.repository = repository
+        self.ledger = ledger
         _incomingToken = incomingToken
         _model = State(initialValue: HomeViewModel(repository: repository))
     }
@@ -31,7 +33,7 @@ struct HomeView: View {
             content
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationDestination(for: SpaceSummary.self) { space in
-                    SpaceDetailView(space: space, repository: repository)
+                    SpaceDetailView(space: space, repository: repository, ledger: ledger)
                 }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
