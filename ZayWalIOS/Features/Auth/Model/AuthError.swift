@@ -15,6 +15,8 @@ nonisolated enum AuthError: Error, Equatable, Sendable {
     case sessionExpired
     /// Access token rejected on a protected route (HTTP 401). The client refreshes once.
     case unauthorized
+    /// HTTP 401 `token_invalid`: the session is dead (logout, reset, reuse). Never refresh, sign out.
+    case tokenInvalid
     /// A server error code this layer does not know. Feature errors map it themselves.
     case rejected(code: String)
     case network
@@ -38,7 +40,8 @@ nonisolated enum AuthError: Error, Equatable, Sendable {
         case "validation_failed": self = .validationFailed
         case "conflict": self = .conflict
         case "unavailable": self = .unavailable
-        case "token_invalid", "token_expired": self = status == 401 ? .unauthorized : .sessionExpired
+        case "token_invalid": self = status == 401 ? .tokenInvalid : .sessionExpired
+        case "token_expired": self = status == 401 ? .unauthorized : .sessionExpired
         case "internal_error": self = .server
         default: self = .rejected(code: code)
         }

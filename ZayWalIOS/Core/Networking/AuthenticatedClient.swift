@@ -39,8 +39,19 @@ nonisolated struct AuthenticatedClient: Sendable {
         }
         do {
             return try await operation(first)
+        } catch AuthError.tokenInvalid {
+            // The session is dead. Refreshing would only fail, so sign out now.
+            await tokens.sessionEnded()
+            throw AuthError.unauthorized
         } catch AuthError.unauthorized {
-            return try await operation(try await refreshOrEnd())
+            let second = try await refreshOrEnd()
+            do {
+                return try await operation(second)
+            } catch AuthError.unauthorized, AuthError.tokenInvalid {
+                // A second 401 on the retry means sign out.
+                await tokens.sessionEnded()
+                throw AuthError.unauthorized
+            }
         }
     }
 

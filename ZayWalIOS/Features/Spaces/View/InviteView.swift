@@ -10,8 +10,8 @@ struct InviteView: View {
 
     init(space: SpaceSummary, repository: any SpaceRepository) {
         spaceName = space.name
-        // An unknown zone falls back to the device zone, never a crash.
-        timeZone = TimeZone(identifier: space.timezone) ?? .current
+        // Days are shown in the space zone. An unknown name falls back to the server default, never the device zone.
+        timeZone = TimeZone(identifier: space.timezone) ?? TimeZone(identifier: "Asia/Yangon") ?? .gmt
         _model = State(initialValue: InviteViewModel(spaceID: space.id, repository: repository))
     }
 
