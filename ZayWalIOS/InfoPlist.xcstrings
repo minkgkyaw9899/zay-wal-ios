@@ -1,0 +1,13 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "ZayWal uses the camera to scan an invite QR code from another member." } },
+        "my" : { "stringUnit" : { "state" : "translated", "value" : "အခြားအဖွဲ့ဝင်၏ ဖိတ်ကြားရန် QR ကုဒ်ကို စကင်န်ဖတ်ရန် ZayWal က ကင်မရာကို အသုံးပြုပါသည်။" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

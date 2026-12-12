@@ -1,0 +1,1394 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Log in": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကောင့်ဝင်ရန်"
+          }
+        }
+      }
+    },
+    "Create account": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကောင့်ဖွင့်ရန်"
+          }
+        }
+      }
+    },
+    "Email": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အီးမေးလ်"
+          }
+        }
+      }
+    },
+    "Password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်"
+          }
+        }
+      }
+    },
+    "Forgot password?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် မေ့နေပါသလား။"
+          }
+        }
+      }
+    },
+    "Your name": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အမည်"
+          }
+        }
+      }
+    },
+    "Language": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဘာသာစကား"
+          }
+        }
+      }
+    },
+    "New password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်အသစ်"
+          }
+        }
+      }
+    },
+    "Hide password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်ကို ဖျောက်ရန်"
+          }
+        }
+      }
+    },
+    "Show password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်ကို ပြရန်"
+          }
+        }
+      }
+    },
+    "Verification code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အတည်ပြုကုဒ်"
+          }
+        }
+      }
+    },
+    "Enter the code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ကို ထည့်ပါ"
+          }
+        }
+      }
+    },
+    "We sent a 6-digit code to %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ သို့ ဂဏန်း ၆ လုံးပါ ကုဒ်တစ်ခု ပို့ထားပါသည်။"
+          }
+        }
+      }
+    },
+    "Code expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် သက်တမ်းကုန်သွားပါပြီ"
+          }
+        }
+      }
+    },
+    "Code expires in %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် သက်တမ်းကုန်ရန် %@ ကျန်သည်"
+          }
+        }
+      }
+    },
+    "Send a new code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်အသစ် ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Resend code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ကို ပြန်ပို့ရန်"
+          }
+        }
+      }
+    },
+    "What is your email?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ် ဘာလဲ။"
+          }
+        }
+      }
+    },
+    "We will send a code to confirm it is yours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ်ဖြစ်ကြောင်း အတည်ပြုရန် ကုဒ်တစ်ခု ပို့ပေးပါမည်။"
+          }
+        }
+      }
+    },
+    "Send code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Use a different email": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအီးမေးလ် သုံးရန်"
+          }
+        }
+      }
+    },
+    "Almost done": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးခါနီးပါပြီ"
+          }
+        }
+      }
+    },
+    "Use at least %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အနည်းဆုံး စာလုံး %lld လုံး သုံးပါ။"
+          }
+        }
+      }
+    },
+    "Forgot your password?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် မေ့နေပါသလား။"
+          }
+        }
+      }
+    },
+    "Enter your email and we will send a code if there is an account for it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ်ကို ထည့်ပါ။ အကောင့်ရှိလျှင် ကုဒ်တစ်ခု ပို့ပေးပါမည်။"
+          }
+        }
+      }
+    },
+    "Change password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် ပြောင်းရန်"
+          }
+        }
+      }
+    },
+    "Password changed. Log in with your new password.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် ပြောင်းပြီးပါပြီ။ စကားဝှက်အသစ်ဖြင့် ဝင်ရောက်ပါ။"
+          }
+        }
+      }
+    },
+    "Log out": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထွက်ရန်"
+          }
+        }
+      }
+    },
+    "This code has expired. Send a new code to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤကုဒ် သက်တမ်းကုန်သွားပါပြီ။ ဆက်လုပ်ရန် ကုဒ်အသစ် ပို့ပါ။"
+          }
+        }
+      }
+    },
+    "That code is not right. Tries left: %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် မှားနေပါသည်။ ကျန်သည့်အကြိမ်ရေ - %lld"
+          }
+        }
+      }
+    },
+    "That code is not right. Check it and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ် မှားနေပါသည်။ ပြန်စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "Too many wrong codes. Send a new code to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်မှားခြင်း များလွန်းပါသည်။ ဆက်လုပ်ရန် ကုဒ်အသစ် ပို့ပါ။"
+          }
+        }
+      }
+    },
+    "Too many tries. Wait a moment, then try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကြိုးစားမှု များလွန်းပါသည်။ ခဏစောင့်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "Email or password is not right. Check them, or reset your password.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အီးမေးလ် သို့မဟုတ် စကားဝှက် မမှန်ပါ။ ပြန်စစ်ပါ၊ သို့မဟုတ် စကားဝှက်ကို ပြန်သတ်မှတ်ပါ။"
+          }
+        }
+      }
+    },
+    "Password must be at least %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်သည် အနည်းဆုံး စာလုံး %lld လုံး ရှိရပါမည်။"
+          }
+        }
+      }
+    },
+    "Some details are not valid. Check them and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အချို့အချက်အလက်များ မမှန်ကန်ပါ။ ပြန်စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "This step expired. Start again from your email.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဆင့် သက်တမ်းကုန်သွားပါပြီ။ အီးမေးလ်မှ ပြန်စပါ။"
+          }
+        }
+      }
+    },
+    "No connection. Check your internet and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အင်တာနက် မရပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "Something went wrong on our side. Try again in a moment.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်တို့ဘက်တွင် အမှားတစ်ခု ဖြစ်နေပါသည်။ ခဏနေမှ ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "The app is not set up to reach the server.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အက်ပ်ကို ဆာဗာနှင့် ချိတ်ဆက်ရန် မသတ်မှတ်ရသေးပါ။"
+          }
+        }
+      }
+    },
+    "Resend code in %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုဒ်ကို ပြန်ပို့ရန် %@ စောင့်ပါ"
+          }
+        }
+      }
+    },
+    "Error": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမှား"
+          }
+        }
+      }
+    },
+    "Success": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အောင်မြင်ပါသည်"
+          }
+        }
+      }
+    },
+    "Loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖွင့်နေသည်"
+          }
+        }
+      }
+    },
+    "Shared household costs, made clear.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အတူနေသူများ၏ ဘုံကုန်ကျစရိတ်၊ ရှင်းလင်းလွယ်ကူစွာ။"
+          }
+        }
+      }
+    },
+    "Everyone adds expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း ကုန်ကျစရိတ် ထည့်နိုင်သည်"
+          }
+        }
+      }
+    },
+    "Split fairly by days present": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရှိနေသည့်ရက်အလိုက် မျှတစွာ ခွဲဝေသည်"
+          }
+        }
+      }
+    },
+    "No money moves in the app": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အက်ပ်အတွင်း ငွေမလွှဲပါ"
+          }
+        }
+      }
+    },
+    "Welcome back": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြန်လည်ကြိုဆိုပါသည်"
+          }
+        }
+      }
+    },
+    "Log in with your email and password.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အီးမေးလ်နှင့် စကားဝှက်ဖြင့် ဝင်ရောက်ပါ။"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဆင့် %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "You are signed in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဝင်ရောက်ထားပါသည်။"
+          }
+        }
+      }
+    },
+    "Too many tries. Try again in %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကြိမ်များလွန်းနေပါသည်။ %@ အကြာတွင် ထပ်စမ်းကြည့်ပါ။"
+          }
+        }
+      }
+    },
+    "An account with this email already exists. Go back and log in instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအီးမေးလ်ဖြင့် အကောင့်ရှိပြီးဖြစ်ပါသည်။ နောက်သို့ပြန်သွားပြီး အကောင့်ဝင်ပါ။"
+          }
+        }
+      }
+    },
+    "The service is busy right now. Try again later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဝန်ဆောင်မှု လောလောဆယ် အလုပ်များနေပါသည်။ နောက်မှ ထပ်စမ်းကြည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Your password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်စကားဝှက်"
+          }
+        }
+      }
+    },
+    "How housemates see you": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်သားများ သင့်ကို မြင်ရမည့်အမည်"
+          }
+        }
+      }
+    },
+    "Create a password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက် ဖန်တီးပါ"
+          }
+        }
+      }
+    },
+    "Choose a new password": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စကားဝှက်အသစ် ရွေးပါ"
+          }
+        }
+      }
+    },
+    "That is not a ZayWal invite. Check the link or scan the QR code again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအရာသည် ZayWal ဖိတ်ကြားချက် မဟုတ်ပါ။ လင့်ခ်ကို ပြန်စစ်ပါ သို့မဟုတ် QR ကုဒ်ကို ထပ်စကင်န်ဖတ်ပါ။"
+          }
+        }
+      }
+    },
+    "This invite is not valid. Ask for a new one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤဖိတ်ကြားချက် မမှန်ကန်ပါ။ အသစ်တစ်ခု တောင်းပါ။"
+          }
+        }
+      }
+    },
+    "This invite has expired. Ask for a new one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤဖိတ်ကြားချက် သက်တမ်းကုန်သွားပါပြီ။ အသစ်တစ်ခု တောင်းပါ။"
+          }
+        }
+      }
+    },
+    "This space is full (20 members). Ask the owner to make room.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤစပေ့စ်တွင် လူပြည့်နေပါပြီ (အဖွဲ့ဝင် ၂၀ ဦး)။ ပိုင်ရှင်ကို နေရာလွတ်ပေးရန် တောင်းပါ။"
+          }
+        }
+      }
+    },
+    "You have reached the most spaces one account can have.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကောင့်တစ်ခုတွင် ရနိုင်သည့် စပေ့စ်အရေအတွက် အများဆုံး ရောက်နေပါပြီ။"
+          }
+        }
+      }
+    },
+    "You do not have permission to do that.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထိုလုပ်ဆောင်ချက်ကို လုပ်ပိုင်ခွင့် မရှိပါ။"
+          }
+        }
+      }
+    },
+    "We could not find that space. Pull down to refresh your list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထိုစပေ့စ်ကို ရှာမတွေ့ပါ။ စာရင်းကို ပြန်လည်ရယူရန် အောက်သို့ ဆွဲချပါ။"
+          }
+        }
+      }
+    },
+    "Your session ended. Log in again to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်၏ အကောင့်ဝင်ထားမှု ပြီးဆုံးသွားပါပြီ။ ဆက်လုပ်ရန် ပြန်လည်အကောင့်ဝင်ပါ။"
+          }
+        }
+      }
+    },
+    "Owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်"
+          }
+        }
+      }
+    },
+    "Editor": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တည်းဖြတ်သူ"
+          }
+        }
+      }
+    },
+    "Viewer": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကြည့်ရှုသူ"
+          }
+        }
+      }
+    },
+    "Camera not available": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကင်မရာ အသုံးပြု၍ မရပါ"
+          }
+        }
+      }
+    },
+    "Scan invite": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖိတ်ကြားချက် စကင်န်ဖတ်ရန်"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မလုပ်တော့ပါ"
+          }
+        }
+      }
+    },
+    "Create a space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ် ဖန်တီးရန်"
+          }
+        }
+      }
+    },
+    "A space is one household. Everyone you invite shares its expenses.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ်တစ်ခုသည် အိမ်ထောင်စုတစ်ခု ဖြစ်ပါသည်။ သင်ဖိတ်ကြားသူအားလုံး အသုံးစရိတ်များကို မျှဝေကြပါမည်။"
+          }
+        }
+      }
+    },
+    "Space name": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ်အမည်"
+          }
+        }
+      }
+    },
+    "Our House": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်တို့အိမ်"
+          }
+        }
+      }
+    },
+    "Currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ငွေကြေး"
+          }
+        }
+      }
+    },
+    "Create space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ် ဖန်တီးမည်"
+          }
+        }
+      }
+    },
+    "Join a space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ်သို့ ဝင်ရောက်ရန်"
+          }
+        }
+      }
+    },
+    "Scan the QR code another member shows you, or paste their invite link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအဖွဲ့ဝင်ပြသသော QR ကုဒ်ကို စကင်န်ဖတ်ပါ၊ သို့မဟုတ် ၎င်း၏ ဖိတ်ကြားလင့်ခ်ကို ကူးထည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Scan QR code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR ကုဒ် စကင်န်ဖတ်ရန်"
+          }
+        }
+      }
+    },
+    "Invite link": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖိတ်ကြားလင့်ခ်"
+          }
+        }
+      }
+    },
+    "zaywal://join/…": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaywal://join/…"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဆက်လက်ရန်"
+          }
+        }
+      }
+    },
+    "You are invited to join": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်ကို ဝင်ရောက်ရန် ဖိတ်ကြားထားပါသည်"
+          }
+        }
+      }
+    },
+    "You are already a member of this space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်သည် ဤစပေ့စ်၏ အဖွဲ့ဝင် ဖြစ်ပြီးသား ဖြစ်ပါသည်။"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးပါပြီ"
+          }
+        }
+      }
+    },
+    "You will join as an Editor. You can add and change expenses.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်သည် တည်းဖြတ်သူအဖြစ် ဝင်ရောက်ပါမည်။ အသုံးစရိတ်များကို ထည့်သွင်းပြီး ပြောင်းလဲနိုင်ပါသည်။"
+          }
+        }
+      }
+    },
+    "Join this space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤစပေ့စ်သို့ ဝင်မည်"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု မလုပ်ပါ"
+          }
+        }
+      }
+    },
+    "Invite to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ သို့ ဖိတ်ကြားရန်"
+          }
+        }
+      }
+    },
+    "Ask them to scan this code in ZayWal, or send them the link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZayWal တွင် ဤကုဒ်ကို စကင်န်ဖတ်ရန် ပြောပါ၊ သို့မဟုတ် လင့်ခ်ကို ပို့ပေးပါ။"
+          }
+        }
+      }
+    },
+    "Invite QR code": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖိတ်ကြားရန် QR ကုဒ်"
+          }
+        }
+      }
+    },
+    "Expires %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ တွင် သက်တမ်းကုန်မည်"
+          }
+        }
+      }
+    },
+    "Share link": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လင့်ခ် မျှဝေရန်"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကူးယူပြီးပါပြီ"
+          }
+        }
+      }
+    },
+    "Copy link": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လင့်ခ် ကူးယူရန်"
+          }
+        }
+      }
+    },
+    "Create a new invite": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖိတ်ကြားချက်အသစ် ဖန်တီးရန်"
+          }
+        }
+      }
+    },
+    "Role": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခန်းကဏ္ဍ"
+          }
+        }
+      }
+    },
+    "Members": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်များ"
+          }
+        }
+      }
+    },
+    "Invite members": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်များ ဖိတ်ကြားရန်"
+          }
+        }
+      }
+    },
+    "Members you invite join as Editors.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်ဖိတ်ကြားသူများသည် တည်းဖြတ်သူအဖြစ် ဝင်ရောက်ကြပါမည်။"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထပ်ကြိုးစားရန်"
+          }
+        }
+      }
+    },
+    "No spaces yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ် မရှိသေးပါ"
+          }
+        }
+      }
+    },
+    "A space is one household that shares expenses. Create your own or join one with a QR code or link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ်တစ်ခုသည် အသုံးစရိတ်များ မျှဝေသော အိမ်ထောင်စုတစ်ခု ဖြစ်ပါသည်။ ကိုယ်ပိုင်တစ်ခု ဖန်တီးပါ၊ သို့မဟုတ် QR ကုဒ် သို့မဟုတ် လင့်ခ်ဖြင့် ဝင်ရောက်ပါ။"
+          }
+        }
+      }
+    },
+    "Add space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စပေ့စ် ထည့်ရန်"
+          }
+        }
+      }
+    },
+    "Account": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အကောင့်"
+          }
+        }
+      }
+    },
+    "Log out of ZayWal?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZayWal မှ ထွက်မလား။"
+          }
+        }
+      }
+    },
+    "%lld members": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld member"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld members"
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "အဖွဲ့ဝင် %lld ဦး"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဆက်တင်ဖွင့်ရန်"
+          }
+        }
+      }
+    },
+    "Home": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပင်မ"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပရိုဖိုင်"
+          }
+        }
+      }
+    },
+    "Align the invite QR code inside the frame": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖိတ်ကြားရန် QR ကုဒ်ကို ဘောင်အတွင်း ထားပါ"
+          }
+        }
+      }
+    },
+    "Turn flashlight on": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဓာတ်မီး ဖွင့်ရန်"
+          }
+        }
+      }
+    },
+    "Turn flashlight off": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဓာတ်မီး ပိတ်ရန်"
+          }
+        }
+      }
+    },
+    "Point the camera at the invite QR code. You can also type the link instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကင်မရာကို ဖိတ်ကြားရန် QR ကုဒ်သို့ ရွယ်ပါ။ လင့်ခ်ကို ရိုက်ထည့်၍လည်း ရပါသည်။"
+          }
+        }
+      }
+    },
+    "Allow camera access for ZayWal in Settings, or type the invite link instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဆက်တင်တွင် ZayWal အတွက် ကင်မရာကို ခွင့်ပြုပါ၊ သို့မဟုတ် ဖိတ်ကြားလင့်ခ်ကို ရိုက်ထည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Type the link instead": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လင့်ခ်ကို ရိုက်ထည့်ရန်"
+          }
+        }
+      }
+    },
+    "Theme": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသွင်အပြင်"
+          }
+        }
+      }
+    },
+    "System": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စနစ်အတိုင်း"
+          }
+        }
+      }
+    },
+    "Light": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အလင်း"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမှောင်"
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမည်"
+          }
+        }
+      }
+    }
+  }
+}

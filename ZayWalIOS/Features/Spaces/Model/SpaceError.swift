@@ -1,0 +1,36 @@
+import Foundation
+
+/// Failures of Space and invite calls. Transport problems are wrapped as `.api`.
+nonisolated enum SpaceError: Error, Equatable, Sendable {
+    case notAnInvite
+    case inviteInvalid
+    case inviteExpired
+    case spaceFull
+    case spaceLimitReached
+    case forbidden
+    case notFound
+    case api(AuthError)
+
+    init(_ error: AuthError) {
+        guard case .rejected(let code) = error else {
+            self = .api(error)
+            return
+        }
+        switch code {
+        case "invite_invalid": self = .inviteInvalid
+        case "invite_expired": self = .inviteExpired
+        case "space_full": self = .spaceFull
+        case "space_limit_reached": self = .spaceLimitReached
+        case "forbidden": self = .forbidden
+        case "not_found": self = .notFound
+        default: self = .api(.server)
+        }
+    }
+
+    /// Converts anything thrown by a repository call.
+    static func from(_ error: Error) -> SpaceError {
+        if let space = error as? SpaceError { return space }
+        if let auth = error as? AuthError { return SpaceError(auth) }
+        return .api(.server)
+    }
+}
