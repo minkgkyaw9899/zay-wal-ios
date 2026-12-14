@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Money collected this week, newest first. Collectors can record more.
+/// Money collected this week, newest first. The Owner can record more.
 struct TopUpsView: View {
     let ledger: LedgerViewModel
     @State private var editor: TopUpEditorViewModel?
@@ -15,13 +15,13 @@ struct TopUpsView: View {
                 ContentUnavailableView {
                     Label("No top-ups yet", systemImage: "banknote")
                 } description: {
-                    if ledger.isCollector {
+                    if ledger.canRecordTopUp {
                         Text("Record the cash you receive from members so the fund can pay for groceries.")
                     } else {
-                        Text("The collector records the cash members hand over.")
+                        Text("The Owner records the cash members hand over.")
                     }
                 } actions: {
-                    if ledger.isCollector {
+                    if ledger.canRecordTopUp {
                         Button("Record top-up") { editor = ledger.makeTopUpEditor() }
                             .buttonStyle(.glassProminent)
                             .controlSize(.large)
@@ -47,7 +47,7 @@ struct TopUpsView: View {
         .navigationTitle("Top-ups")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if ledger.isCollector, !ledger.topUps.isEmpty {
+            if ledger.canRecordTopUp, !ledger.topUps.isEmpty {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Record top-up", systemImage: "plus") { editor = ledger.makeTopUpEditor() }
                 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A collector records cash received from a member.
+/// The Owner records cash received from a member.
 struct TopUpEditorView: View {
     @State private var model: TopUpEditorViewModel
     let onSaved: (TopUpResult) -> Void

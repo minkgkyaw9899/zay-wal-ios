@@ -14,15 +14,15 @@ struct PeopleTab: View {
                     .frame(minHeight: 44)
                 NavigationLink("Top-ups") { TopUpsView(ledger: ledger) }
                     .frame(minHeight: 44)
-                if ledger.isCollector {
+                if ledger.canRecordTopUp {
                     Button("Record top-up", systemImage: "banknote", action: onRecordTopUp)
                         .frame(minHeight: 44)
                 }
             } header: {
                 Text("Fund")
             } footer: {
-                if !ledger.isCollector, ledger.me != nil {
-                    Text("Only a collector records the cash members hand over.")
+                if !ledger.canRecordTopUp {
+                    Text("Only the Owner records the cash members hand over.")
                 }
             }
 
@@ -57,7 +57,7 @@ struct PeopleTab: View {
             } header: {
                 Text("Cost for each person this month")
             } footer: {
-                Text("Each month's cost is split by the days each person was present. The line under each name is their balance since the last reset. Nobody pays in the app. The collector records cash.")
+                Text("Each month's cost is split by the days each person was present. The line under each name is their balance since the last reset. Nobody pays in the app. The Owner records cash.")
             }
         }
         .task { await ledger.refreshMembers() }

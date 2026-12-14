@@ -66,7 +66,6 @@ nonisolated struct Member: Codable, Hashable, Identifiable, Sendable {
     let id: String
     let displayName: String
     let role: SpaceRole
-    let isCollector: Bool
     let isMe: Bool
     /// Cost since the last reset.
     let share: Int

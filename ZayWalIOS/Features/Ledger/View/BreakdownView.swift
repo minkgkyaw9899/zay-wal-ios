@@ -26,7 +26,7 @@ struct BreakdownView: View {
             }
             Section {
                 Text("Your cost adds up each month's spending split by the days each person was present, since the last reset. Someone absent for a day does not pay for that day.")
-                Text("Nothing is paid in the app. The collector takes cash and records it.")
+                Text("Nothing is paid in the app. The Owner takes cash and records it.")
             }
             .foregroundStyle(Token.textSecondary)
         }

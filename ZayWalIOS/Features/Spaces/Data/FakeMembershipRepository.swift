@@ -13,7 +13,6 @@ actor FakeMembershipRepository: MembershipRepository {
         var id: String
         var name: String
         var role: SpaceRole
-        var isCollector: Bool
         var isMe: Bool
     }
 
@@ -184,11 +183,11 @@ actor FakeMembershipRepository: MembershipRepository {
         }
         let names = ["Aye", "Ko Min", "Hla", "Thida", "Zaw"]
         let count = max(1, min(space.memberCount, 6))
-        var people = [Person(id: "p-1", name: "Me", role: space.role, isCollector: space.role == .owner, isMe: true)]
+        var people = [Person(id: "p-1", name: "Me", role: space.role, isMe: true)]
         for index in 0..<(count - 1) {
             let isFirst = index == 0
             let role: SpaceRole = isFirst && space.role != .owner ? .owner : (index == 1 || index == 4 ? .viewer : .editor)
-            people.append(Person(id: "p-\(index + 2)", name: names[index], role: role, isCollector: isFirst && space.role != .owner, isMe: false))
+            people.append(Person(id: "p-\(index + 2)", name: names[index], role: role, isMe: false))
         }
         var state = State(name: space.name, people: people, requests: [])
         if people.count >= 4 {
@@ -204,7 +203,7 @@ actor FakeMembershipRepository: MembershipRepository {
     private func myRole(_ state: State) -> SpaceRole? { state.people.first(where: \.isMe)?.role }
 
     private func member(_ person: Person) -> SpaceMember {
-        SpaceMember(id: person.id, displayName: person.name, role: person.role, isCollector: person.isCollector, isMe: person.isMe)
+        SpaceMember(id: person.id, displayName: person.name, role: person.role, isMe: person.isMe)
     }
 
     private func voters(_ request: Req, in state: State) -> [Person] {

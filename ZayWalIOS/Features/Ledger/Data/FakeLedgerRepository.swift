@@ -10,17 +10,17 @@ import Foundation
 /// Test hooks, all by note text: `stale` refuses the first edit with a version conflict (as if someone
 /// else edited it), `replay` creates the expense but loses the first reply (save again and still get one
 /// expense, L9), `closed` refuses edit, delete and restore as a locked period (L7), `forbidden` refuses add
-/// and edit like a Viewer would get (L10). A date before last month, before the last reset or in the
+/// and edit like a Reader would get (L10). A date before last month, before the last reset or in the
 /// future is refused.
 actor FakeLedgerRepository: LedgerRepository {
-    private struct Mate { let id: String; let name: String; let isCollector: Bool; let isMe: Bool }
+    private struct Mate { let id: String; let name: String; let isMe: Bool }
 
     private let calendar: LedgerCalendar
     private let people = [
-        Mate(id: "m-1", name: "Me", isCollector: true, isMe: true),
-        Mate(id: "m-2", name: "Aye", isCollector: false, isMe: false),
-        Mate(id: "m-3", name: "Ko Min", isCollector: false, isMe: false),
-        Mate(id: "m-4", name: "Hla", isCollector: false, isMe: false),
+        Mate(id: "m-1", name: "Me", isMe: true),
+        Mate(id: "m-2", name: "Aye", isMe: false),
+        Mate(id: "m-3", name: "Ko Min", isMe: false),
+        Mate(id: "m-4", name: "Hla", isMe: false),
     ]
     private let me = Person(id: "m-1", displayName: "Me")
     private var items: [Expense]
@@ -97,7 +97,7 @@ actor FakeLedgerRepository: LedgerRepository {
             let paid = counted.topUps.filter { $0.member.id == person.id }.reduce(0) { $0 + $1.amount }
             return Member(
                 id: person.id, displayName: person.name, role: person.isMe ? .owner : .editor,
-                isCollector: person.isCollector, isMe: person.isMe,
+                isMe: person.isMe,
                 share: shares[index], paidIn: paid, balance: paid - shares[index], monthShare: monthShares[index])
         }
     }
@@ -133,6 +133,29 @@ actor FakeLedgerRepository: LedgerRepository {
         }
         rows.reverse()
         return DayList(items: rows, total: rows.reduce(0) { $0 + $1.total })
+    }
+
+    /// Fake log: 45 lines, newest first, with one code this app does not know. Fake names only.
+    func activity(spaceID: String, limit: Int, cursor: String?) async throws -> ActivityPage {
+        try await delay()
+        guard (1...50).contains(limit) else { throw LedgerError.validation }
+        let codes = [
+            "expense.create", "attendance.set", "topup.create", "expense.update", "expense.delete", "member.join", "space.create",
+            "space.rename", "balance.reset", "future.thing", "request.create", "member.role_change"
+        ]
+        let names = ["Me", "Aye", "Ko Min", "Hla"]
+        let now = Date.now
+        let all = (0..<45).map { index in
+            ActivityItem(
+                id: "a-\(index)",
+                actor: .init(id: "m-\(index % names.count + 1)", displayName: names[index % names.count]),
+                action: ActivityAction(code: codes[index % codes.count]),
+                at: now.addingTimeInterval(-Double(index) * 5_400))
+        }
+        let start = cursor.flatMap { Int($0) } ?? 0
+        guard start >= 0, start < all.count else { throw LedgerError.validation }
+        let end = min(start + limit, all.count)
+        return ActivityPage(items: Array(all[start..<end]), nextCursor: end < all.count ? String(end) : nil)
     }
 
     /// Real entries from last month on, and an invented pattern before that (about three years).
@@ -323,7 +346,6 @@ actor FakeLedgerRepository: LedgerRepository {
         try checkWindow(draft.date)
         let payerID = draft.payerID ?? "m-1"
         guard let payer = people.first(where: { $0.id == payerID }) else { throw LedgerError.notFound }
-        if draft.fundingSource == .fund, !payer.isCollector { throw LedgerError.collectorRequired }
         return Person(id: payer.id, displayName: payer.name)
     }
 

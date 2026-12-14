@@ -54,7 +54,6 @@ final class ExpenseEditorViewModel {
             let initial = calendar.date(from: initialDay) ?? .now
             day = min(max(initial, dayRange.lowerBound), dayRange.upperBound)
             payerID = members.first(where: \.isMe)?.id
-            keepPayerValid()
         case .edit(let expense):
             isEditing = true
             fill(from: expense)
@@ -64,10 +63,10 @@ final class ExpenseEditorViewModel {
     var amount: Int? { MoneyInput.parse(amountText, currency: currency) }
     var canSave: Bool { (amount ?? 0) > 0 && !isSaving }
     var meID: String? { members.first(where: \.isMe)?.id }
-    /// A FUND expense needs a collector as payer (R-EXP-2).
-    var collectors: [Member] { members.filter(\.isCollector) }
-    var payerMustBeCollector: Bool { fundingSource == .fund }
-    var payerChoices: [Member] { payerMustBeCollector ? collectors : members }
+    /// Any active member can be the payer, so an Editor can record a payment on someone's behalf.
+    var payerChoices: [Member] { members }
+    /// The payer of the expense being edited when they are no longer a member, so the picker keeps showing them.
+    private(set) var formerPayer: Person?
 
     /// Quick pick for a day that was forgotten: 0 is today, -1 is yesterday (kept inside the edit window, 6.4).
     func chooseDay(daysFromToday offset: Int) {
@@ -81,14 +80,8 @@ final class ExpenseEditorViewModel {
 
     func chooseFunding(_ source: FundingSource) {
         fundingSource = source
-        // Own pocket: the Advance belongs to the payer, so start from me, not the collector picked for FUND.
-        if source == .personal { payerID = meID } else { keepPayerValid() }
-    }
-
-    /// If I am not a collector, pick the first collector so the default still saves.
-    private func keepPayerValid() {
-        guard payerMustBeCollector, !collectors.isEmpty else { return }
-        if !collectors.contains(where: { $0.id == payerID }) { payerID = collectors[0].id }
+        // Own pocket: the Advance belongs to the payer, so start from me.
+        if source == .personal { payerID = meID }
     }
 
     private func fill(from expense: Expense) {
@@ -96,6 +89,7 @@ final class ExpenseEditorViewModel {
             .replacingOccurrences(of: ",", with: "")
         fundingSource = expense.fundingSource
         payerID = expense.payer.id
+        formerPayer = members.contains(where: { $0.id == expense.payer.id }) ? nil : expense.payer
         day = calendar.date(from: expense.date) ?? .now
         note = expense.note ?? ""
         baseVersion = expense.version

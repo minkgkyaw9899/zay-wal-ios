@@ -1,6 +1,6 @@
 import Foundation
 
-/// Cash a collector received from a member. The app records, it never moves money (BUSINESS_LOGIC 7.6).
+/// Cash the Owner received from a member. The app records, it never moves money (BUSINESS_LOGIC 7.6).
 nonisolated struct TopUp: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let member: Person

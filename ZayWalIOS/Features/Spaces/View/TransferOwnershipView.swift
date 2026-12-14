@@ -36,7 +36,7 @@ struct TransferOwnershipView: View {
                 } header: {
                     Text("Choose the new owner")
                 } footer: {
-                    Text("You become an Editor once they accept. You stay a collector if you are one.")
+                    Text("You become an Editor once they accept.")
                 }
             }
         }

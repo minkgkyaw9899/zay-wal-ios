@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// A collector records cash received from a member. The app records, no money moves (BUSINESS_LOGIC 7.6).
+/// The Owner records cash received from a member. The app records, no money moves (BUSINESS_LOGIC 7.6).
 @Observable
 final class TopUpEditorViewModel: Identifiable {
     var amountText = ""

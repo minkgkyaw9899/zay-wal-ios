@@ -46,12 +46,12 @@ struct MemberDetailView: View {
                     set: { role in Task { _ = await membership.setRole(of: member, to: role) } }
                 )) {
                     Text("Editor").tag(SpaceRole.editor)
-                    Text("Viewer").tag(SpaceRole.viewer)
+                    Text("Reader").tag(SpaceRole.viewer)
                 }
                 .frame(minHeight: 44)
                 .disabled(membership.isWorking)
             } else if member.isMe, member.role == .editor {
-                Button("Lower my role to Viewer", systemImage: "arrow.down.circle") { isConfirmingLowering = true }
+                Button("Lower my role to Reader", systemImage: "arrow.down.circle") { isConfirmingLowering = true }
                     .frame(minHeight: 44)
                     .disabled(membership.isWorking)
             } else {
@@ -61,12 +61,12 @@ struct MemberDetailView: View {
             Text("Role")
         } footer: {
             if membership.space.role == .owner, !member.isMe, member.role != .owner {
-                Text("An Editor adds and edits expenses. A Viewer only reads. The change takes effect now, no approval needed.")
+                Text("An Editor adds and edits expenses. A Reader only reads. The change takes effect now, no approval needed.")
             } else if member.isMe, member.role == .editor {
                 Text("You can lower your own role at any time. Only the owner can give it back.")
             }
         }
-        .alert("Lower your role to Viewer?", isPresented: $isConfirmingLowering) {
+        .alert("Lower your role to Reader?", isPresented: $isConfirmingLowering) {
             Button("Cancel", role: .cancel) {}
             Button("Lower my role", role: .destructive) { Task { _ = await membership.setRole(of: member, to: .viewer) } }
         } message: {

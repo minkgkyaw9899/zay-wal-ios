@@ -101,15 +101,14 @@ struct ExpenseEditorView: View {
                         }
                         .tag(Optional(member.id))
                     }
+                    if let former = model.formerPayer {
+                        Text(verbatim: former.displayName).tag(Optional(former.id))
+                    }
                 }
                 .frame(minHeight: 44)
             }
             TextField("Note (optional)", text: $model.note, axis: .vertical)
                 .lineLimit(1...4)
-        } footer: {
-            if model.payerMustBeCollector {
-                Text("Only a collector can pay from the fund.")
-            }
         }
     }
 

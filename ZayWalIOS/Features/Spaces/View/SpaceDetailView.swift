@@ -85,6 +85,8 @@ struct SpaceDetailView: View {
                     PeopleTab(ledger: model, snapshot: snapshot) { topUpEditor = model.makeTopUpEditor() }
                 case .history:
                     HistoryTab(ledger: model, snapshot: snapshot)
+                case .activity:
+                    ActivityTab(ledger: model, onOpenDaily: { tab = .daily })
                 case .settings:
                     SettingsTab(
                         space: space, ledger: model, membership: membership,

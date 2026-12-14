@@ -19,12 +19,14 @@ protocol LedgerRepository: Sendable {
     func history(spaceID: String, from: String, to: String, group: HistoryGroup, cursor: String?) async throws -> HistoryPage
     /// Newest first, since the last reset.
     func topUps(spaceID: String) async throws -> [TopUp]
-    /// Collector only. `draft.id` is the idempotency key.
+    /// Owner only. `draft.id` is the idempotency key.
     func recordTopUp(spaceID: String, draft: TopUpDraft) async throws -> TopUpResult
     func day(spaceID: String, date: String) async throws -> DaySummary
     func setAttendance(spaceID: String, date: String, memberID: String, present: Bool) async throws -> AttendanceResult
     /// Undo for delete, only while the date is inside the edit window.
     func restoreExpense(spaceID: String, id: String, version: Int) async throws -> ExpenseResult
+    /// Who did what kind of action, newest first, last 12 months. `limit` is 1 to 50. Readable by every member.
+    func activity(spaceID: String, limit: Int, cursor: String?) async throws -> ActivityPage
     /// Owner only (6.3). `confirmName` must be the exact Space name.
     func resetBalance(spaceID: String, confirmName: String, note: String?) async throws -> LedgerSummary
 }

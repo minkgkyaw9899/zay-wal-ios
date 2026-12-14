@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One day's expenses. Tap to edit, swipe to delete (with a named confirmation, then Undo).
+/// One day's expenses. Tap to edit. The Owner can swipe to delete (named confirmation, then Undo). An Editor
+/// has no Delete until delete requests ship (BUSINESS_LOGIC 0.11).
 struct DayView: View {
     let ledger: LedgerViewModel
     @State private var model: DayViewModel
@@ -167,7 +168,9 @@ struct DayView: View {
             }
             .foregroundStyle(Token.textPrimary)
             .swipeActions {
-                Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = expense }
+                if ledger.canDeleteExpense {
+                    Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = expense }
+                }
             }
         } else {
             ExpenseRow(expense: expense, currency: currency)

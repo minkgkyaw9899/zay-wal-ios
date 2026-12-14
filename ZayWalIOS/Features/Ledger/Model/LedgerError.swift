@@ -9,7 +9,6 @@ nonisolated enum LedgerError: Error, Equatable, Sendable {
     case versionConflict
     /// Dated before last month or before the last reset (6.4).
     case periodLocked
-    case collectorRequired
     case dateInFuture
     /// The id was already used for a different expense (409 conflict). Check the day, then save again.
     case idClash
@@ -25,7 +24,6 @@ nonisolated enum LedgerError: Error, Equatable, Sendable {
             case "not_found": self = .notFound
             case "version_conflict": self = .versionConflict
             case "period_locked": self = .periodLocked
-            case "collector_required": self = .collectorRequired
             case "date_in_future": self = .dateInFuture
             default: self = .api(.server)
             }

@@ -23,6 +23,7 @@ final class LedgerViewModel {
     private(set) var refreshCount = 0
     @ObservationIgnored private var dailyModel: DailyViewModel?
     @ObservationIgnored private var historyModel: HistoryViewModel?
+    @ObservationIgnored private var activityModel: ActivityViewModel?
 
     init(space: SpaceSummary, repository: any LedgerRepository) {
         self.space = space
@@ -35,8 +36,9 @@ final class LedgerViewModel {
 
     var canEdit: Bool { space.role.canEditExpenses }
     var me: Member? { members.first(where: \.isMe) }
-    /// Only collectors record top-ups (BUSINESS_LOGIC 3.3). The server enforces it.
-    var isCollector: Bool { me?.isCollector ?? false }
+    /// Only the Owner records top-ups and deletes expenses (BUSINESS_LOGIC 0.11). The server enforces it.
+    var canRecordTopUp: Bool { space.role.canRecordTopUp }
+    var canDeleteExpense: Bool { space.role.canDeleteExpense }
 
 
     func load() async {
@@ -108,6 +110,13 @@ final class LedgerViewModel {
         if let dailyModel { return dailyModel }
         let model = DailyViewModel(space: space, calendar: calendar, repository: repository)
         dailyModel = model
+        return model
+    }
+
+    func makeActivity() -> ActivityViewModel {
+        if let activityModel { return activityModel }
+        let model = ActivityViewModel(spaceID: space.id, repository: repository)
+        activityModel = model
         return model
     }
 

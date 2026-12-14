@@ -1,7 +1,7 @@
 import Foundation
 
 nonisolated enum FundingSource: String, Codable, Sendable, CaseIterable {
-    /// Paid from collected money by a collector (default).
+    /// Paid from collected money (default).
     case fund = "FUND"
     /// The payer used their own money. It becomes an Advance (R-FUND-2).
     case personal = "PERSONAL"

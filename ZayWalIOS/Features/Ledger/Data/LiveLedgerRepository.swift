@@ -96,6 +96,19 @@ nonisolated struct LiveLedgerRepository: LedgerRepository {
         return try await call { try await client.get(url) }
     }
 
+    func activity(spaceID: String, limit: Int, cursor: String?) async throws -> ActivityPage {
+        guard (1...50).contains(limit) else { throw LedgerError.validation }
+        var path = try base(spaceID) + "/activity?limit=\(limit)"
+        if let cursor {
+            // The cursor is opaque. Encode it so it cannot change the query.
+            let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")
+            guard let encoded = cursor.addingPercentEncoding(withAllowedCharacters: allowed) else { throw LedgerError.validation }
+            path += "&cursor=\(encoded)"
+        }
+        let url = path
+        return try await call { try await client.get(url) }
+    }
+
     func resetBalance(spaceID: String, confirmName: String, note: String?) async throws -> LedgerSummary {
         let path = try base(spaceID) + "/reset"
         struct Reply: Decodable { let summary: LedgerSummary }

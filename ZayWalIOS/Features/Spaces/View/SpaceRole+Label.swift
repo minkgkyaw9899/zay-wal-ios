@@ -5,7 +5,7 @@ extension SpaceRole {
         switch self {
         case .owner: "Owner"
         case .editor: "Editor"
-        case .viewer: "Viewer"
+        case .viewer: "Reader"
         }
     }
 }
