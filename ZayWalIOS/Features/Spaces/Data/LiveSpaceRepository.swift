@@ -8,6 +8,8 @@ nonisolated struct LiveSpaceRepository: SpaceRepository {
     private struct InviteReply: Decodable { let invite: Invite }
     private struct CreateBody: Encodable { let id: String; let name: String; let currency: Currency; let timezone: String }
     private struct EmptyBody: Encodable {}
+    private struct Empty: Decodable {}
+    private struct ConfirmBody: Encodable { let confirmName: String }
     private struct TokenBody: Encodable { let token: String }
 
     func spaces() async throws -> [SpaceSummary] {
@@ -36,6 +38,21 @@ nonisolated struct LiveSpaceRepository: SpaceRepository {
 
     func acceptInvite(token: String) async throws -> JoinResult {
         try await call { try await client.send("v1/invites/accept", body: TokenBody(token: token)) }
+    }
+
+    func deleteCheck(spaceID: String) async throws -> DeleteCheck {
+        guard let id = UUID(uuidString: spaceID)?.uuidString.lowercased() else { throw SpaceError.notFound }
+        return try await call { try await client.get("v1/spaces/\(id)/delete-check") }
+    }
+
+    func deleteSpace(spaceID: String, confirmName: String) async throws {
+        guard let id = UUID(uuidString: spaceID)?.uuidString.lowercased() else { throw SpaceError.notFound }
+        let _: Empty = try await call { try await client.send("v1/spaces/\(id)/delete", body: ConfirmBody(confirmName: confirmName)) }
+    }
+
+    func leaveSpace(spaceID: String) async throws {
+        guard let id = UUID(uuidString: spaceID)?.uuidString.lowercased() else { throw SpaceError.notFound }
+        let _: Empty = try await call { try await client.send("v1/spaces/\(id)/leave", body: EmptyBody()) }
     }
 
     private func call<T>(_ operation: () async throws -> T) async throws -> T {

@@ -63,6 +63,10 @@ actor FakeLedgerRepository: LedgerRepository {
 
     func members(spaceID: String) async throws -> [Member] {
         try await delay()
+        return memberSummaries()
+    }
+
+    private func memberSummaries() -> [Member] {
         let shares = cycleShares(live.reduce(0) { $0 + $1.amount })
         return people.indices.map { index in
             let person = people[index]
@@ -89,6 +93,86 @@ actor FakeLedgerRepository: LedgerRepository {
         try await delay()
         guard inCycle(date) else { throw LedgerError.dateOutOfCycle }
         return daySummary(date)
+    }
+
+    func days(spaceID: String, from: String, to: String, payerID: String?) async throws -> DayList {
+        try await delay()
+        guard from <= to, inCycle(from), inCycle(to) else { throw LedgerError.validation }
+        var rows: [DayTotal] = []
+        var day = from
+        while day <= to, rows.count < 62 {
+            let list = live.filter { $0.date == day && (payerID == nil || $0.payer.id == payerID) }
+            rows.append(DayTotal(date: day, total: list.reduce(0) { $0 + $1.amount }, count: list.count))
+            day = calendar.addingDays(1, to: day)
+        }
+        rows.reverse()
+        return DayList(items: rows, total: rows.reduce(0) { $0 + $1.total })
+    }
+
+    /// Fake history: the live open cycle plus 60 invented closed cycles (about 14 months), so months and
+    /// years have something to group. Month and year rows group cycles by their end date, a simplification
+    /// of "by expense date" (R-HIST-1) that is fine for a fake.
+    func history(spaceID: String, period: HistoryPeriod, cursor: String?) async throws -> HistoryPage {
+        try await delay()
+        let cycles = cycleRows()
+        let rows: [HistoryRow]
+        switch period {
+        case .cycle:
+            rows = cycles
+        case .month, .year:
+            let length = period == .month ? 7 : 4
+            let groups = Dictionary(grouping: cycles) { String($0.endDate.prefix(length)) }
+            rows = groups.map { key, list in
+                HistoryRow(
+                    key: key, period: period.rawValue, startDate: list.map(\.startDate).min() ?? key,
+                    endDate: list.map(\.endDate).max() ?? key, spent: list.reduce(0) { $0 + $1.spent },
+                    topUps: list.reduce(0) { $0 + $1.topUps }, expenseCount: list.reduce(0) { $0 + $1.expenseCount },
+                    state: nil, over: nil, left: nil)
+            }.sorted { $0.key > $1.key }
+        }
+        let pageSize = 20
+        let offset = cursor.flatMap(Int.init) ?? 0
+        let page = Array(rows.dropFirst(offset).prefix(pageSize))
+        let next = offset + pageSize < rows.count ? String(offset + pageSize) : nil
+        return HistoryPage(items: page, nextCursor: next)
+    }
+
+    func cycleDetail(spaceID: String, cycleID: String) async throws -> CycleDetail {
+        try await delay()
+        if cycleID == "c-1" {
+            let now = snapshot()
+            return CycleDetail(cycle: now.cycle, status: now.status, members: memberSummaries())
+        }
+        guard let row = cycleRows().first(where: { $0.key == cycleID }) else { throw LedgerError.notFound }
+        let shares = largestRemainder(row.spent, weights: people.map { _ in 1 })
+        let paid = largestRemainder(row.topUps, weights: people.map { _ in 1 })
+        let members = people.indices.map {
+            Member(
+                id: people[$0].id, displayName: people[$0].name, role: people[$0].isMe ? .owner : .editor,
+                isCollector: people[$0].isCollector, isMe: people[$0].isMe,
+                share: shares[$0], paidIn: paid[$0], balance: paid[$0] - shares[$0])
+        }
+        return CycleDetail(
+            cycle: .init(id: row.key, startDate: row.startDate, endDate: row.endDate, state: "closed"),
+            status: .init(available: row.topUps, spent: row.spent, over: row.over ?? 0, left: row.left ?? 0),
+            members: members)
+    }
+
+    private func cycleRows() -> [HistoryRow] {
+        let now = snapshot()
+        var rows = [HistoryRow(
+            key: "c-1", period: "cycle", startDate: startDate, endDate: endDate, spent: now.status.spent,
+            topUps: now.status.available, expenseCount: live.count, state: "open", over: now.status.over, left: now.status.left)]
+        for i in 1...60 {
+            let end = calendar.addingDays(-1 - 7 * (i - 1), to: startDate)
+            let spent = (60_000 + (i * 7_919 * 13) % 70_000) / 50 * 50
+            let topUps = i % 3 == 0 ? 125_000 : 100_000
+            rows.append(HistoryRow(
+                key: "h-\(i)", period: "cycle", startDate: calendar.addingDays(-6, to: end), endDate: end,
+                spent: spent, topUps: topUps, expenseCount: 8 + (i * 5) % 12, state: "closed",
+                over: max(0, spent - topUps), left: max(0, topUps - spent)))
+        }
+        return rows
     }
 
     // MARK: Writes

@@ -1,6 +1,6 @@
 # Plan: Ledger slice 1 (cost status, daily spend, add and edit expense, my total)
 
-Docs commit: `3931f45` (zaywal-docs branch `docs/spaces-server-handoff`: `features/ledger/{intent,spec}.md`, approved 2026-12-12).
+Docs commit: `aa38271` (zaywal-docs branch `docs/spaces-server-handoff`: `features/ledger/{intent,spec}.md`, approved 2026-12-12).
 Rules: BUSINESS_LOGIC 5.2, 5.3, 6, 7.2, 7.4, 7.5, 7.9, 13. Scenarios L1 to L11 in `features/ledger/spec.md`.
 
 ## Decided
@@ -39,3 +39,33 @@ Build with zero warnings from our code, paste output. No automated tests (decide
 - **Top-up (collector only):** `TopUp`, `TopUpDraft`, repository `topUps` and `recordTopUp`, `TopUpEditorViewModel`, `TopUpsView` (list) and `TopUpEditorView` (member, amount, date). A "Fund" section on the Space screen shows what was collected and a Record top-up button for collectors. The fake replays top-ups and expenses in time order (R-FUND-3).
 - **Day detail:** `DaySummary` (total, present count, per person, per-member share and presence), `DayView` shows the summary, the expenses and a "Who was there" list with a present toggle (Owner and Editor). Per-person is informational, the cycle share stays person-days (7.2). The fake now splits the cycle by person-days with largest remainder.
 - Risks: per-person for a day differs from the cycle share by design, the footer says so. Attendance changes move everyone's share, always show the server's new numbers.
+
+## Slice 2 (2026-12-14): top tabs, daily filter, quick add, history
+Spec: `features/ledger/spec.md` "Slice 2". Rules: BUSINESS_LOGIC 0.8 sections 6.6, 6.7.
+Decided with the product owner: filter = period plus who paid. History weekly = billing cycles, monthly and yearly = calendar in the Space timezone, month and year are totals only.
+
+### Screen
+`SpaceDetailView` keeps the cost status card on top, then a scrollable top tab strip with four tabs (Daily, People, History, Settings; a horizontal strip so Burmese labels and large Dynamic Type never clip), then the tab content. Invite lives in the Settings tab. Toolbar `+` (add expense) stays the single primary action.
+1. **Daily spend:** filter bar (Period menu, Paid by menu, active filters shown as chips with a clear button), "Open a day" date picker, one row per day with total and a trailing `+` (44 pt, Owner and Editor only) that opens the add sheet for that day. Filtered total shown above the rows.
+2. **Top-ups and people:** Fund (collected, Record top-up for collectors), my breakdown link, people rows (cost, paid in, over or left with icon plus words), top-ups list.
+3. **History:** Weeks / Months / Years switch, rows with total cost, top-ups, expense count, red or green status for cycles. Cycle rows open `CycleDetailView` (status and each member's share). Pagination by `nextCursor`.
+
+4. **Settings:** Space info (name, currency, timezone, cycle length, collection day, my role), Members (name, role, Collector mark, no email), Invite members (reuses `InviteView`), Leave space (hidden for the Owner, who sees why), Delete space (Owner only): loads `delete-check`, lists every blocking reason, confirmation names the Space and needs its name typed. Later: rename, roles and collectors, ownership transfer, archive.
+
+### Code
+- `Features/Ledger/Model`: `DayFilter` (period, payer), `HistoryPeriod`, `HistoryRow`, `DayList` (items, total).
+- `Features/Ledger/Data`: `LedgerRepository` gains `days(spaceID:from:to:payerID:)`, `history(spaceID:period:cursor:)`, `cycleDetail(spaceID:cycleID:)`, `deleteCheck(spaceID:)`, `deleteSpace(spaceID:confirmName:)`, `leaveSpace(spaceID:)` (these three live on `SpaceRepository` since they act on the Space; fake and live). Live and fake. The fake seeds six closed cycles across months and one year back, generated from fake data only.
+- `Features/Ledger/ViewModel`: `LedgerViewModel` tab state, `DailyViewModel` (filter, rows, quick add target), `HistoryViewModel`.
+- `Features/Ledger/View`: `LedgerTabs`, `DailyTab`, `PeopleTab`, `HistoryTab`, `FilterBar`, `HistoryRow` view, `CycleDetailView`, `SettingsTab`, `DeleteSpaceView`, `DeleteBlockedReason+Message`. After delete or leave the app pops to Home and refreshes the list. Existing sections move out of `SpaceDetailView` into these.
+- Strings: en and my. Reuse `MoneyText`, `StatusLabel`, `MoneyFormatter`. No new colours.
+
+### Risks
+- Server has none of these endpoints, same as before: fake only, live unverified.
+- A filter shows partial totals next to the unfiltered status card. The filtered total is labelled so it is never read as the week total.
+- Month totals can differ from the sum of cycles (R-HIST-4). The History footer says so.
+- Large history lists: paged, no client math on money.
+- Delete is destructive and hard to undo: server is the gate, UI only mirrors `delete-check`. Fake never really deletes anything outside memory. Real data must not be used to test it.
+- Leave and delete have no server yet (fake only).
+
+### Verification
+Build with zero warnings, paste output. No automated tests (decided). Simulator on the fake: four tabs, filter by period and payer, empty days, quick add on yesterday, History weeks, months, years, cycle detail, Settings (info, members, invite, leave, delete blocked and allowed), Viewer view. Light and Dark, largest text, Burmese. Agents: `ledger-reviewer`, `ui-reviewer`, then `verifier` (told not to disturb the user's simulator).

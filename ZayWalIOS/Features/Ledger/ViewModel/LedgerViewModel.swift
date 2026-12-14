@@ -17,6 +17,10 @@ final class LedgerViewModel {
 
     private let repository: any LedgerRepository
     private var membersTask: Task<Void, Never>?
+    /// Bumped after every successful load, so tab models refetch on pull to refresh too.
+    private(set) var refreshCount = 0
+    @ObservationIgnored private var dailyModel: DailyViewModel?
+    @ObservationIgnored private var historyModel: HistoryViewModel?
 
     init(space: SpaceSummary, repository: any LedgerRepository) {
         self.space = space
@@ -29,29 +33,6 @@ final class LedgerViewModel {
     /// Only collectors record top-ups (BUSINESS_LOGIC 3.3). The server enforces it.
     var isCollector: Bool { me?.isCollector ?? false }
 
-    struct DayRow: Identifiable, Hashable {
-        let date: String
-        let total: Int
-        let count: Int
-        var id: String { date }
-    }
-
-    /// Every day of the cycle up to today, newest first, including days with nothing recorded,
-    /// so a forgotten day is easy to spot and fill in.
-    var dayRows: [DayRow] {
-        guard let snapshot else { return [] }
-        let totals = Dictionary(uniqueKeysWithValues: snapshot.days.map { ($0.date, $0) })
-        let last = min(snapshot.cycle.endDate, calendar.today())
-        var rows: [DayRow] = []
-        var day = snapshot.cycle.startDate
-        while day <= last, rows.count < 31 {
-            rows.append(DayRow(date: day, total: totals[day]?.total ?? 0, count: totals[day]?.count ?? 0))
-            day = calendar.addingDays(1, to: day)
-        }
-        // Days with expenses beyond today (dated ahead) still show.
-        for extra in snapshot.days where extra.date > last { rows.append(DayRow(date: extra.date, total: extra.total, count: extra.count)) }
-        return rows.sorted { $0.date > $1.date }
-    }
 
     func load() async {
         guard !isLoading else { return }
@@ -62,6 +43,7 @@ final class LedgerViewModel {
             async let people = repository.members(spaceID: space.id)
             (snapshot, members) = try await (cycle, people)
             error = nil
+            refreshCount += 1
         } catch {
             // A cancelled pull to refresh is not a failure.
             guard !Task.isCancelled else { return }
@@ -114,6 +96,25 @@ final class LedgerViewModel {
         guard let snapshot else { return nil }
         return ExpenseEditorViewModel(
             mode: mode, space: space, calendar: calendar, cycle: snapshot.cycle, members: members, repository: repository)
+    }
+
+    /// One model per Space screen, so a filter or period survives switching tabs.
+    func makeDaily() -> DailyViewModel {
+        if let dailyModel { return dailyModel }
+        let model = DailyViewModel(space: space, calendar: calendar, repository: repository)
+        dailyModel = model
+        return model
+    }
+
+    func makeHistory() -> HistoryViewModel {
+        if let historyModel { return historyModel }
+        let model = HistoryViewModel(space: space, repository: repository)
+        historyModel = model
+        return model
+    }
+
+    func cycleDetail(id: String) async throws -> CycleDetail {
+        try await repository.cycleDetail(spaceID: space.id, cycleID: id)
     }
 
     func makeDay(date: String) -> DayViewModel {

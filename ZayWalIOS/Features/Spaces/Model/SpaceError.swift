@@ -9,6 +9,8 @@ nonisolated enum SpaceError: Error, Equatable, Sendable {
     case spaceLimitReached
     case forbidden
     case notFound
+    case deleteBlocked
+    case ownerMustTransfer
     case api(AuthError)
 
     init(_ error: AuthError) {
@@ -23,6 +25,8 @@ nonisolated enum SpaceError: Error, Equatable, Sendable {
         case "space_limit_reached": self = .spaceLimitReached
         case "forbidden": self = .forbidden
         case "not_found": self = .notFound
+        case "delete_blocked": self = .deleteBlocked
+        case "owner_must_transfer": self = .ownerMustTransfer
         default: self = .api(.server)
         }
     }

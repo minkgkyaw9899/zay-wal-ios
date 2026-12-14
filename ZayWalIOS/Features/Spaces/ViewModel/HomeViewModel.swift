@@ -26,6 +26,9 @@ final class HomeViewModel {
         }
     }
 
+    /// The user left or deleted a space.
+    func remove(_ id: String) { spaces.removeAll { $0.id == id } }
+
     func clearError() { error = nil }
 
     /// Shows a space right away, then the next refresh confirms it with the server.

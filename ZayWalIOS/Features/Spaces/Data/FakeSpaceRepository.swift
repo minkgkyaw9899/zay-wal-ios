@@ -4,6 +4,8 @@ import Foundation
 /// In-memory stand-in until the server ships Spaces. Fake data only.
 /// Test tokens (43 characters): `A` x43 valid, `B` x43 expired, `C` x43 space full,
 /// `D` x43 already a member, anything else is invalid.
+/// Delete hooks by space name: "Sunrise House" is blocked for all four reasons, a name starting with
+/// "Delete me" may be deleted, any other space is blocked by recent activity (it was just created).
 final class FakeSpaceRepository: SpaceRepository, @unchecked Sendable {
     // @unchecked Sendable: all mutable state is guarded by `lock`.
     private let lock = NSLock()
@@ -73,6 +75,40 @@ final class FakeSpaceRepository: SpaceRepository, @unchecked Sendable {
         case Self.expiredToken: throw SpaceError.inviteExpired
         default: throw SpaceError.inviteInvalid
         }
+    }
+
+    func deleteCheck(spaceID: String) async throws -> DeleteCheck {
+        try await delay()
+        let space = try ownedSpace(spaceID)
+        return DeleteCheck(allowed: deleteReasons(space).isEmpty, reasons: deleteReasons(space))
+    }
+
+    func deleteSpace(spaceID: String, confirmName: String) async throws {
+        try await delay()
+        let space = try ownedSpace(spaceID)
+        guard deleteReasons(space).isEmpty else { throw SpaceError.deleteBlocked }
+        guard confirmName == space.name else { throw AuthError.validationFailed }
+        lock.withLock { items.removeAll { $0.id == spaceID } }
+    }
+
+    func leaveSpace(spaceID: String) async throws {
+        try await delay()
+        let space = lock.withLock { items.first { $0.id == spaceID } }
+        guard let space else { throw SpaceError.notFound }
+        if space.role == .owner { throw SpaceError.ownerMustTransfer }
+        lock.withLock { items.removeAll { $0.id == spaceID } }
+    }
+
+    private func ownedSpace(_ id: String) throws -> SpaceSummary {
+        guard let space = lock.withLock({ items.first { $0.id == id } }) else { throw SpaceError.notFound }
+        guard space.role == .owner else { throw SpaceError.forbidden }
+        return space
+    }
+
+    private func deleteReasons(_ space: SpaceSummary) -> [DeleteBlockReason] {
+        if space.name == "Sunrise House" { return [.openDues, .outstandingAdvances, .fundNotZero, .recentActivity] }
+        if space.name.hasPrefix("Delete me") { return [] }
+        return [.recentActivity]
     }
 
     private func delay() async throws { try await Task.sleep(for: .milliseconds(300)) }

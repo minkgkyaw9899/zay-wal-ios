@@ -39,6 +39,14 @@ nonisolated struct LedgerCalendar: Sendable {
         return date.formatted(style)
     }
 
+    /// "December 2026" for a key like "2026-12", in the user's language and the Space timezone.
+    func monthLabel(for key: String, locale: Locale) -> String {
+        guard let date = date(from: key + "-01") else { return key }
+        var style = Date.FormatStyle(timeZone: timeZone).month(.wide).year()
+        style.locale = locale
+        return date.formatted(style)
+    }
+
     func addingDays(_ days: Int, to day: String) -> String {
         guard let start = date(from: day), let moved = calendar.date(byAdding: .day, value: days, to: start) else { return day }
         return self.day(from: moved)

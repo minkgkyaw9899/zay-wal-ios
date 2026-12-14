@@ -70,6 +70,31 @@ nonisolated struct LiveLedgerRepository: LedgerRepository {
         return try await call { try await client.send(path, body: VersionBody(version: version)) }
     }
 
+    func days(spaceID: String, from: String, to: String, payerID: String?) async throws -> DayList {
+        guard Self.isDay(from), Self.isDay(to) else { throw LedgerError.validation }
+        var path = try base(spaceID) + "/days?from=\(from)&to=\(to)"
+        if let payerID { path += "&payerId=\(try uuid(payerID))" }
+        let url = path
+        return try await call { try await client.get(url) }
+    }
+
+    func history(spaceID: String, period: HistoryPeriod, cursor: String?) async throws -> HistoryPage {
+        var path = try base(spaceID) + "/history?period=\(period.rawValue)"
+        if let cursor {
+            // The cursor is opaque. Encode it so it cannot change the query.
+            let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")
+            guard let encoded = cursor.addingPercentEncoding(withAllowedCharacters: allowed) else { throw LedgerError.validation }
+            path += "&cursor=\(encoded)"
+        }
+        let url = path
+        return try await call { try await client.get(url) }
+    }
+
+    func cycleDetail(spaceID: String, cycleID: String) async throws -> CycleDetail {
+        let path = try base(spaceID) + "/cycles/\(try uuid(cycleID))"
+        return try await call { try await client.get(path) }
+    }
+
     func topUps(spaceID: String) async throws -> [TopUp] {
         let path = try base(spaceID) + "/topups"
         let reply: Items<TopUp> = try await call { try await client.get(path) }

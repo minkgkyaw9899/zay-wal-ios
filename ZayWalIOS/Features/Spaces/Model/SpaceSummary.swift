@@ -10,4 +10,8 @@ nonisolated struct SpaceSummary: Codable, Identifiable, Hashable, Sendable {
     let timezone: String
     let role: SpaceRole
     let memberCount: Int
+    /// Shown on the Settings tab. Older servers may omit them.
+    var cycleLengthDays: Int? = nil
+    /// 0 is Sunday.
+    var collectionDay: Int? = nil
 }

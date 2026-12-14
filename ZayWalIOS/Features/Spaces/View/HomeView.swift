@@ -33,7 +33,7 @@ struct HomeView: View {
             content
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationDestination(for: SpaceSummary.self) { space in
-                    SpaceDetailView(space: space, repository: repository, ledger: ledger)
+                    SpaceDetailView(space: space, repository: repository, ledger: ledger) { model.remove($0) }
                 }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {

@@ -18,6 +18,10 @@ extension SpaceError {
             "You do not have permission to do that."
         case .notFound:
             "We could not find that space. Pull down to refresh your list."
+        case .deleteBlocked:
+            "This space cannot be deleted yet. Check the reasons on the delete screen."
+        case .ownerMustTransfer:
+            "The owner cannot leave. Transfer ownership to another member first."
         case .api(let error):
             error.message
         }
