@@ -1,29 +1,41 @@
 import SwiftUI
 
 /// Owner only (BUSINESS_LOGIC 10.2, 10.5). Shows every reason the server gives, and only lets the Owner
-/// delete when the server says it is allowed and the Space name is typed exactly.
+/// send a deletion request when the server says it is allowed. A confirmation names the Space.
+/// Every other member must approve in Requests, so nothing is deleted here.
 struct DeleteSpaceView: View {
     let space: SpaceSummary
+    let membership: MembershipViewModel
     let onDeleted: () -> Void
 
-    @State private var model: SpaceAdminViewModel
-    @State private var typedName = ""
+    @State private var isConfirming = false
+    @State private var isSent = false
 
-    init(space: SpaceSummary, repository: any SpaceRepository, onDeleted: @escaping () -> Void) {
+    init(space: SpaceSummary, membership: MembershipViewModel, onDeleted: @escaping () -> Void) {
         self.space = space
+        self.membership = membership
         self.onDeleted = onDeleted
-        _model = State(initialValue: SpaceAdminViewModel(space: space, repository: repository))
+    }
+
+    /// Sent now, or an open deletion request already exists (so a second one would be refused).
+    private var alreadySent: Bool { isSent || membership.open.contains { $0.type == .deleteSpace } }
+
+    /// Only member: nobody else can vote, so the deletion needs no approval (BUSINESS_LOGIC 9.2a).
+    private var isAlone: Bool { membership.hasLoadedMembers && membership.members.count == 1 }
+
+    private var confirmTitle: Text {
+        isAlone ? Text("Delete \(space.name)?") : Text("Send a request to delete \(space.name)?")
     }
 
     private var canDelete: Bool {
-        (model.check?.allowed ?? false) && typedName == space.name && !model.isWorking
+        (membership.check?.allowed ?? false) && !membership.isWorking && !alreadySent
     }
 
     var body: some View {
         Form {
-            if let error = model.error { Section { SpaceErrorBanner(error: error) } }
+            if let error = membership.error { Section { SpaceErrorBanner(error: error) } }
             Section {
-                if let check = model.check {
+                if let check = membership.check {
                     if check.allowed {
                         Label("Nothing stops you from deleting this space.", systemImage: "checkmark.circle.fill")
                             .foregroundStyle(Token.within)
@@ -37,45 +49,67 @@ struct DeleteSpaceView: View {
                             .frame(minHeight: 44)
                         }
                     }
-                } else if model.error == nil {
+                } else if membership.error == nil {
                     ProgressView().accessibilityLabel("Loading")
                 } else {
-                    Button("Try again") { Task { await model.loadCheck() } }
+                    Button("Try again") { Task { await membership.loadCheck() } }
                         .frame(minHeight: 44)
                 }
             } header: {
                 Text("Before you delete")
             } footer: {
-                Text("The space leaves everyone's list and is erased after 30 days.")
+                if isAlone {
+                    Text("You are the only member, so nobody needs to approve. The space leaves your list and is erased after 30 days.")
+                } else {
+                    Text("Every other member must approve within 7 days. If they all do, the space leaves everyone's list and is erased after 30 days.")
+                }
             }
-            if model.check?.allowed == true {
+            if membership.check?.allowed == true {
                 Section {
-                    TextField("Space name", text: $typedName)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .frame(minHeight: 44)
-                    Button(role: .destructive) {
-                        // Send the stored name. The typed text already matched it.
-                        Task { if await model.delete(confirmName: space.name) { onDeleted() } }
-                    } label: {
-                        if model.isWorking {
-                            ProgressView().accessibilityLabel("Deleting")
-                        } else {
+                    if alreadySent {
+                        Label("Request sent. Members approve it in Requests.", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(Token.within)
+                            .frame(minHeight: 44)
+                    }
+                    Button(role: .destructive) { isConfirming = true } label: {
+                        if membership.isWorking {
+                            ProgressView().accessibilityLabel("Sending")
+                        } else if isAlone {
                             Text("Delete space")
+                        } else {
+                            Text("Send deletion request")
                         }
                     }
                     .disabled(!canDelete)
                     .frame(minHeight: 44)
-                } header: {
-                    Text("Type the space name to confirm")
-                } footer: {
-                    Text("Type \(space.name) exactly to delete it.")
                 }
+            }
+        }
+        .alert(confirmTitle, isPresented: $isConfirming) {
+            Button("Cancel", role: .cancel) {}
+            Button(isAlone ? "Delete space" : "Send deletion request", role: .destructive) {
+                Task {
+                    if await membership.requestDelete(confirmName: space.name) {
+                        if membership.isGone { onDeleted() } else { isSent = true }
+                    }
+                }
+            }
+        } message: {
+            if isAlone {
+                Text("You are the only member, so nobody needs to approve. The space leaves your list and is erased after 30 days.")
+            } else {
+                Text("Every other member must approve within 7 days. If they all do, the space leaves everyone's list and is erased after 30 days.")
             }
         }
         .navigationTitle("Delete space")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await model.loadCheck() }
+        .task { await membership.loadCheck() }
+        .task { if !membership.hasLoadedMembers { await membership.loadMembers() } }
+        .onAppear { membership.clearError() }
+        .onChange(of: membership.error) { _, failure in
+            // The server found something new that blocks it. Show the fresh reasons.
+            if failure == .deleteBlocked { Task { await membership.loadCheck() } }
+        }
     }
 }
 

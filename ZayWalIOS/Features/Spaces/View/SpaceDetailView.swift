@@ -3,12 +3,13 @@ import SwiftUI
 /// The ledger home of a Space: the cost status on top, then four top tabs
 /// (Daily spend, Top-up, History, Settings).
 struct SpaceDetailView: View {
-    let space: SpaceSummary
     let repository: any SpaceRepository
     /// Called after the user leaves or deletes the space, so Home drops it.
     let onRemoved: (String) -> Void
 
+    @State private var space: SpaceSummary
     @State private var model: LedgerViewModel
+    @State private var membership: MembershipViewModel
     @State private var tab: LedgerTab = .daily
     @State private var isInviting = false
     @State private var editor: ExpenseEditorViewModel?
@@ -16,11 +17,15 @@ struct SpaceDetailView: View {
     @State private var selectedDay: DayRoute?
     @Environment(\.dismiss) private var dismiss
 
-    init(space: SpaceSummary, repository: any SpaceRepository, ledger: any LedgerRepository, onRemoved: @escaping (String) -> Void) {
-        self.space = space
+    init(
+        space: SpaceSummary, repository: any SpaceRepository, ledger: any LedgerRepository,
+        membership: any MembershipRepository, onChanged: @escaping (SpaceSummary) -> Void, onRemoved: @escaping (String) -> Void
+    ) {
         self.repository = repository
         self.onRemoved = onRemoved
+        _space = State(initialValue: space)
         _model = State(initialValue: LedgerViewModel(space: space, repository: ledger))
+        _membership = State(initialValue: MembershipViewModel(space: space, repository: membership, onSpaceChanged: onChanged))
     }
 
     var body: some View {
@@ -50,6 +55,10 @@ struct SpaceDetailView: View {
             .navigationDestination(for: DayRoute.self) { DayView(ledger: model, date: $0.date) }
             .navigationDestination(item: $selectedDay) { DayView(ledger: model, date: $0.date) }
             .task { await model.load() }
+            .onChange(of: membership.space) { _, updated in
+                space = updated
+                model.update(space: updated)
+            }
             .sheet(isPresented: $isInviting) { InviteView(space: space, repository: repository) }
             .sheet(item: $editor) { editor in
                 ExpenseEditorView(model: editor) { model.apply($0.summary) }
@@ -78,7 +87,7 @@ struct SpaceDetailView: View {
                     HistoryTab(ledger: model, snapshot: snapshot)
                 case .settings:
                     SettingsTab(
-                        space: space, ledger: model, repository: repository,
+                        space: space, ledger: model, membership: membership,
                         onInvite: { isInviting = true }, onRemoved: removed, onReset: { tab = .daily })
                 }
             }

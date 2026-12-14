@@ -5,7 +5,7 @@ import Observation
 /// Nothing here calculates money. After every write the server's new `LedgerSummary` replaces the old one.
 @Observable
 final class LedgerViewModel {
-    let space: SpaceSummary
+    private(set) var space: SpaceSummary
     let calendar: LedgerCalendar
     private(set) var snapshot: LedgerSummary?
     private(set) var members: [Member] = []
@@ -29,6 +29,9 @@ final class LedgerViewModel {
         self.repository = repository
         calendar = LedgerCalendar(timeZoneIdentifier: space.timezone)
     }
+
+    /// A rename or my own role changed in Settings.
+    func update(space: SpaceSummary) { self.space = space }
 
     var canEdit: Bool { space.role.canEditExpenses }
     var me: Member? { members.first(where: \.isMe) }

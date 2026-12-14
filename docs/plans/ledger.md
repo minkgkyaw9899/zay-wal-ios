@@ -1,6 +1,6 @@
 # Plan: Ledger slice 1 (cost status, daily spend, add and edit expense, my total)
 
-Docs commit: `412d0f9` (zaywal-docs branch `docs/spaces-server-handoff`: `features/ledger/{intent,spec}.md`, approved 2026-12-12).
+Docs commit: `e4e5555` (zaywal-docs branch `docs/spaces-server-handoff`: `features/ledger/{intent,spec}.md`, approved 2026-12-12).
 Rules: BUSINESS_LOGIC 5.2, 5.3, 6, 7.2, 7.4, 7.5, 7.9, 13. Scenarios L1 to L11 in `features/ledger/spec.md`.
 
 ## Decided
@@ -79,8 +79,16 @@ Spec: `zaywal-docs/features/ledger/spec.md` "Slice 3", BUSINESS_LOGIC 0.9 (docs 
 - **Verification:** build, then hand-check scenarios 17.24 to 17.28 in the simulator. No automated tests (decided).
 
 ## Slice 4 (2026-12-14): rename, roles, removal, requests, ownership transfer
-Spec: `zaywal-docs/features/spaces/spec.md` "Slice 4", BUSINESS_LOGIC 0.10 (docs commit `819be8a`). Awaiting approval.
+Spec: `zaywal-docs/features/spaces/spec.md` "Slice 4", BUSINESS_LOGIC 0.10 (docs commits `819be8a` to `1b61fb0`). Built.
 - **Decided by the product owner:** Owner renames and changes others' roles without approval. Any member lowers their own role without approval, nobody raises their own. The Owner cannot lower their own role, only transfer ownership. Removal needs a strict majority of voters (Owner can block). Deleting a space needs the Owner's request plus every other member's approval within 7 days. A Requests list in Settings shows what needs my vote.
 - **Code:** new `Features/Spaces/Model/SpaceRequest.swift` (request, vote, status), `SpaceRepository` gains `rename`, `setRole`, `createRequest`, `requests`, `vote`, `cancelRequest`. New views `MemberDetailView` (change role, remove), `RequestsView` and row, `RenameSpaceView`, `TransferOwnershipView`. `DeleteSpaceView` now sends a request instead of deleting. Fake repository mimics voters, majority, Owner block and expiry (fake people, no real data).
 - **Risks:** server contract is new and unverified. Removal and deletion are consequential, so every confirmation names the person or space. A rename changes the name the delete confirmation needs. Burmese needs native review, no Vietnamese.
 - **Verification:** build, then hand-check scenarios 17.29 to 17.33. No automated tests (decided).
+
+**As built (differences from the first plan):**
+- `MembershipRepository` also owns `deleteCheck` and `leave`, because the server has none of these yet. Debug uses `FakeMembershipRepository`, `ZAYWAL_LIVE_MEMBERSHIP=1` tries live. `SpaceAdminViewModel` was removed, `MembershipViewModel` replaces it.
+- Deleting a space no longer asks to type the name. The button opens an alert that names the Space. In a space with one member nobody needs to approve (BUSINESS_LOGIC 9.2a). Reset balance still asks for the typed name.
+- Leave, transfer, lower role, removal and approve confirmations are centered alerts, not confirmation dialogs (a dialog anchored to the wrong row on large phones).
+- Request ids are kept only across a lost connection and freed after any server answer.
+- Languages: English and Burmese only (no Vietnamese).
+- Handoff prompts for the other teams: `zaywal-docs/handoff/SERVER_LEDGER_PROMPT.md`, `ANDROID_LEDGER_PROMPT.md`.

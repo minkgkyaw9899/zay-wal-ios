@@ -22,6 +22,18 @@ extension SpaceError {
             "This space cannot be deleted yet. Check the reasons on the delete screen."
         case .ownerMustTransfer:
             "The owner cannot leave. Transfer ownership to another member first."
+        case .ownerRoleLocked:
+            "The owner's role cannot be changed. To hand over the space, transfer ownership instead."
+        case .requestExists:
+            "There is already an open request for this. Find it in Requests."
+        case .requestClosed:
+            "This request has already ended. Pull down to refresh the list."
+        case .alreadyVoted:
+            "You have already voted on this request."
+        case .notAVoter:
+            "You cannot vote on this request."
+        case .memberNotFound:
+            "We could not find that member. Pull down to refresh the list."
         case .api(let error):
             error.message
         }

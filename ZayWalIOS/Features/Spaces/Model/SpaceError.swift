@@ -11,6 +11,12 @@ nonisolated enum SpaceError: Error, Equatable, Sendable {
     case notFound
     case deleteBlocked
     case ownerMustTransfer
+    case ownerRoleLocked
+    case requestExists
+    case requestClosed
+    case alreadyVoted
+    case notAVoter
+    case memberNotFound
     case api(AuthError)
 
     init(_ error: AuthError) {
@@ -27,6 +33,12 @@ nonisolated enum SpaceError: Error, Equatable, Sendable {
         case "not_found": self = .notFound
         case "delete_blocked": self = .deleteBlocked
         case "owner_must_transfer": self = .ownerMustTransfer
+        case "owner_role_locked": self = .ownerRoleLocked
+        case "request_exists": self = .requestExists
+        case "request_closed": self = .requestClosed
+        case "already_voted": self = .alreadyVoted
+        case "not_a_voter": self = .notAVoter
+        case "member_not_found": self = .memberNotFound
         default: self = .api(.server)
         }
     }

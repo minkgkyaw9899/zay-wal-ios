@@ -2571,17 +2571,6 @@
         }
       }
     },
-    "The space leaves everyone's list and is erased after 30 days.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "အိမ်ထောင်စုသည် လူတိုင်း၏စာရင်းမှ ပျောက်သွားပြီး ရက် ၃၀ အကြာတွင် ဖျက်ပစ်မည်။"
-          }
-        }
-      }
-    },
     "Type the space name to confirm": {
       "extractionState": "manual",
       "localizations": {
@@ -2589,17 +2578,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "အတည်ပြုရန် အိမ်ထောင်စုအမည် ရိုက်ပါ"
-          }
-        }
-      }
-    },
-    "Type %@ exactly to delete it.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဖျက်ရန် %@ ကို တိတိကျကျ ရိုက်ပါ။"
           }
         }
       }
@@ -2666,17 +2644,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ဤစစ်ထုတ်မှုအတွက် ပြစရာရက် မရှိပါ။ ကာလကွဲပြားစွာ ရွေးကြည့်ပါ။"
-          }
-        }
-      }
-    },
-    "Deleting": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဖျက်နေသည်"
           }
         }
       }
@@ -2787,17 +2754,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "လစဉ် ကုန်ကျစရိတ်ကို တစ်ဦးချင်း ရှိခဲ့သည့် ရက်အလိုက် ခွဲသည်။ အမည်အောက်ရှိ စာကြောင်းသည် နောက်ဆုံး ပြန်စပြီးကတည်းက လက်ကျန်ဖြစ်သည်။ အက်ပ်ထဲတွင် ငွေမပေးရပါ။ ကောက်ခံသူက ငွေသားကို မှတ်တမ်းတင်သည်။"
-          }
-        }
-      }
-    },
-    "Each person's share of this month, split by the days they were present.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဤလ၏ တစ်ဦးချင်း ဝေစုကို ရှိခဲ့သည့် ရက်အလိုက် ခွဲထားသည်။"
           }
         }
       }
@@ -3117,6 +3073,732 @@
           "stringUnit": {
             "state": "translated",
             "value": "ဤလအတွက် ပြရန် အဖွဲ့ဝင် မရှိပါ။ နောက်သို့ပြန်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "%lld of %lld approved": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld ဦးအနက် %1$lld ဦး ခွင့်ပြုပြီး"
+          }
+        }
+      }
+    },
+    "%lld waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ခု စောင့်နေသည်"
+          }
+        }
+      }
+    },
+    "An Editor adds and edits expenses. A Viewer only reads. The change takes effect now, no approval needed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တည်းဖြတ်သူသည် ကုန်ကျစရိတ် ထည့်နိုင်၊ ပြင်နိုင်သည်။ ကြည့်ရှုသူသည် ကြည့်ရုံသာ ဖြစ်သည်။ ပြောင်းလဲမှုသည် ယခုချက်ချင်း အကျိုးသက်ရောက်ပြီး ခွင့်ပြုချက် မလိုပါ။"
+          }
+        }
+      }
+    },
+    "Approve": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခွင့်ပြုရန်"
+          }
+        }
+      }
+    },
+    "Approved": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခွင့်ပြုပြီး"
+          }
+        }
+      }
+    },
+    "Reject": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပယ်ချရန်"
+          }
+        }
+      }
+    },
+    "Rejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပယ်ချပြီး"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပယ်ဖျက်ပြီး"
+          }
+        }
+      }
+    },
+    "Expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သက်တမ်းကုန်ပြီး"
+          }
+        }
+      }
+    },
+    "Cancel request": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပယ်ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Ask to remove %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန် တောင်းဆိုမည်"
+          }
+        }
+      }
+    },
+    "Asked by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုသူ %@"
+          }
+        }
+      }
+    },
+    "Choose the new owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်သစ်ကို ရွေးပါ"
+          }
+        }
+      }
+    },
+    "Delete this space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေရာကို ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Ends %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ တွင် ပြီးဆုံးမည်"
+          }
+        }
+      }
+    },
+    "Every other member must approve within 7 days. If they all do, the space leaves everyone's list and is erased after 30 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအဖွဲ့ဝင်အားလုံး ၇ ရက်အတွင်း ခွင့်ပြုရမည်။ အားလုံးခွင့်ပြုလျှင် ဤနေရာသည် လူတိုင်း၏စာရင်းမှ ပျောက်ပြီး ၃၀ ရက်အကြာတွင် ဖျက်ပစ်မည်။"
+          }
+        }
+      }
+    },
+    "Finished": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးဆုံးပြီး"
+          }
+        }
+      }
+    },
+    "Lower my role": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်၏အခန်းကဏ္ဍ လျှော့ရန်"
+          }
+        }
+      }
+    },
+    "Lower my role to Viewer": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်ကို ကြည့်ရှုသူသို့ လျှော့ရန်"
+          }
+        }
+      }
+    },
+    "Lower your role to Viewer?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အခန်းကဏ္ဍကို ကြည့်ရှုသူသို့ လျှော့မလား။"
+          }
+        }
+      }
+    },
+    "Make %@ the owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ပိုင်ရှင်ဖြစ်စေရန်"
+          }
+        }
+      }
+    },
+    "No requests. When someone asks to remove a member, delete the space or hand over ownership, it appears here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု မရှိပါ။ အဖွဲ့ဝင်ဖယ်ရှားရန်၊ နေရာဖျက်ရန် သို့မဟုတ် ပိုင်ရှင်လွှဲရန် တောင်းဆိုလျှင် ဤနေရာတွင် ပေါ်လာမည်။"
+          }
+        }
+      }
+    },
+    "Nobody is removed right away. More than half of the other members must approve in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ချက်ချင်း မည်သူမျှ မဖယ်ရှားပါ။ အခြားအဖွဲ့ဝင် တစ်ဝက်ထက်ပိုများများက တောင်းဆိုမှုများတွင် ခွင့်ပြုရမည်။"
+          }
+        }
+      }
+    },
+    "Rename space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေရာအမည် ပြောင်းရန်"
+          }
+        }
+      }
+    },
+    "Request sent. Members approve it in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီး။ အဖွဲ့ဝင်များက တောင်းဆိုမှုများတွင် ခွင့်ပြုရမည်။"
+          }
+        }
+      }
+    },
+    "Request sent. Other members vote in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီး။ အခြားအဖွဲ့ဝင်များက တောင်းဆိုမှုများတွင် မဲပေးမည်။"
+          }
+        }
+      }
+    },
+    "Request sent. The new owner accepts it in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီး။ ပိုင်ရှင်သစ်က တောင်းဆိုမှုများတွင် လက်ခံရမည်။"
+          }
+        }
+      }
+    },
+    "Requests": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှုများ"
+          }
+        }
+      }
+    },
+    "Send deletion request": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖျက်ရန် တောင်းဆိုမှု ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Send request": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Sending": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပို့နေသည်"
+          }
+        }
+      }
+    },
+    "Tap a member to change their role or ask to remove them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်ကို နှိပ်ပြီး အခန်းကဏ္ဍ ပြောင်းနိုင်သည် သို့မဟုတ် ဖယ်ရှားရန် တောင်းဆိုနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "The other members get a request to vote on. If it passes, %@ loses access to the space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအဖွဲ့ဝင်များက မဲပေးရန် တောင်းဆိုမှု ရမည်။ အတည်ပြုခံရလျှင် %@ သည် ဤနေရာကို မသုံးနိုင်တော့ပါ။"
+          }
+        }
+      }
+    },
+    "There is nobody else in this space yet. Invite someone first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေရာတွင် အခြားသူ မရှိသေးပါ။ အရင်ဆုံး တစ်ယောက်ကို ဖိတ်ပါ။"
+          }
+        }
+      }
+    },
+    "They must accept. After that they control the space and you become an Editor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သူတို့ လက်ခံရမည်။ ထို့နောက် သူတို့ ထိန်းချုပ်ပြီး သင်သည် တည်းဖြတ်သူ ဖြစ်လာမည်။"
+          }
+        }
+      }
+    },
+    "Votes on removing a member, deleting the space or handing over ownership.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်ဖယ်ရှားခြင်း၊ နေရာဖျက်ခြင်း သို့မဟုတ် ပိုင်ရှင်လွှဲခြင်းအတွက် မဲများ။"
+          }
+        }
+      }
+    },
+    "Waiting for your vote": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်မဲကို စောင့်နေသည်"
+          }
+        }
+      }
+    },
+    "You approved": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင် ခွင့်ပြုခဲ့သည်"
+          }
+        }
+      }
+    },
+    "You rejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင် ပယ်ချခဲ့သည်"
+          }
+        }
+      }
+    },
+    "You become an Editor once they accept. You stay a collector if you are one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သူတို့ လက်ခံလျှင် သင်သည် တည်းဖြတ်သူ ဖြစ်မည်။ ကောက်ခံသူဖြစ်ပါက ဆက်ဖြစ်နေမည်။"
+          }
+        }
+      }
+    },
+    "You can lower your own role at any time. Only the owner can give it back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်ကိုယ်ပိုင်အခန်းကဏ္ဍကို မည်သည့်အချိန်မဆို လျှော့နိုင်သည်။ ပိုင်ရှင်သာ ပြန်ပေးနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "You will no longer be able to add or edit expenses. Only the owner can give your role back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုန်ကျစရိတ် ထည့်ရန် သို့မဟုတ် ပြင်ရန် မရတော့ပါ။ ပိုင်ရှင်သာ သင့်အခန်းကဏ္ဍကို ပြန်ပေးနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန်"
+          }
+        }
+      }
+    },
+    "The owner's role cannot be lowered. To hand over the space, transfer ownership first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်၏အခန်းကဏ္ဍကို မလျှော့နိုင်ပါ။ နေရာကို လွှဲရန် ပိုင်ရှင်ပြောင်းလွှဲခြင်းကို အရင်လုပ်ပါ။"
+          }
+        }
+      }
+    },
+    "This member is the owner. Ownership only moves by a transfer the new owner accepts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဖွဲ့ဝင်သည် ပိုင်ရှင်ဖြစ်သည်။ ပိုင်ရှင်သစ်က လက်ခံသော လွှဲပြောင်းမှုဖြင့်သာ ပိုင်ရှင်ပြောင်းနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "The owner's role cannot be changed. To hand over the space, transfer ownership instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်၏အခန်းကဏ္ဍကို မပြောင်းနိုင်ပါ။ နေရာကို လွှဲရန် ပိုင်ရှင်ပြောင်းလွှဲခြင်းကို အသုံးပြုပါ။"
+          }
+        }
+      }
+    },
+    "There is already an open request for this. Find it in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအတွက် ဖွင့်ထားသော တောင်းဆိုမှု ရှိပြီးသား ဖြစ်သည်။ တောင်းဆိုမှုများတွင် ရှာပါ။"
+          }
+        }
+      }
+    },
+    "This request has already ended. Pull down to refresh the list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤတောင်းဆိုမှု ပြီးဆုံးပြီ။ စာရင်းကို အောက်ဆွဲ၍ ပြန်လည်ရယူပါ။"
+          }
+        }
+      }
+    },
+    "You have already voted on this request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤတောင်းဆိုမှုအတွက် သင် မဲပေးပြီးပြီ။"
+          }
+        }
+      }
+    },
+    "You cannot vote on this request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤတောင်းဆိုမှုတွင် သင် မဲမပေးနိုင်ပါ။"
+          }
+        }
+      }
+    },
+    "We could not find that member. Pull down to refresh the list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထိုအဖွဲ့ဝင်ကို ရှာမတွေ့ပါ။ စာရင်းကို အောက်ဆွဲ၍ ပြန်လည်ရယူပါ။"
+          }
+        }
+      }
+    },
+    "Transfer ownership": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်ပြောင်းလွှဲရန်"
+          }
+        }
+      }
+    },
+    "Open": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖွင့်ထားသည်"
+          }
+        }
+      }
+    },
+    "Send a request to remove %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန် တောင်းဆိုမှု ပို့မလား။"
+          }
+        }
+      }
+    },
+    "Transfer ownership to %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်အဖြစ်ကို %@ သို့ လွှဲမလား။"
+          }
+        }
+      }
+    },
+    "Remove a member": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်တစ်ဦးကို ဖယ်ရှားရန်"
+          }
+        }
+      }
+    },
+    "Make a member the owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်တစ်ဦးကို ပိုင်ရှင်ဖြစ်စေရန်"
+          }
+        }
+      }
+    },
+    "If everyone approves, the space is deleted after 30 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း ခွင့်ပြုလျှင် ဤနေရာကို ၃၀ ရက်အကြာတွင် ဖျက်မည်။"
+          }
+        }
+      }
+    },
+    "If enough members approve, this member loses access to the space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်လုံလောက်စွာ ခွင့်ပြုလျှင် ဤအဖွဲ့ဝင်သည် ဤနေရာကို မသုံးနိုင်တော့ပါ။"
+          }
+        }
+      }
+    },
+    "Approve deleting this space?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေရာကို ဖျက်ရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "Approve removing %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "Approve removing this member?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဖွဲ့ဝင်ကို ဖယ်ရှားရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "Everyone in the space sees the new name. Up to %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေရာထဲရှိ လူတိုင်း နာမည်သစ်ကို မြင်ရမည်။ စာလုံး %lld လုံးအထိ။"
+          }
+        }
+      }
+    },
+    "This member is no longer in the space. Go back to the member list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဖွဲ့ဝင်သည် ဤနေရာတွင် မရှိတော့ပါ။ အဖွဲ့ဝင်စာရင်းသို့ ပြန်သွားပါ။"
+          }
+        }
+      }
+    },
+    "You are the only member, so nobody needs to approve. The space leaves your list and is erased after 30 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်တစ်ဦးတည်းသာ အဖွဲ့ဝင်ဖြစ်သောကြောင့် မည်သူ့ခွင့်ပြုချက်မျှ မလိုပါ။ ဤနေရာသည် သင့်စာရင်းမှ ပျောက်ပြီး ၃၀ ရက်အကြာတွင် ဖျက်ပစ်မည်။"
+          }
+        }
+      }
+    },
+    "Send a request to delete %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖျက်ရန် တောင်းဆိုမှု ပို့မလား။"
           }
         }
       }

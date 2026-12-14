@@ -29,6 +29,12 @@ final class HomeViewModel {
     /// The user left or deleted a space.
     func remove(_ id: String) { spaces.removeAll { $0.id == id } }
 
+    /// A rename or my own role changed in Settings.
+    func replace(_ space: SpaceSummary) {
+        guard let index = spaces.firstIndex(where: { $0.id == space.id }) else { return }
+        spaces[index] = space
+    }
+
     func clearError() { error = nil }
 
     /// Shows a space right away, then the next refresh confirms it with the server.
