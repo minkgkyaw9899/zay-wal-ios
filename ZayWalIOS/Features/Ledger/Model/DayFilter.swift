@@ -4,17 +4,18 @@ import Foundation
 /// never balances, shares, the Fund or Advances.
 nonisolated struct DayFilter: Hashable, Sendable {
     enum Period: Hashable, Sendable {
-        case cycle
+        case thisMonth
+        case lastMonth
         case last7Days
-        /// "YYYY-MM-DD" bounds in the Space timezone.
+        /// "YYYY-MM-DD" bounds in the Space timezone. May reach older, read-only months.
         case range(from: String, to: String)
     }
 
-    var period: Period = .cycle
+    var period: Period = .thisMonth
     /// nil means everyone.
     var payerID: String?
 
-    var isActive: Bool { period != .cycle || payerID != nil }
+    var isActive: Bool { period != .thisMonth || payerID != nil }
 }
 
 nonisolated struct DayList: Decodable, Sendable, Equatable {

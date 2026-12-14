@@ -12,12 +12,12 @@ extension LedgerError {
             "Some details are not valid. Check the amount and date, then try again."
         case .versionConflict:
             "Someone else changed this expense while you were editing."
-        case .cycleClosed:
-            "That week is already closed. Ask the owner to reopen it, or use a date in the current week."
+        case .periodLocked:
+            "That date is too old to change. You can edit this month and last month, and nothing before the last reset."
         case .collectorRequired:
             "Money from the fund must be paid by a collector. Choose a collector as the payer."
-        case .dateOutOfCycle:
-            "That date is outside the current week. Pick a day inside it."
+        case .dateInFuture:
+            "That date is in the future. Pick today or an earlier day."
         case .idClash:
             "This may already be saved. Close this screen, check the list, then add it again if it is missing."
         case .api(let error):

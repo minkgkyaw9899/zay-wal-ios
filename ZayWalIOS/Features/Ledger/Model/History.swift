@@ -1,37 +1,44 @@
 import Foundation
 
-nonisolated enum HistoryPeriod: String, CaseIterable, Sendable, Hashable {
-    case cycle, month, year
+/// How History rows are grouped (BUSINESS_LOGIC 6.7). Weeks are Monday to Sunday.
+nonisolated enum HistoryGroup: String, CaseIterable, Sendable, Hashable {
+    case week, month, year
 }
 
-/// One row of History (BUSINESS_LOGIC 6.7). Month and year rows are totals only (R-HIST-3).
+/// The date range History covers. Dates are "YYYY-MM-DD" in the Space timezone.
+nonisolated struct HistoryRange: Hashable, Sendable {
+    enum Preset: Hashable, Sendable {
+        case thisMonth, lastMonth, last3Months, thisYear
+        case custom(from: String, to: String)
+    }
+
+    var preset: Preset = .thisMonth
+}
+
+/// One row of History: a week, a month or a year, totals only (R-HIST-3).
 nonisolated struct HistoryRow: Decodable, Identifiable, Hashable, Sendable {
-    /// A cycle id, "2026-12" or "2026".
+    /// The Monday date, "2026-12" or "2026".
     let key: String
-    let period: String
+    let group: String
     let startDate: String
     let endDate: String
     let spent: Int
     let topUps: Int
     let expenseCount: Int
-    /// Only on cycle rows.
-    let state: String?
-    let over: Int?
-    let left: Int?
 
-    var id: String { period + key }
-    var isOpen: Bool { state == "open" }
-    var isCycle: Bool { period == HistoryPeriod.cycle.rawValue }
+    var id: String { group + key }
+    var isMonth: Bool { group == HistoryGroup.month.rawValue }
+}
+
+nonisolated struct HistoryTotal: Decodable, Hashable, Sendable {
+    let spent: Int
+    let topUps: Int
+    let expenseCount: Int
 }
 
 nonisolated struct HistoryPage: Decodable, Sendable {
     let items: [HistoryRow]
     let nextCursor: String?
-}
-
-/// One cycle with each member's share, paid in and balance, from the cycle's snapshot.
-nonisolated struct CycleDetail: Decodable, Sendable {
-    let cycle: CycleSnapshot.Info
-    let status: CycleSnapshot.Status
-    let members: [Member]
+    let total: HistoryTotal
+    let resets: [LedgerSummary.Reset]
 }

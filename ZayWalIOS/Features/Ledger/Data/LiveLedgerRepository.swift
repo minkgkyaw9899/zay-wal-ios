@@ -25,15 +25,20 @@ nonisolated struct LiveLedgerRepository: LedgerRepository {
     private struct AttendanceBody: Encodable { let memberId: String; let present: Bool }
     private struct DayReply: Decodable { let day: DaySummary }
     private struct VersionBody: Encodable { let version: Int }
+    private struct ResetBody: Encodable { let confirmName: String; let note: String? }
 
-    func cycle(spaceID: String) async throws -> CycleSnapshot {
-        let path = try base(spaceID) + "/cycle"
-        return try await call { try await client.get(path) }
+    func summary(spaceID: String, month: String?) async throws -> LedgerSummary {
+        var path = try base(spaceID) + "/summary"
+        if let month { path += "?month=\(try Self.monthQuery(month))" }
+        let url = path
+        return try await call { try await client.get(url) }
     }
 
-    func members(spaceID: String) async throws -> [Member] {
-        let path = try base(spaceID) + "/members"
-        let reply: Items<Member> = try await call { try await client.get(path) }
+    func members(spaceID: String, month: String?) async throws -> [Member] {
+        var path = try base(spaceID) + "/members"
+        if let month { path += "?month=\(try Self.monthQuery(month))" }
+        let url = path
+        let reply: Items<Member> = try await call { try await client.get(url) }
         return reply.items
     }
 
@@ -78,8 +83,9 @@ nonisolated struct LiveLedgerRepository: LedgerRepository {
         return try await call { try await client.get(url) }
     }
 
-    func history(spaceID: String, period: HistoryPeriod, cursor: String?) async throws -> HistoryPage {
-        var path = try base(spaceID) + "/history?period=\(period.rawValue)"
+    func history(spaceID: String, from: String, to: String, group: HistoryGroup, cursor: String?) async throws -> HistoryPage {
+        guard Self.isDay(from), Self.isDay(to) else { throw LedgerError.validation }
+        var path = try base(spaceID) + "/history?from=\(from)&to=\(to)&group=\(group.rawValue)"
         if let cursor {
             // The cursor is opaque. Encode it so it cannot change the query.
             let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")
@@ -90,9 +96,11 @@ nonisolated struct LiveLedgerRepository: LedgerRepository {
         return try await call { try await client.get(url) }
     }
 
-    func cycleDetail(spaceID: String, cycleID: String) async throws -> CycleDetail {
-        let path = try base(spaceID) + "/cycles/\(try uuid(cycleID))"
-        return try await call { try await client.get(path) }
+    func resetBalance(spaceID: String, confirmName: String, note: String?) async throws -> LedgerSummary {
+        let path = try base(spaceID) + "/reset"
+        struct Reply: Decodable { let summary: LedgerSummary }
+        let reply: Reply = try await call { try await client.send(path, body: ResetBody(confirmName: confirmName, note: note)) }
+        return reply.summary
     }
 
     func topUps(spaceID: String) async throws -> [TopUp] {
@@ -130,10 +138,18 @@ nonisolated struct LiveLedgerRepository: LedgerRepository {
         return id
     }
 
+    /// "YYYY-MM" only, so nothing else can reach the query.
+    private static func monthQuery(_ value: String) throws -> String {
+        guard value.count == 7, isDay(value + "-01") else { throw LedgerError.validation }
+        return value
+    }
+
     private static func isDay(_ value: String) -> Bool {
-        value.count == 10 && value.enumerated().allSatisfy { index, character in
+        guard value.count == 10, value.enumerated().allSatisfy({ index, character in
             index == 4 || index == 7 ? character == "-" : character.isASCII && character.isNumber
-        }
+        }) else { return false }
+        let parts = value.split(separator: "-").compactMap { Int($0) }
+        return parts.count == 3 && (1...12).contains(parts[1]) && (1...31).contains(parts[2])
     }
 
     private func call<T>(_ operation: () async throws -> T) async throws -> T {

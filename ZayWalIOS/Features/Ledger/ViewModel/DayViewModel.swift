@@ -17,9 +17,9 @@ final class DayViewModel {
     private var deletedIndex = 0
 
     private let repository: any LedgerRepository
-    private let onChange: (CycleSnapshot) -> Void
+    private let onChange: (LedgerSummary) -> Void
 
-    init(space: SpaceSummary, date: String, repository: any LedgerRepository, onChange: @escaping (CycleSnapshot) -> Void) {
+    init(space: SpaceSummary, date: String, repository: any LedgerRepository, onChange: @escaping (LedgerSummary) -> Void) {
         self.space = space
         self.date = date
         self.repository = repository
@@ -48,7 +48,7 @@ final class DayViewModel {
         }
     }
 
-    /// Marks one member present or absent for this day. The server answers with the day and the new cycle numbers.
+    /// Marks one member present or absent for this day. The server answers with the day and the new summary.
     func setPresent(_ present: Bool, memberID: String) async {
         guard !isUpdatingAttendance else { return }
         isUpdatingAttendance = true
@@ -57,7 +57,7 @@ final class DayViewModel {
             let result = try await repository.setAttendance(spaceID: space.id, date: date, memberID: memberID, present: present)
             summary = result.day
             summaryError = nil
-            onChange(result.cycle)
+            onChange(result.summary)
         } catch {
             summaryError = LedgerError.from(error)
             // Snap the toggle back to the server's truth but keep the reason on screen.
@@ -72,7 +72,7 @@ final class DayViewModel {
         } else if result.expense.date == date {
             expenses.append(result.expense)
         }
-        onChange(result.cycle)
+        onChange(result.summary)
         Task { await refreshSummary() }
     }
 
@@ -83,7 +83,7 @@ final class DayViewModel {
             expenses.removeAll { $0.id == expense.id }
             deleted = result.expense
             error = nil
-            onChange(result.cycle)
+            onChange(result.summary)
             await refreshSummary()
         } catch {
             self.error = LedgerError.from(error)
@@ -100,7 +100,7 @@ final class DayViewModel {
             if !expenses.contains(where: { $0.id == result.expense.id }) {
                 expenses.insert(result.expense, at: min(deletedIndex, expenses.count))
             }
-            onChange(result.cycle)
+            onChange(result.summary)
             await refreshSummary()
             error = nil
         } catch {

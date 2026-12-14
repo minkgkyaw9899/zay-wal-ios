@@ -83,7 +83,7 @@ extension DeleteBlockReason {
     /// Plain words, no jargon.
     var message: LocalizedStringResource {
         switch self {
-        case .openDues: "Someone still owes money for a closed week."
+        case .openDues: "Someone still owes money to the fund."
         case .outstandingAdvances: "The fund still owes someone money they paid from their own pocket."
         case .fundNotZero: "The fund still holds money. Hand it back to members first."
         case .recentActivity: "Someone added or changed something in the last 15 days."

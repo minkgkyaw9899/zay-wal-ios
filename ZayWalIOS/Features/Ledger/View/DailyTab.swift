@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Daily spend: every day of the week with its total, a filter, a date picker and a quick add per day.
+/// Daily spend: every day of the month with its total, a filter, a date picker and a quick add per day.
 struct DailyTab: View {
     let ledger: LedgerViewModel
-    let snapshot: CycleSnapshot
+    let snapshot: LedgerSummary
     let onOpenDay: (String) -> Void
     let onQuickAdd: (String) -> Void
 
@@ -13,11 +13,11 @@ struct DailyTab: View {
 
     private struct ReloadKey: Hashable {
         let filter: DayFilter
-        let snapshot: CycleSnapshot
+        let snapshot: LedgerSummary
         let refresh: Int
     }
 
-    init(ledger: LedgerViewModel, snapshot: CycleSnapshot, onOpenDay: @escaping (String) -> Void, onQuickAdd: @escaping (String) -> Void) {
+    init(ledger: LedgerViewModel, snapshot: LedgerSummary, onOpenDay: @escaping (String) -> Void, onQuickAdd: @escaping (String) -> Void) {
         self.ledger = ledger
         self.snapshot = snapshot
         self.onOpenDay = onOpenDay
@@ -31,9 +31,12 @@ struct DailyTab: View {
             totalSection
             daysSection
         }
-        .task(id: ReloadKey(filter: model.filter, snapshot: snapshot, refresh: ledger.refreshCount)) { await model.load(in: snapshot.cycle) }
+        .task(id: ReloadKey(filter: model.filter, snapshot: snapshot, refresh: ledger.refreshCount)) { await model.load(in: snapshot.period) }
         .sheet(isPresented: $isChoosingRange) {
-            RangeFilterSheet(ledger: ledger, cycle: snapshot.cycle, filter: model.filter) { model.filter.period = $0 }
+            DateRangeSheet(
+                calendar: ledger.calendar, earliest: ledger.calendar.addingDays(-730, to: ledger.calendar.today()),
+                maxDays: 62, initial: initialRange
+            ) { model.filter.period = .range(from: $0, to: $1) }
         }
     }
 
@@ -59,14 +62,16 @@ struct DailyTab: View {
     private var periodMenu: some View {
         Menu {
             Picker("Period", selection: $model.filter.period) {
-                Text("This week").tag(DayFilter.Period.cycle)
+                Text("This month").tag(DayFilter.Period.thisMonth)
+                Text("Last month").tag(DayFilter.Period.lastMonth)
                 Text("Last 7 days").tag(DayFilter.Period.last7Days)
             }
             Button("Choose dates", systemImage: "calendar") { isChoosingRange = true }
         } label: {
             chip(systemImage: "calendar") {
                 switch model.filter.period {
-                case .cycle: Text("This week")
+                case .thisMonth: Text("This month")
+                case .lastMonth: Text("Last month")
                 case .last7Days: Text("Last 7 days")
                 case .range(let from, let to):
                     Text("\(ledger.calendar.label(for: from, locale: locale)) to \(ledger.calendar.label(for: to, locale: locale))")
@@ -130,7 +135,7 @@ struct DailyTab: View {
             .frame(minHeight: 44)
         } footer: {
             if model.filter.isActive {
-                Text("A filter only changes what you see here. The week status above stays the same.")
+                Text("A filter only changes what you see here. The balance above stays the same.")
             } else if ledger.canEdit {
                 Text("Forgot a day? Tap + on that day, or pick it above, and add what was bought.")
             }
@@ -141,7 +146,7 @@ struct DailyTab: View {
         Section {
             if let error = model.error {
                 if case .api(let auth) = error { ErrorBanner(error: auth) } else { StatusBanner(kind: .error, message: error.message) }
-                Button("Try again") { Task { await model.load(in: snapshot.cycle) } }
+                Button("Try again") { Task { await model.load(in: snapshot.period) } }
                     .frame(minHeight: 44)
             }
             if !model.hasLoaded, model.error == nil {
@@ -173,7 +178,7 @@ struct DailyTab: View {
                         .accessibilityElement(children: .combine)
                     }
                     .navigationLinkIndicatorVisibility(.hidden)
-                    if ledger.canEdit {
+                    if ledger.canEdit, ledger.isEditable(day.date) {
                         Button { onQuickAdd(day.date) } label: {
                             Image(systemName: "plus.circle.fill")
                                 .font(.title2)
@@ -189,74 +194,18 @@ struct DailyTab: View {
         }
     }
 
+    /// Only days inside the edit window can be opened from the picker (6.4).
     private var pickerRange: ClosedRange<Date> {
-        let start = ledger.calendar.date(from: snapshot.cycle.startDate) ?? .now
-        let end = ledger.calendar.date(from: snapshot.cycle.endDate) ?? .now
+        let start = ledger.calendar.date(from: snapshot.period.editableFrom) ?? .now
+        let end = ledger.calendar.date(from: ledger.calendar.today()) ?? .now
         return min(start, end)...max(start, end)
     }
 
-    private var pickerDay: Date {
-        let today = ledger.calendar.date(from: ledger.calendar.today()) ?? .now
-        return min(max(today, pickerRange.lowerBound), pickerRange.upperBound)
-    }
-}
+    private var pickerDay: Date { pickerRange.upperBound }
 
-/// Pick the first and last day to show, inside the open week.
-private struct RangeFilterSheet: View {
-    let ledger: LedgerViewModel
-    let cycle: CycleSnapshot.Info
-    let onApply: (DayFilter.Period) -> Void
-
-    @State private var from: Date
-    @State private var to: Date
-    @Environment(\.dismiss) private var dismiss
-
-    init(ledger: LedgerViewModel, cycle: CycleSnapshot.Info, filter: DayFilter, onApply: @escaping (DayFilter.Period) -> Void) {
-        self.ledger = ledger
-        self.cycle = cycle
-        self.onApply = onApply
-        let calendar = ledger.calendar
-        let start = calendar.date(from: cycle.startDate) ?? .now
-        let today = calendar.date(from: calendar.today()) ?? .now
-        let end = calendar.date(from: cycle.endDate) ?? .now
-        if case .range(let first, let last) = filter.period {
-            _from = State(initialValue: calendar.date(from: first) ?? start)
-            _to = State(initialValue: calendar.date(from: last) ?? end)
-        } else {
-            _from = State(initialValue: start)
-            _to = State(initialValue: min(max(today, start), end))
-        }
-    }
-
-    private var bounds: ClosedRange<Date> {
-        let start = ledger.calendar.date(from: cycle.startDate) ?? .now
-        let end = ledger.calendar.date(from: cycle.endDate) ?? .now
-        return min(start, end)...max(start, end)
-    }
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                DatePicker("From", selection: $from, in: bounds, displayedComponents: .date)
-                    .frame(minHeight: 44)
-                DatePicker("To", selection: $to, in: bounds, displayedComponents: .date)
-                    .frame(minHeight: 44)
-            }
-            .environment(\.timeZone, ledger.calendar.timeZone)
-            .navigationTitle("Choose dates")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Apply") {
-                        let first = ledger.calendar.day(from: min(from, to))
-                        let last = ledger.calendar.day(from: max(from, to))
-                        onApply(.range(from: first, to: last))
-                        dismiss()
-                    }
-                }
-            }
-        }
-        .presentationDetents([.medium])
+    private var initialRange: (from: String, to: String) {
+        if case .range(let first, let last) = model.filter.period { return (first, last) }
+        let bounds = model.bounds(in: snapshot.period)
+        return (bounds.from, bounds.to)
     }
 }

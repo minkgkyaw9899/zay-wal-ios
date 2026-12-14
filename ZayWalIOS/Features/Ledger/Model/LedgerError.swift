@@ -7,9 +7,10 @@ nonisolated enum LedgerError: Error, Equatable, Sendable {
     case validation
     /// Someone else changed it first. The client loads the latest and asks.
     case versionConflict
-    case cycleClosed
+    /// Dated before last month or before the last reset (6.4).
+    case periodLocked
     case collectorRequired
-    case dateOutOfCycle
+    case dateInFuture
     /// The id was already used for a different expense (409 conflict). Check the day, then save again.
     case idClash
     case api(AuthError)
@@ -23,9 +24,9 @@ nonisolated enum LedgerError: Error, Equatable, Sendable {
             case "forbidden": self = .forbidden
             case "not_found": self = .notFound
             case "version_conflict": self = .versionConflict
-            case "cycle_closed": self = .cycleClosed
+            case "period_locked": self = .periodLocked
             case "collector_required": self = .collectorRequired
-            case "date_out_of_cycle": self = .dateOutOfCycle
+            case "date_in_future": self = .dateInFuture
             default: self = .api(.server)
             }
         default: self = .api(error)

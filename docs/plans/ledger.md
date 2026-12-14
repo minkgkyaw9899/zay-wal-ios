@@ -1,6 +1,6 @@
 # Plan: Ledger slice 1 (cost status, daily spend, add and edit expense, my total)
 
-Docs commit: `aa38271` (zaywal-docs branch `docs/spaces-server-handoff`: `features/ledger/{intent,spec}.md`, approved 2026-12-12).
+Docs commit: `412d0f9` (zaywal-docs branch `docs/spaces-server-handoff`: `features/ledger/{intent,spec}.md`, approved 2026-12-12).
 Rules: BUSINESS_LOGIC 5.2, 5.3, 6, 7.2, 7.4, 7.5, 7.9, 13. Scenarios L1 to L11 in `features/ledger/spec.md`.
 
 ## Decided
@@ -69,3 +69,18 @@ Decided with the product owner: filter = period plus who paid. History weekly = 
 
 ### Verification
 Build with zero warnings, paste output. No automated tests (decided). Simulator on the fake: four tabs, filter by period and payer, empty days, quick add on yesterday, History weeks, months, years, cycle detail, Settings (info, members, invite, leave, delete blocked and allowed), Viewer view. Light and Dark, largest text, Burmese. Agents: `ledger-reviewer`, `ui-reviewer`, then `verifier` (told not to disturb the user's simulator).
+
+## Slice 3 (2026-12-14): calendar months, running balance, reset, History range filter
+Spec: `zaywal-docs/features/ledger/spec.md` "Slice 3", BUSINESS_LOGIC 0.9 (docs commit `412d0f9`). Supersedes every cycle part above.
+- **Decided by the product owner:** no weekly cycles. Calendar month is the unit. The balance is the running total of all top-ups against all spending since the last reset, red when over. Manual Owner-only Reset balance (forgives credits and debts). Edit window is this month and last month, never before the last reset. History is a date range with Group by week, month or year.
+- **Code:** `LedgerSummary` replaces `CycleSnapshot`. `LedgerRepository` now has `summary(month:)`, `members(month:)`, `history(from:to:group:)` and `resetBalance`. New views: `DateRangeSheet` (shared by Daily and History), `MonthDetailView`, `ResetBalanceView`. Removed `CycleDetailView`, `cycleLengthDays` and `collectionDay`. Errors `period_locked` and `date_in_future` replace the cycle ones.
+- **Fake:** real entries from last month on, an invented stable pattern for about three years before it (History only). Reset hook: any non-empty name.
+- **Risks:** server contract is new, so the Live repository is unverified. A reset forgives money and cannot be undone. The "Last month" Daily view and month detail for old months are read-only. Burmese strings need native review. No Vietnamese.
+- **Verification:** build, then hand-check scenarios 17.24 to 17.28 in the simulator. No automated tests (decided).
+
+## Slice 4 (2026-12-14): rename, roles, removal, requests, ownership transfer
+Spec: `zaywal-docs/features/spaces/spec.md` "Slice 4", BUSINESS_LOGIC 0.10 (docs commit `819be8a`). Awaiting approval.
+- **Decided by the product owner:** Owner renames and changes others' roles without approval. Any member lowers their own role without approval, nobody raises their own. The Owner cannot lower their own role, only transfer ownership. Removal needs a strict majority of voters (Owner can block). Deleting a space needs the Owner's request plus every other member's approval within 7 days. A Requests list in Settings shows what needs my vote.
+- **Code:** new `Features/Spaces/Model/SpaceRequest.swift` (request, vote, status), `SpaceRepository` gains `rename`, `setRole`, `createRequest`, `requests`, `vote`, `cancelRequest`. New views `MemberDetailView` (change role, remove), `RequestsView` and row, `RenameSpaceView`, `TransferOwnershipView`. `DeleteSpaceView` now sends a request instead of deleting. Fake repository mimics voters, majority, Owner block and expiry (fake people, no real data).
+- **Risks:** server contract is new and unverified. Removal and deletion are consequential, so every confirmation names the person or space. A rename changes the name the delete confirmation needs. Burmese needs native review, no Vietnamese.
+- **Verification:** build, then hand-check scenarios 17.29 to 17.33. No automated tests (decided).

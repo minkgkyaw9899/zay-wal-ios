@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Why "Over by" is what it is (BUSINESS_LOGIC 7.5): your cost, minus what you paid in.
 struct BreakdownView: View {
-    let mine: CycleSnapshot.Mine
+    let mine: LedgerSummary.Mine
     let currency: Currency
 
     var body: some View {
@@ -25,7 +25,7 @@ struct BreakdownView: View {
                 Text("Over by is your cost minus what you have paid in. If you paid in more than your cost, the rest stays in the fund as your credit.")
             }
             Section {
-                Text("Your cost is the week's spending split by the days each person was present. Someone absent for a day does not pay for that day.")
+                Text("Your cost adds up each month's spending split by the days each person was present, since the last reset. Someone absent for a day does not pay for that day.")
                 Text("Nothing is paid in the app. The collector takes cash and records it.")
             }
             .foregroundStyle(Token.textSecondary)

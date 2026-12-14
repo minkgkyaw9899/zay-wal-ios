@@ -18,7 +18,7 @@ struct DayView: View {
             .navigationTitle(ledger.calendar.label(for: model.date, locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if ledger.canEdit {
+                if canEdit {
                     ToolbarItem(placement: .primaryAction) {
                         Button("Add expense", systemImage: "plus") { editor = ledger.makeEditor(mode: .add(day: model.date)) }
                     }
@@ -97,12 +97,12 @@ struct DayView: View {
         Section {
             if model.expenses.isEmpty {
                 VStack(alignment: .leading, spacing: Space.m) {
-                    if ledger.canEdit {
+                    if canEdit {
                         Text("Nothing recorded for this day. Add what was bought so everyone can see it.")
                     } else {
                         Text("Nothing was spent on this day.")
                     }
-                    if ledger.canEdit {
+                    if canEdit {
                         Button("Add expense") { editor = ledger.makeEditor(mode: .add(day: model.date)) }
                             .buttonStyle(.glassProminent)
                             .controlSize(.large)
@@ -114,8 +114,15 @@ struct DayView: View {
             }
         } header: {
             Text("Expenses")
+        } footer: {
+            if ledger.canEdit, !ledger.isEditable(model.date) {
+                Text("This day is too old to change. You can edit this month and last month.")
+            }
         }
     }
+
+    /// Older than last month, or before the last reset: shown but not changed (6.4).
+    private var canEdit: Bool { ledger.canEdit && ledger.isEditable(model.date) }
 
     @ViewBuilder private var attendanceSection: some View {
         if let day = model.summary {
@@ -140,12 +147,12 @@ struct DayView: View {
                         }
                     }
                     .frame(minHeight: 44)
-                    .disabled(!ledger.canEdit || model.isUpdatingAttendance)
+                    .disabled(!canEdit || model.isUpdatingAttendance)
                 }
             } header: {
                 Text("Who was there")
             } footer: {
-                if ledger.canEdit {
+                if canEdit {
                     Text("Switch someone off if they were not there. They will not pay for this day.")
                 }
             }
@@ -154,7 +161,7 @@ struct DayView: View {
 
     @ViewBuilder private func row(_ expense: Expense) -> some View {
         let currency = ledger.space.currency
-        if ledger.canEdit {
+        if canEdit {
             Button { editor = ledger.makeEditor(mode: .edit(expense)) } label: {
                 ExpenseRow(expense: expense, currency: currency)
             }

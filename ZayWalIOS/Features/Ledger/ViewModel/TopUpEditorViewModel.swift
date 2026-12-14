@@ -23,7 +23,7 @@ final class TopUpEditorViewModel: Identifiable {
     private var clientID = UUID()
 
     init(
-        space: SpaceSummary, calendar: LedgerCalendar, cycle: CycleSnapshot.Info,
+        space: SpaceSummary, calendar: LedgerCalendar, period: LedgerSummary.Period,
         members: [Member], repository: any LedgerRepository
     ) {
         self.space = space
@@ -31,8 +31,8 @@ final class TopUpEditorViewModel: Identifiable {
         self.members = members
         self.repository = repository
         currency = space.currency
-        let start = calendar.date(from: cycle.startDate) ?? .now
-        let end = calendar.date(from: cycle.endDate) ?? .now
+        let start = calendar.date(from: period.editableFrom) ?? .now
+        let end = calendar.date(from: calendar.today()) ?? .now
         dayRange = min(start, end)...max(start, end)
         let today = calendar.date(from: calendar.today()) ?? .now
         day = min(max(today, min(start, end)), max(start, end))

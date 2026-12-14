@@ -1,19 +1,21 @@
 import Foundation
 import Observation
 
-/// The ledger home of one Space: the server's cycle numbers and the member list.
-/// Nothing here calculates money. After every write the server's new `CycleSnapshot` replaces the old one.
+/// The ledger home of one Space: the server's running balance, month numbers and the member list.
+/// Nothing here calculates money. After every write the server's new `LedgerSummary` replaces the old one.
 @Observable
 final class LedgerViewModel {
     let space: SpaceSummary
     let calendar: LedgerCalendar
-    private(set) var snapshot: CycleSnapshot?
+    private(set) var snapshot: LedgerSummary?
     private(set) var members: [Member] = []
     private(set) var isLoading = false
     private(set) var error: LedgerError?
     private(set) var membersError: LedgerError?
     private(set) var topUps: [TopUp] = []
     private(set) var topUpsError: LedgerError?
+    private(set) var resetError: LedgerError?
+    func clearResetError() { resetError = nil }
 
     private let repository: any LedgerRepository
     private var membersTask: Task<Void, Never>?
@@ -39,9 +41,9 @@ final class LedgerViewModel {
         isLoading = true
         defer { isLoading = false }
         do {
-            async let cycle = repository.cycle(spaceID: space.id)
-            async let people = repository.members(spaceID: space.id)
-            (snapshot, members) = try await (cycle, people)
+            async let summary = repository.summary(spaceID: space.id, month: nil)
+            async let people = repository.members(spaceID: space.id, month: nil)
+            (snapshot, members) = try await (summary, people)
             error = nil
             refreshCount += 1
         } catch {
@@ -53,7 +55,7 @@ final class LedgerViewModel {
 
     func refreshMembers() async {
         do {
-            members = try await repository.members(spaceID: space.id)
+            members = try await repository.members(spaceID: space.id, month: nil)
             membersError = nil
         } catch {
             guard !Task.isCancelled else { return }
@@ -75,18 +77,18 @@ final class LedgerViewModel {
         topUps.removeAll { $0.id == result.topUp.id }
         topUps.insert(result.topUp, at: 0)
         topUps.sort { $0.date > $1.date }
-        apply(result.cycle)
+        apply(result.summary)
     }
 
     func makeTopUpEditor() -> TopUpEditorViewModel? {
         guard let snapshot else { return nil }
         return TopUpEditorViewModel(
-            space: space, calendar: calendar, cycle: snapshot.cycle, members: members, repository: repository)
+            space: space, calendar: calendar, period: snapshot.period, members: members, repository: repository)
     }
 
     /// The server answered a write. Show its numbers, and refresh member totals in the background.
-    func apply(_ cycle: CycleSnapshot) {
-        snapshot = cycle
+    func apply(_ summary: LedgerSummary) {
+        snapshot = summary
         // One refresh at a time, so an older reply never overwrites a newer one.
         membersTask?.cancel()
         membersTask = Task { await refreshMembers() }
@@ -95,7 +97,7 @@ final class LedgerViewModel {
     func makeEditor(mode: ExpenseEditorViewModel.Mode) -> ExpenseEditorViewModel? {
         guard let snapshot else { return nil }
         return ExpenseEditorViewModel(
-            mode: mode, space: space, calendar: calendar, cycle: snapshot.cycle, members: members, repository: repository)
+            mode: mode, space: space, calendar: calendar, period: snapshot.period, members: members, repository: repository)
     }
 
     /// One model per Space screen, so a filter or period survives switching tabs.
@@ -108,16 +110,36 @@ final class LedgerViewModel {
 
     func makeHistory() -> HistoryViewModel {
         if let historyModel { return historyModel }
-        let model = HistoryViewModel(space: space, repository: repository)
+        let model = HistoryViewModel(space: space, calendar: calendar, repository: repository)
         historyModel = model
         return model
     }
 
-    func cycleDetail(id: String) async throws -> CycleDetail {
-        try await repository.cycleDetail(spaceID: space.id, cycleID: id)
+    /// Members' share of one calendar month, for a History month row (R-HIST-3).
+    func members(month: String) async throws -> [Member] {
+        try await repository.members(spaceID: space.id, month: month)
+    }
+
+    /// Owner only (6.3). On success the new summary replaces the old one.
+    func resetBalance(confirmName: String, note: String?) async -> Bool {
+        resetError = nil
+        do {
+            apply(try await repository.resetBalance(spaceID: space.id, confirmName: confirmName, note: note))
+            await loadTopUps()
+            return true
+        } catch {
+            resetError = LedgerError.from(error)
+            return false
+        }
+    }
+
+    /// A day can be added to or edited when it is inside the edit window (6.4).
+    func isEditable(_ date: String) -> Bool {
+        guard let snapshot else { return false }
+        return date >= snapshot.period.editableFrom && date <= calendar.today()
     }
 
     func makeDay(date: String) -> DayViewModel {
-        DayViewModel(space: space, date: date, repository: repository) { [weak self] cycle in self?.apply(cycle) }
+        DayViewModel(space: space, date: date, repository: repository) { [weak self] summary in self?.apply(summary) }
     }
 }

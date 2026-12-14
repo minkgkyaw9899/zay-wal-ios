@@ -3,14 +3,14 @@ import SwiftUI
 /// Top-up tab: the fund, my own breakdown, and every person's cost and paid-in position.
 struct PeopleTab: View {
     let ledger: LedgerViewModel
-    let snapshot: CycleSnapshot
+    let snapshot: LedgerSummary
     let onRecordTopUp: () -> Void
 
     var body: some View {
         let currency = ledger.space.currency
         Group {
             Section {
-                LabeledContent("Collected this week") { MoneyText(amount: snapshot.status.available, currency: currency) }
+                LabeledContent("Collected so far") { MoneyText(amount: snapshot.status.available, currency: currency) }
                     .frame(minHeight: 44)
                 NavigationLink("Top-ups") { TopUpsView(ledger: ledger) }
                     .frame(minHeight: 44)
@@ -55,9 +55,9 @@ struct PeopleTab: View {
                 }
                 ForEach(ledger.members) { member in MemberRow(member: member, currency: currency) }
             } header: {
-                Text("Cost for each person")
+                Text("Cost for each person this month")
             } footer: {
-                Text("Costs are split by the days each person was present. Nobody pays in the app. The collector records cash.")
+                Text("Each month's cost is split by the days each person was present. The line under each name is their balance since the last reset. Nobody pays in the app. The collector records cash.")
             }
         }
         .task { await ledger.refreshMembers() }

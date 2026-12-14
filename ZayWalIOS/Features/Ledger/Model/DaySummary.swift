@@ -1,8 +1,8 @@
 import Foundation
 
 /// One day as the server sees it: the total, who was present, and each person's part of that day.
-/// `perPerson` is informational. A member's real share for the cycle is person-days over the whole
-/// cycle (BUSINESS_LOGIC 7.2).
+/// `perPerson` is informational. A member's real share for the month is person-days over the whole
+/// month (BUSINESS_LOGIC 7.2).
 nonisolated struct DaySummary: Codable, Hashable, Sendable {
     struct Entry: Codable, Hashable, Identifiable, Sendable {
         let id: String
@@ -22,5 +22,5 @@ nonisolated struct DaySummary: Codable, Hashable, Sendable {
 
 nonisolated struct AttendanceResult: Decodable, Sendable {
     let day: DaySummary
-    let cycle: CycleSnapshot
+    let summary: LedgerSummary
 }

@@ -1423,17 +1423,6 @@
         }
       }
     },
-    "This week: %@ to %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဤအပတ်: %1$@ မှ %2$@"
-          }
-        }
-      }
-    },
     "You": {
       "extractionState": "manual",
       "localizations": {
@@ -1720,28 +1709,6 @@
         }
       }
     },
-    "Costs are split by the days each person was present. Nobody pays in the app. The collector records cash.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ကုန်ကျစရိတ်ကို တက်ရောက်သည့်ရက်အလိုက် ခွဲသည်။ အက်ပ်ထဲတွင် ငွေမပေးရပါ။ ငွေကောက်သူက ငွေသားကို မှတ်သည်။"
-          }
-        }
-      }
-    },
-    "Your cost is your share of this week's spending, by the days you were present. The app only records. The collector holds the cash.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "သင့်ကုန်ကျစရိတ်သည် ဤအပတ်သုံးငွေထဲမှ သင်တက်ရောက်သည့်ရက်အလိုက် သင့်ဝေစုဖြစ်သည်။ အက်ပ်က မှတ်တမ်းသာတင်သည်။ ငွေသားကို ငွေကောက်သူ ကိုင်ထားသည်။"
-          }
-        }
-      }
-    },
     "We could not find that. Go back and pull down to refresh.": {
       "extractionState": "manual",
       "localizations": {
@@ -1782,17 +1749,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ရန်ပုံငွေမှ ပေးရာတွင် ငွေကောက်သူက ပေးရမည်။ ငွေကောက်သူကို ပေးသူအဖြစ် ရွေးပါ။"
-          }
-        }
-      }
-    },
-    "That date is outside the current week. Pick a day inside it.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ထိုရက်သည် ယခုအပတ်ပြင်ပ ဖြစ်သည်။ အပတ်အတွင်း ရက်ရွေးပါ။"
           }
         }
       }
@@ -1865,17 +1821,6 @@
         }
       }
     },
-    "No members to show yet": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ပြသရန် အဖွဲ့ဝင် မရှိသေးပါ"
-          }
-        }
-      }
-    },
     "This expense was moved or deleted. Close this screen and check the day's list.": {
       "extractionState": "manual",
       "localizations": {
@@ -1883,17 +1828,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ဤအသုံးစရိတ်ကို ရွှေ့ထားသည် သို့မဟုတ် ဖျက်ထားသည်။ ဤစာမျက်နှာကိုပိတ်၍ ထိုနေ့စာရင်းကို စစ်ပါ။"
-          }
-        }
-      }
-    },
-    "That week is already closed. Ask the owner to reopen it, or use a date in the current week.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ထိုအပတ်ကို ပိတ်ပြီးဖြစ်သည်။ ပိုင်ရှင်ကို ပြန်ဖွင့်ခိုင်းပါ၊ သို့မဟုတ် ယခုအပတ်အတွင်း ရက်စွဲသုံးပါ။"
           }
         }
       }
@@ -1938,17 +1872,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ကျော်နေသည့်ပမာဏမှာ သင့်ကုန်ကျစရိတ်မှ ထည့်ပြီးငွေကို နှုတ်ထားသည်။ ကုန်ကျစရိတ်ထက် ပိုထည့်ထားလျှင် ကျန်ငွေသည် သင့်အကြွေးအဖြစ် ရန်ပုံငွေထဲတွင် ကျန်သည်။"
-          }
-        }
-      }
-    },
-    "Your cost is the week's spending split by the days each person was present. Someone absent for a day does not pay for that day.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "သင့်ကုန်ကျစရိတ်မှာ ဤအပတ်သုံးငွေကို တက်ရောက်သည့်ရက်အလိုက် ခွဲထားခြင်းဖြစ်သည်။ တစ်နေ့ပျက်ကွက်သူသည် ထိုနေ့အတွက် မပေးရပါ။"
           }
         }
       }
@@ -2070,17 +1993,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "မရှိခဲ့သူကို ပိတ်ပါ။ ထိုသူသည် ဤနေ့အတွက် မပေးရပါ။"
-          }
-        }
-      }
-    },
-    "Collected this week": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဤအပတ် စုဆောင်းငွေ"
           }
         }
       }
@@ -2283,17 +2195,6 @@
         }
       }
     },
-    "This week": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ဤအပတ်"
-          }
-        }
-      }
-    },
     "Last 7 days": {
       "extractionState": "manual",
       "localizations": {
@@ -2378,17 +2279,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ပြထားသည့် စုစုပေါင်း"
-          }
-        }
-      }
-    },
-    "A filter only changes what you see here. The week status above stays the same.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "စစ်ထုတ်မှုက ဤနေရာတွင် မြင်ရသည်ကိုသာ ပြောင်းသည်။ အပေါ်ရှိ အပတ်အခြေအနေ မပြောင်းပါ။"
           }
         }
       }
@@ -2525,17 +2415,6 @@
         }
       }
     },
-    "Nothing to show yet. Once expenses are recorded they appear here.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ပြစရာ မရှိသေးပါ။ အသုံးစရိတ်များ မှတ်ပြီးလျှင် ဤနေရာတွင် ပေါ်လာမည်။"
-          }
-        }
-      }
-    },
     "Show more": {
       "extractionState": "manual",
       "localizations": {
@@ -2543,17 +2422,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ပိုမိုပြရန်"
-          }
-        }
-      }
-    },
-    "Months and years add up expenses by their date, so a week that spans two months is split across them. Weeks are your billing cycles.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "လနှင့်နှစ်များသည် အသုံးစရိတ်ကို ရက်စွဲအလိုက် ပေါင်းသည်၊ ထို့ကြောင့် လနှစ်လကျော်သော အပတ်ကို ခွဲထားသည်။ အပတ်များမှာ သင့်ငွေတောင်းစက်ဝန်းများ ဖြစ်သည်။"
           }
         }
       }
@@ -2569,17 +2437,6 @@
         }
       }
     },
-    "Week details": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "အပတ် အသေးစိတ်"
-          }
-        }
-      }
-    },
     "Timezone": {
       "extractionState": "manual",
       "localizations": {
@@ -2587,17 +2444,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "အချိန်ဇုန်"
-          }
-        }
-      }
-    },
-    "Week length": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "အပတ်ကြာချိန်"
           }
         }
       }
@@ -2633,17 +2479,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "Collection day": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ငွေကောက်ရက်"
           }
         }
       }
@@ -2769,17 +2604,6 @@
         }
       }
     },
-    "Someone still owes money for a closed week.": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ပိတ်ပြီးသည့် အပတ်အတွက် ပေးစရာကျန်သူ ရှိသေးသည်။"
-          }
-        }
-      }
-    },
     "Someone added or changed something in the last 15 days.": {
       "extractionState": "manual",
       "localizations": {
@@ -2875,6 +2699,424 @@
           "stringUnit": {
             "state": "translated",
             "value": "ရန်ပုံငွေထဲတွင် ငွေကျန်သေးသည်။ အဖွဲ့ဝင်များထံ အရင်ပြန်ပေးပါ။"
+          }
+        }
+      }
+    },
+    "A filter only changes what you see here. The balance above stays the same.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤစစ်ထုတ်မှုသည် ဤနေရာတွင် မြင်ရသည့်အရာကိုသာ ပြောင်းသည်။ အထက်ပါ လက်ကျန်ငွေ မပြောင်းပါ။"
+          }
+        }
+      }
+    },
+    "By month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လအလိုက်"
+          }
+        }
+      }
+    },
+    "By week": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်သတ္တပတ်အလိုက်"
+          }
+        }
+      }
+    },
+    "By year": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နှစ်အလိုက်"
+          }
+        }
+      }
+    },
+    "Collected so far": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခုအထိ ကောက်ခံငွေ"
+          }
+        }
+      }
+    },
+    "Cost for each person this month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤလအတွက် တစ်ဦးချင်း ကုန်ကျစရိတ်"
+          }
+        }
+      }
+    },
+    "Dates": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်စွဲများ"
+          }
+        }
+      }
+    },
+    "Each month's cost is split by the days each person was present. The line under each name is their balance since the last reset. Nobody pays in the app. The collector records cash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လစဉ် ကုန်ကျစရိတ်ကို တစ်ဦးချင်း ရှိခဲ့သည့် ရက်အလိုက် ခွဲသည်။ အမည်အောက်ရှိ စာကြောင်းသည် နောက်ဆုံး ပြန်စပြီးကတည်းက လက်ကျန်ဖြစ်သည်။ အက်ပ်ထဲတွင် ငွေမပေးရပါ။ ကောက်ခံသူက ငွေသားကို မှတ်တမ်းတင်သည်။"
+          }
+        }
+      }
+    },
+    "Each person's share of this month, split by the days they were present.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤလ၏ တစ်ဦးချင်း ဝေစုကို ရှိခဲ့သည့် ရက်အလိုက် ခွဲထားသည်။"
+          }
+        }
+      }
+    },
+    "Everyone's credit and what anyone owes are forgiven. The balance and each person's paid in and cost start again from zero.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း၏ ကျန်ငွေနှင့် ပေးရန်ကျန်ငွေကို ခွင့်လွှတ်သည်။ လက်ကျန်ငွေ၊ တစ်ဦးချင်း ထည့်ငွေနှင့် ကုန်ကျစရိတ်တို့ သုညမှ ပြန်စသည်။"
+          }
+        }
+      }
+    },
+    "Group by": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အုပ်စုခွဲပုံ"
+          }
+        }
+      }
+    },
+    "Last 3 months": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လွန်ခဲ့သော ၃ လ"
+          }
+        }
+      }
+    },
+    "Last month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးခဲ့သောလ"
+          }
+        }
+      }
+    },
+    "Nothing is deleted. Older entries stay in History, but can no longer be changed. A reset cannot be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဘာမျှ မဖျက်ပါ။ အရင် မှတ်တမ်းများသည် မှတ်တမ်းမှတ်ရာတွင် ရှိနေသော်လည်း ပြင်၍မရတော့ပါ။ ပြန်စခြင်းကို နောက်ပြန်ဆုတ်၍ မရပါ။"
+          }
+        }
+      }
+    },
+    "Nothing to show for these dates. Try a different range.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲများအတွက် ပြစရာ မရှိပါ။ အခြားကာလ ရွေးကြည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Pick up to %lld days at a time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တစ်ကြိမ်လျှင် အများဆုံး %lld ရက်အထိ ရွေးနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "Reset balance": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လက်ကျန်ငွေ ပြန်စရန်"
+          }
+        }
+      }
+    },
+    "Resetting": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြန်စနေသည်"
+          }
+        }
+      }
+    },
+    "Right now": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု"
+          }
+        }
+      }
+    },
+    "Spent %@ of %@ collected": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကောက်ခံငွေ %2$@ အနက် %1$@ သုံးပြီး"
+          }
+        }
+      }
+    },
+    "Starts the balance again from zero, for example after everyone has settled up in cash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း ငွေသားရှင်းပြီးနောက်ကဲ့သို့ လက်ကျန်ငွေကို သုညမှ ပြန်စသည်။"
+          }
+        }
+      }
+    },
+    "This day is too old to change. You can edit this month and last month.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေ့သည် ပြင်ရန် ကြာလွန်းပြီ။ ဤလနှင့် ပြီးခဲ့သောလကို ပြင်နိုင်သည်။"
+          }
+        }
+      }
+    },
+    "This is what the balance shows today. It is saved in History with the date of the reset.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤသည်မှာ ယနေ့ လက်ကျန်ငွေ ပြသချက်ဖြစ်ပြီး ပြန်စသည့်ရက်နှင့်အတူ မှတ်တမ်းတွင် သိမ်းထားမည်။"
+          }
+        }
+      }
+    },
+    "This month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤလ"
+          }
+        }
+      }
+    },
+    "This year": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနှစ်"
+          }
+        }
+      }
+    },
+    "Topped up": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထည့်ငွေ"
+          }
+        }
+      }
+    },
+    "Total for these dates": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲများ စုစုပေါင်း"
+          }
+        }
+      }
+    },
+    "Type %@ exactly to reset the balance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လက်ကျန်ငွေ ပြန်စရန် %@ ကို တိတိကျကျ ရိုက်ထည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Weeks run Monday to Sunday. A week that spans two months is split by date when you group by month.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်သတ္တပတ်သည် တနင်္လာမှ တနင်္ဂနွေအထိ ဖြစ်သည်။ လနှစ်လကြား ကျသော ရက်သတ္တပတ်ကို လအလိုက်ခွဲလျှင် ရက်စွဲအလိုက် ခွဲသည်။"
+          }
+        }
+      }
+    },
+    "Your cost adds up each month's spending split by the days each person was present, since the last reset. Someone absent for a day does not pay for that day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်ကုန်ကျစရိတ်သည် နောက်ဆုံး ပြန်စပြီးကတည်းက လစဉ်သုံးငွေကို တစ်ဦးချင်း ရှိခဲ့သည့် ရက်အလိုက် ခွဲထားသည့် ပေါင်းလဒ်ဖြစ်သည်။ ရှိမနေသည့်ရက်အတွက် မပေးရပါ။"
+          }
+        }
+      }
+    },
+    "%@: spent %@, topped up %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: သုံးငွေ %2$@၊ ထည့်ငွေ %3$@"
+          }
+        }
+      }
+    },
+    "Balance restarted on %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လက်ကျန်ငွေကို %@ တွင် ပြန်စခဲ့သည်"
+          }
+        }
+      }
+    },
+    "Note": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှတ်ချက်"
+          }
+        }
+      }
+    },
+    "That date is too old to change. You can edit this month and last month, and nothing before the last reset.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲသည် ပြင်ရန် ကြာလွန်းပြီ။ ဤလနှင့် ပြီးခဲ့သောလကို ပြင်နိုင်ပြီး နောက်ဆုံး ပြန်စမှုမတိုင်မီကို မပြင်နိုင်ပါ။"
+          }
+        }
+      }
+    },
+    "That date is in the future. Pick today or an earlier day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲသည် အနာဂတ်ဖြစ်သည်။ ယနေ့ သို့မဟုတ် အစောပိုင်းနေ့ကို ရွေးပါ။"
+          }
+        }
+      }
+    },
+    "Someone still owes money to the fund.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရန်ပုံငွေသို့ ပေးရန်ကျန်သူ ရှိသေးသည်။"
+          }
+        }
+      }
+    },
+    "Spent": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သုံးငွေ"
+          }
+        }
+      }
+    },
+    "No members to show for this month. Pull back and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤလအတွက် ပြရန် အဖွဲ့ဝင် မရှိပါ။ နောက်သို့ပြန်ပြီး ထပ်ကြိုးစားပါ။"
           }
         }
       }

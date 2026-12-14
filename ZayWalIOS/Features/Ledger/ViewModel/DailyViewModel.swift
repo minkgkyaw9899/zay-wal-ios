@@ -22,36 +22,25 @@ final class DailyViewModel {
         self.repository = repository
     }
 
-    /// First and last day to ask for, always inside the open cycle.
-    func bounds(in cycle: CycleSnapshot.Info) -> (from: String, to: String) {
+    /// First and last day to ask for. Never after today, and never more than 62 days.
+    func bounds(in period: LedgerSummary.Period) -> (from: String, to: String) {
         let today = calendar.today()
-        let start = cycle.startDate
-        let end = cycle.endDate
-        var from: String
-        var to: String
         switch filter.period {
-        case .cycle:
-            from = start
-            to = min(end, max(today, start))
+        case .thisMonth:
+            return (period.startDate, min(period.endDate, today))
+        case .lastMonth:
+            let first = calendar.firstOfMonth(adding: -1, to: period.startDate)
+            return (first, calendar.lastOfMonth(first))
         case .last7Days:
-            from = max(start, calendar.addingDays(-6, to: today))
-            to = min(end, max(today, start))
+            return (calendar.addingDays(-6, to: today), today)
         case .range(let first, let last):
-            from = max(start, min(first, last))
-            to = min(end, max(first, last))
+            let from = min(first, last)
+            return (from, min(max(first, last), today))
         }
-        if from > to { to = from }
-        from = max(from, start)
-        return (from, to)
     }
 
-    func load(in cycle: CycleSnapshot.Info) async {
-        // A chosen range that no longer touches the open week (the week rolled over) goes back to the week.
-        if case .range(let first, let last) = filter.period, max(first, last) < cycle.startDate || min(first, last) > cycle.endDate {
-            filter.period = .cycle
-            return
-        }
-        let range = bounds(in: cycle)
+    func load(in period: LedgerSummary.Period) async {
+        let range = bounds(in: period)
         do {
             let list = try await repository.days(spaceID: space.id, from: range.from, to: range.to, payerID: filter.payerID)
             guard !Task.isCancelled else { return }

@@ -52,7 +52,7 @@ struct SpaceDetailView: View {
             .task { await model.load() }
             .sheet(isPresented: $isInviting) { InviteView(space: space, repository: repository) }
             .sheet(item: $editor) { editor in
-                ExpenseEditorView(model: editor) { model.apply($0.cycle) }
+                ExpenseEditorView(model: editor) { model.apply($0.summary) }
             }
             .sheet(item: $topUpEditor) { editor in
                 TopUpEditorView(model: editor) { model.topUpRecorded($0) }
@@ -64,7 +64,7 @@ struct SpaceDetailView: View {
             List {
                 if let error = model.error { errorBanner(error) }
                 Section {
-                    CostStatusCard(status: snapshot.status, cycle: snapshot.cycle, currency: space.currency, calendar: model.calendar)
+                    CostStatusCard(summary: snapshot, currency: space.currency, calendar: model.calendar)
                 }
                 .listRowBackground((snapshot.status.isOver ? Token.over : Token.within).opacity(0.12))
                 switch tab {
@@ -79,7 +79,7 @@ struct SpaceDetailView: View {
                 case .settings:
                     SettingsTab(
                         space: space, ledger: model, repository: repository,
-                        onInvite: { isInviting = true }, onRemoved: removed)
+                        onInvite: { isInviting = true }, onRemoved: removed, onReset: { tab = .daily })
                 }
             }
             .refreshable { await model.load() }

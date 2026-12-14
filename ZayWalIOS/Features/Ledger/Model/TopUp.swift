@@ -21,5 +21,5 @@ nonisolated struct TopUpDraft: Sendable, Equatable {
 nonisolated struct TopUpResult: Decodable, Sendable {
     let topUp: TopUp
     /// The server's numbers after R-FUND-3 (Advances repaid first, the rest into the Fund).
-    let cycle: CycleSnapshot
+    let summary: LedgerSummary
 }

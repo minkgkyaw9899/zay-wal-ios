@@ -41,5 +41,5 @@ nonisolated struct ExpenseDraft: Sendable, Equatable {
 nonisolated struct ExpenseResult: Decodable, Sendable {
     let expense: Expense
     /// The server's numbers after this change. The client shows these at once.
-    let cycle: CycleSnapshot
+    let summary: LedgerSummary
 }

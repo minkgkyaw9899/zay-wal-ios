@@ -35,7 +35,7 @@ final class ExpenseEditorViewModel {
     private var baseVersion = 0
 
     init(
-        mode: Mode, space: SpaceSummary, calendar: LedgerCalendar, cycle: CycleSnapshot.Info,
+        mode: Mode, space: SpaceSummary, calendar: LedgerCalendar, period: LedgerSummary.Period,
         members: [Member], repository: any LedgerRepository
     ) {
         self.mode = mode
@@ -45,8 +45,8 @@ final class ExpenseEditorViewModel {
         self.repository = repository
         currency = space.currency
         day = .now
-        let start = calendar.date(from: cycle.startDate) ?? .now
-        let end = calendar.date(from: cycle.endDate) ?? .now
+        let start = calendar.date(from: period.editableFrom) ?? .now
+        let end = calendar.date(from: calendar.today()) ?? .now
         dayRange = min(start, end)...max(start, end)
         switch mode {
         case .add(let initialDay):
@@ -69,7 +69,7 @@ final class ExpenseEditorViewModel {
     var payerMustBeCollector: Bool { fundingSource == .fund }
     var payerChoices: [Member] { payerMustBeCollector ? collectors : members }
 
-    /// Quick pick for a day that was forgotten: 0 is today, -1 is yesterday (kept inside the open cycle).
+    /// Quick pick for a day that was forgotten: 0 is today, -1 is yesterday (kept inside the edit window, 6.4).
     func chooseDay(daysFromToday offset: Int) {
         let target = calendar.date(from: calendar.addingDays(offset, to: calendar.today())) ?? .now
         day = min(max(target, dayRange.lowerBound), dayRange.upperBound)

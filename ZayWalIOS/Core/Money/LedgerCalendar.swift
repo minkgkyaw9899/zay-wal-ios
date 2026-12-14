@@ -51,4 +51,28 @@ nonisolated struct LedgerCalendar: Sendable {
         guard let start = date(from: day), let moved = calendar.date(byAdding: .day, value: days, to: start) else { return day }
         return self.day(from: moved)
     }
+
+    /// First day of the month that holds `day`, "2026-12-14" to "2026-12-01".
+    func firstOfMonth(_ day: String) -> String { String(day.prefix(7)) + "-01" }
+
+    /// Last day of the month that holds `day`.
+    func lastOfMonth(_ day: String) -> String {
+        guard let first = date(from: firstOfMonth(day)),
+              let next = calendar.date(byAdding: .month, value: 1, to: first),
+              let last = calendar.date(byAdding: .day, value: -1, to: next) else { return day }
+        return self.day(from: last)
+    }
+
+    /// The same position `months` calendar months away, always the first of that month.
+    func firstOfMonth(adding months: Int, to day: String) -> String {
+        guard let first = date(from: firstOfMonth(day)), let moved = calendar.date(byAdding: .month, value: months, to: first) else { return day }
+        return self.day(from: moved)
+    }
+
+    /// The Monday of the week that holds `day` (weeks are Monday to Sunday, BUSINESS_LOGIC 6.1).
+    func monday(of day: String) -> String {
+        guard let date = date(from: day) else { return day }
+        let weekday = calendar.component(.weekday, from: date) // 1 = Sunday
+        return addingDays(-((weekday + 5) % 7), to: day)
+    }
 }
