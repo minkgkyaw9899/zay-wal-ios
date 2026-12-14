@@ -64,7 +64,7 @@ Why dark is `#4C9AFF` and not the light blue: the light primary only just passes
 - Every empty state says what this is and offers the next step. Every error says what happened and what to do.
 - Destructive actions use a confirmation that names the thing. Expense delete offers undo.
 - Touch targets at least 44 x 44 pt. Haptics for confirmations only, sparingly.
-- Light and Dark both first-class. Test every screen in both, at the largest Dynamic Type, in Burmese, English and Vietnamese.
+- Light and Dark both first-class. Test every screen in both, at the largest Dynamic Type, in Burmese and English.
 
 ## 4. Money and domain rules (non-negotiable)
 
@@ -100,7 +100,7 @@ Why dark is `#4C9AFF` and not the light blue: the light primary only just passes
 
 ## 7. Localization
 
-Burmese (Myanmar Unicode, never Zawgyi), English, Vietnamese. String Catalogs only, no hardcoded user-facing strings, no concatenated sentences (use format strings and plurals). Currency and number formatting via the formatter, locale-aware. Date and time shown in the space timezone.
+Burmese (Myanmar Unicode, never Zawgyi) and English only. String Catalogs only, no hardcoded user-facing strings, no concatenated sentences (use format strings and plurals). Currency and number formatting via the formatter, locale-aware. Date and time shown in the space timezone.
 
 ## 8. How we work here
 
