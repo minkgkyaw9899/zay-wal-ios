@@ -48,6 +48,9 @@ struct HomeView: View {
                             .accessibilityAddTraits(.isHeader)
                     }
                     .sharedBackgroundVisibility(.hidden)
+                    if model.spaces.count > 1 {
+                        ToolbarItem(placement: .topBarTrailing) { sortMenu }
+                    }
                     ToolbarItem(placement: .topBarTrailing) { addMenu }
                 }
         }
@@ -107,11 +110,23 @@ struct HomeView: View {
                 if let error = model.error {
                     SpaceErrorBanner(error: error)
                 }
-                ForEach(model.spaces) { space in
+                ForEach(model.sortedSpaces) { space in
                     NavigationLink(value: space) { SpaceRow(space: space) }
                 }
             }
             .refreshable { await model.load() }
+        }
+    }
+
+    private var sortMenu: some View {
+        Menu {
+            Picker("Sort by", selection: $model.sort) {
+                Text("Latest joined").tag(SpaceSort.latestJoined)
+                Text("Oldest joined").tag(SpaceSort.oldestJoined)
+                Text("Name, A to Z").tag(SpaceSort.name)
+            }
+        } label: {
+            Label("Sort", systemImage: "arrow.up.arrow.down")
         }
     }
 

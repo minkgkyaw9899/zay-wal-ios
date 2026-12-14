@@ -3802,6 +3802,61 @@
           }
         }
       }
+    },
+    "Sort by": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စီရန်"
+          }
+        }
+      }
+    },
+    "Latest joined": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံးဝင်ရောက်ထားသည့်"
+          }
+        }
+      }
+    },
+    "Oldest joined": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အစောဆုံးဝင်ရောက်ထားသည့်"
+          }
+        }
+      }
+    },
+    "Name, A to Z": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမည်အလိုက်"
+          }
+        }
+      }
+    },
+    "Sort": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စီစဉ်ရန်"
+          }
+        }
+      }
     }
   }
 }

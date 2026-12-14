@@ -1,15 +1,24 @@
+import Foundation
 import Observation
 
 @Observable
 final class HomeViewModel {
     private(set) var spaces: [SpaceSummary] = []
+    var sort: SpaceSort {
+        didSet { UserDefaults.standard.set(sort.rawValue, forKey: SpaceSort.storageKey) }
+    }
+    /// The list as shown, in the chosen order.
+    var sortedSpaces: [SpaceSummary] { sort.apply(to: spaces) }
     private(set) var hasLoaded = false
     private(set) var isLoading = false
     private(set) var error: SpaceError?
 
     private let repository: any SpaceRepository
 
-    init(repository: any SpaceRepository) { self.repository = repository }
+    init(repository: any SpaceRepository) {
+        self.repository = repository
+        sort = UserDefaults.standard.string(forKey: SpaceSort.storageKey).flatMap(SpaceSort.init) ?? .latestJoined
+    }
 
     func load() async {
         guard !isLoading else { return }
