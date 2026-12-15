@@ -34,6 +34,8 @@ extension SpaceError {
             "You cannot vote on this request."
         case .memberNotFound:
             "We could not find that member. Pull down to refresh the list."
+        case .versionConflict:
+            "This expense was changed by someone else. Pull down to refresh, then ask again."
         case .api(let error):
             error.message
         }

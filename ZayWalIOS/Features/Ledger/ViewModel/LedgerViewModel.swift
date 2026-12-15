@@ -39,6 +39,8 @@ final class LedgerViewModel {
     /// Only the Owner records top-ups and deletes expenses (BUSINESS_LOGIC 0.11). The server enforces it.
     var canRecordTopUp: Bool { space.role.canRecordTopUp }
     var canDeleteExpense: Bool { space.role.canDeleteExpense }
+    /// An Editor cannot delete, but can ask. Another Editor or the Owner approves (BUSINESS_LOGIC 0.11).
+    var canRequestExpenseDelete: Bool { space.role == .editor }
 
 
     func load() async {

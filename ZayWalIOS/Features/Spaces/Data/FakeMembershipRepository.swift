@@ -27,6 +27,7 @@ actor FakeMembershipRepository: MembershipRepository {
         var approvers: [String]
         var rejecters: [String]
         var reason: String?
+        var targetExpenseID: String?
     }
 
     private struct State {
@@ -106,7 +107,8 @@ actor FakeMembershipRepository: MembershipRepository {
     }
 
     func createRequest(
-        space: SpaceSummary, id: UUID, type: RequestType, targetMemberID: String?, confirmName: String?
+        space: SpaceSummary, id: UUID, type: RequestType, targetMemberID: String?, confirmName: String?,
+        targetExpenseID: String?, version: Int?
     ) async throws -> SpaceRequest {
         try await delay()
         var state = try current(space)
@@ -134,8 +136,14 @@ actor FakeMembershipRepository: MembershipRepository {
             guard !state.requests.contains(where: { $0.type == .deleteSpace && $0.status == .open }) else { throw SpaceError.requestExists }
             if others.isEmpty { request.status = .approved; state.deleted = true }
         case .expenseDelete:
-            // Expenses live in the ledger fake, so this fake cannot make one.
-            throw SpaceError.forbidden
+            // Expenses live in the ledger fake, so only the request is made here. A Reader cannot ask, and the
+            // Owner deletes directly instead.
+            guard me.role == .editor else { throw SpaceError.forbidden }
+            guard let targetExpenseID, version != nil else { throw AuthError.validationFailed }
+            guard !state.requests.contains(where: { $0.type == .expenseDelete && $0.status == .open && $0.targetExpenseID == targetExpenseID }) else {
+                throw SpaceError.requestExists
+            }
+            request.targetExpenseID = targetExpenseID
         case .ownershipTransfer:
             guard me.role == .owner else { throw SpaceError.forbidden }
             guard let targetMemberID, targetMemberID != me.id, state.people.contains(where: { $0.id == targetMemberID }) else {
@@ -323,7 +331,7 @@ actor FakeMembershipRepository: MembershipRepository {
         return SpaceRequest(
             id: request.id, type: request.type, status: request.status,
             requestedBy: ref(request.requesterID) ?? PersonRef(id: request.requesterID, displayName: "?"),
-            target: ref(request.targetID), targetExpenseId: nil, createdAt: formatter.string(from: request.created),
+            target: ref(request.targetID), targetExpenseId: request.targetExpenseID, createdAt: formatter.string(from: request.created),
             expiresAt: formatter.string(from: request.expires), approvals: request.approvers.count,
             needed: needed(request, in: state), myVote: vote,
             canVote: request.status == .open && isVoter && request.requesterID != me,

@@ -52,8 +52,8 @@ struct SpaceDetailView: View {
                     }
                 }
             }
-            .navigationDestination(for: DayRoute.self) { DayView(ledger: model, date: $0.date) }
-            .navigationDestination(item: $selectedDay) { DayView(ledger: model, date: $0.date) }
+            .navigationDestination(for: DayRoute.self) { DayView(ledger: model, membership: membership, date: $0.date) }
+            .navigationDestination(item: $selectedDay) { DayView(ledger: model, membership: membership, date: $0.date) }
             .task { await model.load() }
             .onChange(of: membership.space) { _, updated in
                 space = updated

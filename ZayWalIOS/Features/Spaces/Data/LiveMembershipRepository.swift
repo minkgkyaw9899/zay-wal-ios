@@ -16,6 +16,8 @@ nonisolated struct LiveMembershipRepository: MembershipRepository {
         let type: RequestType
         let targetMemberId: String?
         let confirmName: String?
+        let targetExpenseId: String?
+        let version: Int?
     }
 
     func deleteCheck(space: SpaceSummary) async throws -> DeleteCheck {
@@ -48,12 +50,14 @@ nonisolated struct LiveMembershipRepository: MembershipRepository {
     }
 
     func createRequest(
-        space: SpaceSummary, id: UUID, type: RequestType, targetMemberID: String?, confirmName: String?
+        space: SpaceSummary, id: UUID, type: RequestType, targetMemberID: String?, confirmName: String?,
+        targetExpenseID: String?, version: Int?
     ) async throws -> SpaceRequest {
         let path = try base(space.id) + "/requests"
         let body = CreateBody(
             id: id.uuidString.lowercased(), type: type,
-            targetMemberId: try targetMemberID.map(uuid), confirmName: confirmName)
+            targetMemberId: try targetMemberID.map(uuid), confirmName: confirmName,
+            targetExpenseId: try targetExpenseID.map(uuid), version: version)
         let reply: RequestReply = try await call { try await client.send(path, body: body) }
         return reply.request
     }

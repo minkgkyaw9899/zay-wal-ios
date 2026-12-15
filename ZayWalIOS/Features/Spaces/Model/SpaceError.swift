@@ -17,6 +17,8 @@ nonisolated enum SpaceError: Error, Equatable, Sendable {
     case alreadyVoted
     case notAVoter
     case memberNotFound
+    /// The expense changed since it was loaded (a delete request with a stale version).
+    case versionConflict
     case api(AuthError)
 
     init(_ error: AuthError) {
@@ -39,6 +41,7 @@ nonisolated enum SpaceError: Error, Equatable, Sendable {
         case "already_voted": self = .alreadyVoted
         case "not_a_voter": self = .notAVoter
         case "member_not_found": self = .memberNotFound
+        case "version_conflict": self = .versionConflict
         default: self = .api(.server)
         }
     }

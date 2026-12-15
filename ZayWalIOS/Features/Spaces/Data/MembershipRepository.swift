@@ -12,9 +12,11 @@ protocol MembershipRepository: Sendable {
     func rename(space: SpaceSummary, name: String) async throws -> SpaceSummary
     /// Owner for others, any member for themself (lowering only). The Owner's own role is locked (R-ROLE-5).
     func setRole(space: SpaceSummary, memberID: String, role: SpaceRole) async throws -> SpaceMember
-    /// `id` is the idempotency key. For `deleteSpace`, `confirmName` is the exact Space name.
+    /// `id` is the idempotency key. For `deleteSpace`, `confirmName` is the exact Space name. For `expenseDelete`,
+    /// `targetExpenseID` and the `version` last seen are sent, and a stale version is a version conflict.
     func createRequest(
-        space: SpaceSummary, id: UUID, type: RequestType, targetMemberID: String?, confirmName: String?
+        space: SpaceSummary, id: UUID, type: RequestType, targetMemberID: String?, confirmName: String?,
+        targetExpenseID: String?, version: Int?
     ) async throws -> SpaceRequest
     /// Open requests, or ones that finished in the last 30 days.
     func requests(space: SpaceSummary, open: Bool) async throws -> [SpaceRequest]

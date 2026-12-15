@@ -4121,6 +4121,94 @@
           }
         }
       }
+    },
+    "Ask to delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖျက်ရန် တောင်းဆိုမည်"
+          }
+        }
+      }
+    },
+    "Ask to delete %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖျက်ရန် တောင်းဆိုမလား။"
+          }
+        }
+      }
+    },
+    "Another Editor or the Owner has to approve it. Nothing is deleted until they do.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တည်းဖြတ်သူ အခြားတစ်ဦး သို့မဟုတ် ပိုင်ရှင်က ခွင့်ပြုရမည်။ သူတို့ ခွင့်မပြုမချင်း ဘာမျှ မဖျက်ပါ။"
+          }
+        }
+      }
+    },
+    "Request sent. The expense is deleted once another Editor or the Owner approves it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီးပါပြီ။ တည်းဖြတ်သူ အခြားတစ်ဦး သို့မဟုတ် ပိုင်ရှင်က ခွင့်ပြုလျှင် အသုံးစရိတ်ကို ဖျက်မည်။"
+          }
+        }
+      }
+    },
+    "This expense was changed by someone else. Pull down to refresh, then ask again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအသုံးစရိတ်ကို တခြားသူက ပြောင်းလိုက်ပါပြီ။ အောက်သို့ ဆွဲချပြီး ပြန်လည်ဆန်းသစ်ကာ ထပ်တောင်းဆိုပါ။"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိတ်မည်"
+          }
+        }
+      }
+    },
+    "%@\nAnother Editor or the Owner has to approve it. Nothing is deleted until they do.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nတည်းဖြတ်သူ အခြားတစ်ဦး သို့မဟုတ် ပိုင်ရှင်က ခွင့်ပြုရမည်။ သူတို့ ခွင့်မပြုမချင်း ဘာမျှ မဖျက်ပါ။"
+          }
+        }
+      }
+    },
+    "The request was not sent. Check your connection and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု မပို့နိုင်ပါ။ အင်တာနက်ကို စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
     }
   }
 }

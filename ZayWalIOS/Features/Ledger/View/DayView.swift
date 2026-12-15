@@ -1,16 +1,29 @@
 import SwiftUI
 
 /// One day's expenses. Tap to edit. The Owner can swipe to delete (named confirmation, then Undo). An Editor
-/// has no Delete until delete requests ship (BUSINESS_LOGIC 0.11).
+/// swipes to ask for a delete, which another Editor or the Owner approves (BUSINESS_LOGIC 0.11).
 struct DayView: View {
     let ledger: LedgerViewModel
+    let membership: MembershipViewModel
     @State private var model: DayViewModel
     @State private var editor: ExpenseEditorViewModel?
     @State private var pendingDelete: Expense?
+    @State private var pendingRequest: Expense?
+    @State private var requestState: RequestState?
+    @State private var isSendingRequest = false
+    /// Expenses I already asked to delete in this session, so the action is not offered twice.
+    @State private var askedIDs: Set<String> = []
     @Environment(\.locale) private var locale
 
-    init(ledger: LedgerViewModel, date: String) {
+    private enum RequestState: Equatable {
+        case sent
+        case deleted
+        case failed(SpaceError?)
+    }
+
+    init(ledger: LedgerViewModel, membership: MembershipViewModel, date: String) {
         self.ledger = ledger
+        self.membership = membership
         _model = State(initialValue: ledger.makeDay(date: date))
     }
 
@@ -41,7 +54,79 @@ struct DayView: View {
                     Text(verbatim: note)
                 }
             }
-            .safeAreaInset(edge: .bottom) { undoBar }
+            .confirmationDialog(
+                Text("Ask to delete \(pendingRequest.map { MoneyFormatter.string($0.amount, currency: ledger.space.currency, locale: locale) } ?? "")?"),
+                isPresented: Binding(get: { pendingRequest != nil }, set: { if !$0 { pendingRequest = nil } }),
+                titleVisibility: .visible, presenting: pendingRequest
+            ) { expense in
+                Button("Send request") { sendDeleteRequest(for: expense) }
+            } message: { expense in
+                if let note = expense.note {
+                    Text("\(note)\nAnother Editor or the Owner has to approve it. Nothing is deleted until they do.")
+                } else {
+                    Text("Another Editor or the Owner has to approve it. Nothing is deleted until they do.")
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 0) {
+                    requestBar
+                    undoBar
+                }
+            }
+    }
+
+    private func sendDeleteRequest(for expense: Expense) {
+        guard !isSendingRequest else { return }
+        isSendingRequest = true
+        membership.clearError()
+        Task {
+            defer { isSendingRequest = false }
+            if await membership.requestExpenseDelete(expense) {
+                askedIDs.insert(expense.id)
+                if membership.lastCreated?.status == .approved {
+                    // The server finished it at once: show what it did, not what we expected.
+                    requestState = .deleted
+                    await model.load()
+                    await ledger.load()
+                } else {
+                    requestState = .sent
+                }
+            } else {
+                requestState = .failed(membership.error)
+                // Someone changed the expense first: reload so the next ask uses the latest version.
+                if membership.error == .versionConflict { await model.load() }
+            }
+        }
+    }
+
+    @ViewBuilder private var requestBar: some View {
+        switch requestState {
+        case .sent:
+            requestBanner { StatusBanner(kind: .success, message: "Request sent. The expense is deleted once another Editor or the Owner approves it.") }
+        case .deleted:
+            requestBanner { StatusBanner(kind: .success, message: "Expense deleted") }
+        case .failed(let failure):
+            requestBanner {
+                if case .api(let auth)? = failure {
+                    ErrorBanner(error: auth)
+                } else {
+                    StatusBanner(kind: .error, message: failure?.message ?? "The request was not sent. Check your connection and try again.")
+                }
+            }
+        case nil:
+            EmptyView()
+        }
+    }
+
+    private func requestBanner<Banner: View>(@ViewBuilder _ banner: () -> Banner) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            banner()
+            Button("Dismiss") { requestState = nil }
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(.rect)
+        }
+        .padding(.horizontal, Space.l)
+        .padding(.bottom, Space.s)
     }
 
     @ViewBuilder private var content: some View {
@@ -170,6 +255,10 @@ struct DayView: View {
             .swipeActions {
                 if ledger.canDeleteExpense {
                     Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = expense }
+                } else if ledger.canRequestExpenseDelete, !askedIDs.contains(expense.id) {
+                    Button("Ask to delete", systemImage: "hand.raised") { pendingRequest = expense }
+                        .tint(Token.primary)
+                        .disabled(isSendingRequest)
                 }
             }
         } else {

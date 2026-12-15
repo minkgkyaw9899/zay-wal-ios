@@ -14,6 +14,8 @@ final class MembershipViewModel {
     /// Error of the last action, shown where the action was started.
     private(set) var error: SpaceError?
     private(set) var isWorking = false
+    /// The request the server just created or replayed, for the caller that asked.
+    private(set) var lastCreated: SpaceRequest?
     private(set) var hasLoadedMembers = false
     private(set) var hasLoadedRequests = false
     /// The Space no longer exists for me (deleted or I was removed), so the screen should close.
@@ -117,6 +119,11 @@ final class MembershipViewModel {
         await createRequest(.deleteSpace, target: nil, confirmName: confirmName)
     }
 
+    /// An Editor asks for an expense to be deleted. One approval from another Editor or the Owner deletes it.
+    func requestExpenseDelete(_ expense: Expense) async -> Bool {
+        await createRequest(.expenseDelete, target: nil, confirmName: nil, expenseID: expense.id, version: expense.version)
+    }
+
     func vote(on request: SpaceRequest, approve: Bool) async -> Bool {
         let done = await run {
             let updated = try await repository.vote(space: space, requestID: request.id, approve: approve)
@@ -137,19 +144,35 @@ final class MembershipViewModel {
 
     // MARK: Private
 
-    private func createRequest(_ type: RequestType, target: String?, confirmName: String?) async -> Bool {
-        let key = "\(type.rawValue)-\(target ?? "")"
+    private func createRequest(
+        _ type: RequestType, target: String?, confirmName: String?, expenseID: String? = nil, version: Int? = nil
+    ) async -> Bool {
+        // Another action is in flight: do nothing, and do not touch the retry id of the one that is.
+        guard !isWorking else { return false }
+        let key = "\(type.rawValue)-\(target ?? "")-\(expenseID ?? "")-\(version.map(String.init) ?? "")"
+        lastCreated = nil
         let id = pendingIDs[key] ?? UUID()
         pendingIDs[key] = id
         let done = await run {
             let created = try await repository.createRequest(
-                space: space, id: id, type: type, targetMemberID: target, confirmName: confirmName)
+                space: space, id: id, type: type, targetMemberID: target, confirmName: confirmName,
+                targetExpenseID: expenseID, version: version)
             pendingIDs[key] = nil
+            lastCreated = created
             await afterChange(created)
         } onNotFound: { type == .deleteSpace ? nil : .memberNotFound }
-        // Only a lost connection keeps the key, so a retry cannot create a second request. Any real answer frees it.
-        if !done, error != .api(.network) { pendingIDs[key] = nil }
+        // A lost connection, a server error, a busy server or a rate limit keep the key, so a retry cannot create a
+        // second request (5.2). Any real answer frees it.
+        if !done, !isTransient(error) { pendingIDs[key] = nil }
         return done
+    }
+
+    private func isTransient(_ failure: SpaceError?) -> Bool {
+        guard case .api(let auth)? = failure else { return false }
+        switch auth {
+        case .network, .server, .unavailable, .rateLimited: return true
+        default: return false
+        }
     }
 
     /// Show the server's new request, and refresh what an approved request may have changed.
