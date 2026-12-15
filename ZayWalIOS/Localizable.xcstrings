@@ -4209,6 +4209,28 @@
           }
         }
       }
+    },
+    "%@ on %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ တွင် %1$@"
+          }
+        }
+      }
+    },
+    "Approve deleting %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖျက်ရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
     }
   }
 }

@@ -21,6 +21,15 @@ nonisolated struct PersonRef: Codable, Hashable, Sendable {
     let displayName: String
 }
 
+/// What an `expense_delete` request is about, so the approver sees what they are approving. The server sends it
+/// even after the expense was deleted. Other request types omit it.
+nonisolated struct TargetExpense: Codable, Hashable, Sendable {
+    /// "YYYY-MM-DD" in the Space timezone.
+    let date: String
+    let amount: Int
+    let note: String?
+}
+
 /// A request that other members vote on (BUSINESS_LOGIC 9.2, 9.2a, 10.2, 10.3). The server counts the votes
 /// and decides the outcome. The client shows `approvals` against `needed` and never decides.
 nonisolated struct SpaceRequest: Codable, Hashable, Identifiable, Sendable {
@@ -32,6 +41,7 @@ nonisolated struct SpaceRequest: Codable, Hashable, Identifiable, Sendable {
     let target: PersonRef?
     /// The expense an `expense_delete` request is about. nil for other types.
     let targetExpenseId: String?
+    let targetExpense: TargetExpense?
     let createdAt: String
     let expiresAt: String
     let approvals: Int

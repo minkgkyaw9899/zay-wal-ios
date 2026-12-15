@@ -51,6 +51,7 @@ private struct RequestRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
             title.font(.headline)
+            expenseDetail
             Text("Asked by \(request.requestedBy.displayName)")
                 .font(.footnote)
                 .foregroundStyle(Token.textSecondary)
@@ -85,9 +86,28 @@ private struct RequestRow: View {
         }
     }
 
+    /// The expense an `expense_delete` request is about: amount, day and note.
+    @ViewBuilder private var expenseDetail: some View {
+        if request.type == .expenseDelete, let expense = request.targetExpense {
+            let calendar = LedgerCalendar(timeZoneIdentifier: membership.space.timezone)
+            let amount = MoneyFormatter.string(expense.amount, currency: membership.space.currency, locale: locale)
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text("\(amount) on \(calendar.label(for: expense.date, locale: locale))")
+                    .monospacedDigit()
+                if let note = expense.note {
+                    Text(verbatim: note).font(.footnote).foregroundStyle(Token.textSecondary)
+                }
+            }
+        }
+    }
+
     private var approvalTitle: Text {
         if request.type == .deleteSpace { return Text("Approve deleting this space?") }
-        if request.type == .expenseDelete { return Text("Approve deleting this expense?") }
+        if request.type == .expenseDelete {
+            guard let expense = request.targetExpense else { return Text("Approve deleting this expense?") }
+            let amount = MoneyFormatter.string(expense.amount, currency: membership.space.currency, locale: locale)
+            return Text("Approve deleting \(amount)?")
+        }
         if let name = request.target?.displayName { return Text("Approve removing \(name)?") }
         return Text("Approve removing this member?")
     }

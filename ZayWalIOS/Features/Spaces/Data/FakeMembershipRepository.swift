@@ -331,7 +331,7 @@ actor FakeMembershipRepository: MembershipRepository {
         return SpaceRequest(
             id: request.id, type: request.type, status: request.status,
             requestedBy: ref(request.requesterID) ?? PersonRef(id: request.requesterID, displayName: "?"),
-            target: ref(request.targetID), targetExpenseId: request.targetExpenseID, createdAt: formatter.string(from: request.created),
+            target: ref(request.targetID), targetExpenseId: request.targetExpenseID, targetExpense: nil, createdAt: formatter.string(from: request.created),
             expiresAt: formatter.string(from: request.expires), approvals: request.approvers.count,
             needed: needed(request, in: state), myVote: vote,
             canVote: request.status == .open && isVoter && request.requesterID != me,
