@@ -10,4 +10,8 @@ nonisolated struct SpaceSummary: Codable, Identifiable, Hashable, Sendable {
     let timezone: String
     let role: SpaceRole
     let memberCount: Int
+    /// When I joined this Space (RFC 3339). Sorts the list. nil until the server sends it.
+    var joinedAt: String? = nil
+    /// When the Space was created (RFC 3339). Used when `joinedAt` is missing.
+    var createdAt: String? = nil
 }

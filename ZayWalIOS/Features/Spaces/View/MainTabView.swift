@@ -4,6 +4,8 @@ import SwiftUI
 struct MainTabView: View {
     let user: AuthUser
     let repository: any SpaceRepository
+    let ledger: any LedgerRepository
+    let membership: any MembershipRepository
     let onSignOut: () -> Void
 
     enum Item: Hashable { case home, profile }
@@ -17,7 +19,7 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $selection) {
             Tab("Home", systemImage: "house", value: Item.home) {
-                HomeView(repository: repository, incomingToken: $incomingToken)
+                HomeView(repository: repository, ledger: ledger, membership: membership, incomingToken: $incomingToken)
             }
             Tab("Profile", systemImage: "person.crop.circle", value: Item.profile) {
                 ProfileView(user: user, path: $profilePath, onSignOut: onSignOut)

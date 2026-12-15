@@ -2,6 +2,8 @@ import SwiftUI
 
 struct HomeView: View {
     let repository: any SpaceRepository
+    let ledger: any LedgerRepository
+    let membership: any MembershipRepository
     /// An invite that arrived by link. Home shows its preview, then clears it.
     @Binding var incomingToken: String?
 
@@ -20,8 +22,10 @@ struct HomeView: View {
         }
     }
 
-    init(repository: any SpaceRepository, incomingToken: Binding<String?>) {
+    init(repository: any SpaceRepository, ledger: any LedgerRepository, membership: any MembershipRepository, incomingToken: Binding<String?>) {
         self.repository = repository
+        self.ledger = ledger
+        self.membership = membership
         _incomingToken = incomingToken
         _model = State(initialValue: HomeViewModel(repository: repository))
     }
@@ -31,7 +35,9 @@ struct HomeView: View {
             content
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationDestination(for: SpaceSummary.self) { space in
-                    SpaceDetailView(space: space, repository: repository)
+                    SpaceDetailView(
+                        space: space, repository: repository, ledger: ledger, membership: membership,
+                        onChanged: { model.replace($0) }, onRemoved: { model.remove($0) })
                 }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
@@ -42,6 +48,9 @@ struct HomeView: View {
                             .accessibilityAddTraits(.isHeader)
                     }
                     .sharedBackgroundVisibility(.hidden)
+                    if model.spaces.count > 1 {
+                        ToolbarItem(placement: .topBarTrailing) { sortMenu }
+                    }
                     ToolbarItem(placement: .topBarTrailing) { addMenu }
                 }
         }
@@ -101,11 +110,23 @@ struct HomeView: View {
                 if let error = model.error {
                     SpaceErrorBanner(error: error)
                 }
-                ForEach(model.spaces) { space in
+                ForEach(model.sortedSpaces) { space in
                     NavigationLink(value: space) { SpaceRow(space: space) }
                 }
             }
             .refreshable { await model.load() }
+        }
+    }
+
+    private var sortMenu: some View {
+        Menu {
+            Picker("Sort by", selection: $model.sort) {
+                Text("Latest joined").tag(SpaceSort.latestJoined)
+                Text("Oldest joined").tag(SpaceSort.oldestJoined)
+                Text("Name, A to Z").tag(SpaceSort.name)
+            }
+        } label: {
+            Label("Sort", systemImage: "arrow.up.arrow.down")
         }
     }
 

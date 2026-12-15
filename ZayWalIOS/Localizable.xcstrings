@@ -481,7 +481,7 @@
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "ဖွင့်နေသည်"
+            "value": "တင်နေသည်"
           }
         }
       }
@@ -757,17 +757,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "တည်းဖြတ်သူ"
-          }
-        }
-      }
-    },
-    "Viewer": {
-      "extractionState": "manual",
-      "localizations": {
-        "my": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ကြည့်ရှုသူ"
           }
         }
       }
@@ -1386,6 +1375,2859 @@
           "stringUnit": {
             "state": "translated",
             "value": "အမည်"
+          }
+        }
+      }
+    },
+    "Over by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကျော်နေသည်"
+          }
+        }
+      }
+    },
+    "%@ left": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကျန်သည်"
+          }
+        }
+      }
+    },
+    "Spent %@ of %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ ထဲက %1$@ သုံးပြီး"
+          }
+        }
+      }
+    },
+    "You": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်"
+          }
+        }
+      }
+    },
+    "Your cost": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်ကုန်ကျစရိတ်"
+          }
+        }
+      }
+    },
+    "Paid in so far": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခုထိ ထည့်ပြီး"
+          }
+        }
+      }
+    },
+    "Daily spend": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေ့စဉ်သုံးငွေ"
+          }
+        }
+      }
+    },
+    "Add expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ် ထည့်ရန်"
+          }
+        }
+      }
+    },
+    "Edit expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ် ပြင်ရန်"
+          }
+        }
+      }
+    },
+    "Amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပမာဏ"
+          }
+        }
+      }
+    },
+    "Paid from": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပေးချေသည့်နေရာ"
+          }
+        }
+      }
+    },
+    "The fund": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရန်ပုံငွေ"
+          }
+        }
+      }
+    },
+    "My own pocket": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကိုယ်ပိုင်ပိုက်ဆံ"
+          }
+        }
+      }
+    },
+    "Paid from the money collected for the house.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်အတွက် စုထားသော ငွေမှ ပေးသည်။"
+          }
+        }
+      }
+    },
+    "The payer used their own money. The fund owes it back as an Advance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပေးသူသည် ကိုယ်ပိုင်ငွေသုံးသည်။ ရန်ပုံငွေက ကြိုတင်ငွေအဖြစ် ပြန်ပေးရမည်။"
+          }
+        }
+      }
+    },
+    "Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်စွဲ"
+          }
+        }
+      }
+    },
+    "Paid by": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပေးသူ"
+          }
+        }
+      }
+    },
+    "Me": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်"
+          }
+        }
+      }
+    },
+    "Note (optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှတ်ချက် (မဖြည့်လည်းရ)"
+          }
+        }
+      }
+    },
+    "Now": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု"
+          }
+        }
+      }
+    },
+    "Use the latest": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံးအတိုင်း သုံးမည်"
+          }
+        }
+      }
+    },
+    "Keep my changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်၏ပြင်ဆင်မှုကို ထားမည်"
+          }
+        }
+      }
+    },
+    "Expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ်"
+          }
+        }
+      }
+    },
+    "%@, own pocket": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@၊ ကိုယ်ပိုင်ပိုက်ဆံ"
+          }
+        }
+      }
+    },
+    "Expense deleted": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ် ဖျက်ပြီး"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြန်ရန်"
+          }
+        }
+      }
+    },
+    "%@ (you)": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (သင်)"
+          }
+        }
+      }
+    },
+    "We could not find that. Go back and pull down to refresh.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရှာမတွေ့ပါ။ ပြန်ထွက်ပြီး အောက်သို့ဆွဲ၍ ပြန်လည်စတင်ပါ။"
+          }
+        }
+      }
+    },
+    "Some details are not valid. Check the amount and date, then try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အချက်အလက်အချို့ မမှန်ပါ။ ပမာဏနှင့် ရက်စွဲကို စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "Someone else changed this expense while you were editing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်ပြင်နေစဉ် တစ်စုံတစ်ဦးက ဤအသုံးစရိတ်ကို ပြောင်းလိုက်သည်။"
+          }
+        }
+      }
+    },
+    "%lld expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld expense"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld expenses"
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "အသုံးစရိတ် %lld ခု"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သိမ်းရန်"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Nothing was spent on this day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေ့တွင် မည်သည့်အသုံးစရိတ်မှ မရှိပါ။"
+          }
+        }
+      }
+    },
+    "This expense was moved or deleted. Close this screen and check the day's list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအသုံးစရိတ်ကို ရွှေ့ထားသည် သို့မဟုတ် ဖျက်ထားသည်။ ဤစာမျက်နှာကိုပိတ်၍ ထိုနေ့စာရင်းကို စစ်ပါ။"
+          }
+        }
+      }
+    },
+    "Delete %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖျက်မလား။"
+          }
+        }
+      }
+    },
+    "How is this worked out?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤပမာဏကို မည်သို့တွက်သနည်း။"
+          }
+        }
+      }
+    },
+    "How it is worked out": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တွက်ပုံ"
+          }
+        }
+      }
+    },
+    "Over by is your cost minus what you have paid in. If you paid in more than your cost, the rest stays in the fund as your credit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျော်နေသည့်ပမာဏမှာ သင့်ကုန်ကျစရိတ်မှ ထည့်ပြီးငွေကို နှုတ်ထားသည်။ ကုန်ကျစရိတ်ထက် ပိုထည့်ထားလျှင် ကျန်ငွေသည် သင့်အကြွေးအဖြစ် ရန်ပုံငွေထဲတွင် ကျန်သည်။"
+          }
+        }
+      }
+    },
+    "Day total": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယနေ့စုစုပေါင်း"
+          }
+        }
+      }
+    },
+    "Present": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တက်ရောက်"
+          }
+        }
+      }
+    },
+    "%lld of %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld ထဲမှ %1$lld"
+          }
+        }
+      }
+    },
+    "Nobody was marked present": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တက်ရောက်သူ မှတ်မထားပါ"
+          }
+        }
+      }
+    },
+    "This is the day's cost split by who was there. Your total for the week uses each person's days present across the whole week.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤသည်မှာ ထိုနေ့ကုန်ကျစရိတ်ကို ရောက်ရှိသူများအလိုက် ခွဲထားခြင်းဖြစ်သည်။ သင့်တစ်ပတ်စုစုပေါင်းကို တစ်ပတ်လုံး တက်ရောက်သည့်ရက်များဖြင့် တွက်သည်။"
+          }
+        }
+      }
+    },
+    "Nothing recorded for this day. Add what was bought so everyone can see it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေ့အတွက် မည်သည့်မှတ်တမ်းမှ မရှိပါ။ ဝယ်ထားသည်များကို ထည့်ပါ၊ လူတိုင်း မြင်ရမည်။"
+          }
+        }
+      }
+    },
+    "Expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ်များ"
+          }
+        }
+      }
+    },
+    "Who was there": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဘယ်သူတွေ ရှိခဲ့သလဲ"
+          }
+        }
+      }
+    },
+    "Not counted for this day": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေ့အတွက် မထည့်သွင်းပါ"
+          }
+        }
+      }
+    },
+    "Switch someone off if they were not there. They will not pay for this day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မရှိခဲ့သူကို ပိတ်ပါ။ ထိုသူသည် ဤနေ့အတွက် မပေးရပါ။"
+          }
+        }
+      }
+    },
+    "Top-ups": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ငွေထည့်ခြင်းများ"
+          }
+        }
+      }
+    },
+    "Record top-up": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ငွေထည့်ခြင်း မှတ်ရန်"
+          }
+        }
+      }
+    },
+    "Fund": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရန်ပုံငွေ"
+          }
+        }
+      }
+    },
+    "Open a day": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေ့တစ်နေ့ ဖွင့်ရန်"
+          }
+        }
+      }
+    },
+    "Nothing recorded": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှတ်တမ်းမရှိပါ"
+          }
+        }
+      }
+    },
+    "No top-ups yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ငွေထည့်ခြင်း မရှိသေးပါ"
+          }
+        }
+      }
+    },
+    "Record the cash you receive from members so the fund can pay for groceries.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်များထံမှ ရရှိသည့်ငွေသားကို မှတ်ပါ၊ ထိုအခါ ရန်ပုံငွေဖြင့် ဈေးဝယ်နိုင်မည်။"
+          }
+        }
+      }
+    },
+    "From": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှ"
+          }
+        }
+      }
+    },
+    "Record cash you received in person. Money first repays anything the fund owes, then goes into the fund. Nothing moves in the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူကိုယ်တိုင်ရရှိသည့် ငွေသားကို မှတ်ပါ။ ရန်ပုံငွေက ပြန်ပေးစရာရှိလျှင် အရင်ပြန်ဆပ်ပြီး ကျန်ငွေကို ရန်ပုံငွေထဲ ထည့်သည်။ အက်ပ်ထဲတွင် ငွေမရွှေ့ပါ။"
+          }
+        }
+      }
+    },
+    "Today": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယနေ့"
+          }
+        }
+      }
+    },
+    "Yesterday": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မနေ့က"
+          }
+        }
+      }
+    },
+    "This may already be saved. Close this screen, check the list, then add it again if it is missing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအချက်ကို သိမ်းပြီးသား ဖြစ်နိုင်သည်။ ဤစာမျက်နှာကိုပိတ်၍ စာရင်းကို စစ်ပါ၊ မရှိလျှင် ပြန်ထည့်ပါ။"
+          }
+        }
+      }
+    },
+    "About per person": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တစ်ဦးလျှင် ခန့်မှန်း"
+          }
+        }
+      }
+    },
+    "%@ for this day": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေ့အတွက် %@"
+          }
+        }
+      }
+    },
+    "Clear filter": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စစ်ထုတ်မှု ဖယ်ရန်"
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လွန်ခဲ့သော ၇ ရက်"
+          }
+        }
+      }
+    },
+    "Choose dates": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်များ ရွေးရန်"
+          }
+        }
+      }
+    },
+    "%@ to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ မှ %2$@"
+          }
+        }
+      }
+    },
+    "Paid by me": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်ပေးသည်"
+          }
+        }
+      }
+    },
+    "Paid by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ပေးသည်"
+          }
+        }
+      }
+    },
+    "Everyone": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း"
+          }
+        }
+      }
+    },
+    "Total for this filter": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤစစ်ထုတ်မှု စုစုပေါင်း"
+          }
+        }
+      }
+    },
+    "Total shown": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြထားသည့် စုစုပေါင်း"
+          }
+        }
+      }
+    },
+    "Forgot a day? Tap + on that day, or pick it above, and add what was bought.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေ့တစ်နေ့ မေ့သွားပါသလား။ ထိုနေ့၏ + ကိုနှိပ်ပါ၊ သို့မဟုတ် အပေါ်မှရွေး၍ ဝယ်ထားသည်များကို ထည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Add expense for %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ အတွက် အသုံးစရိတ် ထည့်ရန်"
+          }
+        }
+      }
+    },
+    "To": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထိ"
+          }
+        }
+      }
+    },
+    "Apply": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သုံးမည်"
+          }
+        }
+      }
+    },
+    "Top-up": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ငွေထည့်ခြင်း"
+          }
+        }
+      }
+    },
+    "History": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှတ်တမ်း"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဆက်တင်များ"
+          }
+        }
+      }
+    },
+    "Cost for each person": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တစ်ဦးချင်း ကုန်ကျစရိတ်"
+          }
+        }
+      }
+    },
+    "Show": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြရန်"
+          }
+        }
+      }
+    },
+    "Weeks": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အပတ်များ"
+          }
+        }
+      }
+    },
+    "Months": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လများ"
+          }
+        }
+      }
+    },
+    "Years": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နှစ်များ"
+          }
+        }
+      }
+    },
+    "Show more": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုမိုပြရန်"
+          }
+        }
+      }
+    },
+    "Top-ups %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ငွေထည့်ခြင်း %@"
+          }
+        }
+      }
+    },
+    "Timezone": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အချိန်ဇုန်"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "my": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ရက်"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Your role": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အခန်းကဏ္ဍ"
+          }
+        }
+      }
+    },
+    "Space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်ထောင်စု"
+          }
+        }
+      }
+    },
+    "Leave %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ မှ ထွက်မလား။"
+          }
+        }
+      }
+    },
+    "Leave space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်ထောင်စုမှ ထွက်ရန်"
+          }
+        }
+      }
+    },
+    "You will lose access to this space. You can join again with a new invite.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအိမ်ထောင်စုကို မဝင်နိုင်တော့ပါ။ ဖိတ်ကြားလင့်ခ်အသစ်ဖြင့် ပြန်ဝင်နိုင်သည်။"
+          }
+        }
+      }
+    },
+    "Delete space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်ထောင်စု ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Nothing stops you from deleting this space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအိမ်ထောင်စုကို ဖျက်ရန် အတားအဆီး မရှိပါ။"
+          }
+        }
+      }
+    },
+    "Before you delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မဖျက်မီ"
+          }
+        }
+      }
+    },
+    "Type the space name to confirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အတည်ပြုရန် အိမ်ထောင်စုအမည် ရိုက်ပါ"
+          }
+        }
+      }
+    },
+    "Someone added or changed something in the last 15 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လွန်ခဲ့သော ရက် ၁၅ အတွင်း တစ်စုံတစ်ဦးက ထည့်သွင်း သို့မဟုတ် ပြောင်းလဲခဲ့သည်။"
+          }
+        }
+      }
+    },
+    "Something else stops this space from being deleted. Try again later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအကြောင်းတစ်ခုကြောင့် ဤအိမ်ထောင်စုကို ဖျက်၍မရပါ။ နောက်မှ ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "This space cannot be deleted yet. Check the reasons on the delete screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအိမ်ထောင်စုကို မဖျက်နိုင်သေးပါ။ ဖျက်ရန်စာမျက်နှာရှိ အကြောင်းရင်းများကို စစ်ပါ။"
+          }
+        }
+      }
+    },
+    "The owner cannot leave. Transfer ownership to another member first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်သည် မထွက်နိုင်ပါ။ အခြားအဖွဲ့ဝင်ထံ ပိုင်ဆိုင်မှု အရင်လွှဲပါ။"
+          }
+        }
+      }
+    },
+    "Period": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကာလ"
+          }
+        }
+      }
+    },
+    "No days to show for this filter. Try a different period.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤစစ်ထုတ်မှုအတွက် ပြစရာရက် မရှိပါ။ ကာလကွဲပြားစွာ ရွေးကြည့်ပါ။"
+          }
+        }
+      }
+    },
+    "The fund still owes someone money they paid from their own pocket.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကိုယ်ပိုင်ပိုက်ဆံဖြင့် ပေးထားသူကို ရန်ပုံငွေက ပြန်ပေးစရာ ကျန်သေးသည်။"
+          }
+        }
+      }
+    },
+    "The fund still holds money. Hand it back to members first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရန်ပုံငွေထဲတွင် ငွေကျန်သေးသည်။ အဖွဲ့ဝင်များထံ အရင်ပြန်ပေးပါ။"
+          }
+        }
+      }
+    },
+    "A filter only changes what you see here. The balance above stays the same.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤစစ်ထုတ်မှုသည် ဤနေရာတွင် မြင်ရသည့်အရာကိုသာ ပြောင်းသည်။ အထက်ပါ လက်ကျန်ငွေ မပြောင်းပါ။"
+          }
+        }
+      }
+    },
+    "By month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လအလိုက်"
+          }
+        }
+      }
+    },
+    "By week": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်သတ္တပတ်အလိုက်"
+          }
+        }
+      }
+    },
+    "By year": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နှစ်အလိုက်"
+          }
+        }
+      }
+    },
+    "Collected so far": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခုအထိ ကောက်ခံငွေ"
+          }
+        }
+      }
+    },
+    "Cost for each person this month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤလအတွက် တစ်ဦးချင်း ကုန်ကျစရိတ်"
+          }
+        }
+      }
+    },
+    "Dates": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်စွဲများ"
+          }
+        }
+      }
+    },
+    "Everyone's credit and what anyone owes are forgiven. The balance and each person's paid in and cost start again from zero.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း၏ ကျန်ငွေနှင့် ပေးရန်ကျန်ငွေကို ခွင့်လွှတ်သည်။ လက်ကျန်ငွေ၊ တစ်ဦးချင်း ထည့်ငွေနှင့် ကုန်ကျစရိတ်တို့ သုညမှ ပြန်စသည်။"
+          }
+        }
+      }
+    },
+    "Group by": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အုပ်စုခွဲပုံ"
+          }
+        }
+      }
+    },
+    "Last 3 months": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လွန်ခဲ့သော ၃ လ"
+          }
+        }
+      }
+    },
+    "Last month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးခဲ့သောလ"
+          }
+        }
+      }
+    },
+    "Nothing is deleted. Older entries stay in History, but can no longer be changed. A reset cannot be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဘာမျှ မဖျက်ပါ။ အရင် မှတ်တမ်းများသည် မှတ်တမ်းမှတ်ရာတွင် ရှိနေသော်လည်း ပြင်၍မရတော့ပါ။ ပြန်စခြင်းကို နောက်ပြန်ဆုတ်၍ မရပါ။"
+          }
+        }
+      }
+    },
+    "Nothing to show for these dates. Try a different range.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲများအတွက် ပြစရာ မရှိပါ။ အခြားကာလ ရွေးကြည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Pick up to %lld days at a time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တစ်ကြိမ်လျှင် အများဆုံး %lld ရက်အထိ ရွေးနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "Reset balance": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လက်ကျန်ငွေ ပြန်စရန်"
+          }
+        }
+      }
+    },
+    "Resetting": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြန်စနေသည်"
+          }
+        }
+      }
+    },
+    "Right now": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ယခု"
+          }
+        }
+      }
+    },
+    "Spent %@ of %@ collected": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကောက်ခံငွေ %2$@ အနက် %1$@ သုံးပြီး"
+          }
+        }
+      }
+    },
+    "Starts the balance again from zero, for example after everyone has settled up in cash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း ငွေသားရှင်းပြီးနောက်ကဲ့သို့ လက်ကျန်ငွေကို သုညမှ ပြန်စသည်။"
+          }
+        }
+      }
+    },
+    "This day is too old to change. You can edit this month and last month.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေ့သည် ပြင်ရန် ကြာလွန်းပြီ။ ဤလနှင့် ပြီးခဲ့သောလကို ပြင်နိုင်သည်။"
+          }
+        }
+      }
+    },
+    "This is what the balance shows today. It is saved in History with the date of the reset.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤသည်မှာ ယနေ့ လက်ကျန်ငွေ ပြသချက်ဖြစ်ပြီး ပြန်စသည့်ရက်နှင့်အတူ မှတ်တမ်းတွင် သိမ်းထားမည်။"
+          }
+        }
+      }
+    },
+    "This month": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤလ"
+          }
+        }
+      }
+    },
+    "This year": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနှစ်"
+          }
+        }
+      }
+    },
+    "Topped up": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထည့်ငွေ"
+          }
+        }
+      }
+    },
+    "Total for these dates": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲများ စုစုပေါင်း"
+          }
+        }
+      }
+    },
+    "Type %@ exactly to reset the balance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လက်ကျန်ငွေ ပြန်စရန် %@ ကို တိတိကျကျ ရိုက်ထည့်ပါ။"
+          }
+        }
+      }
+    },
+    "Weeks run Monday to Sunday. A week that spans two months is split by date when you group by month.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရက်သတ္တပတ်သည် တနင်္လာမှ တနင်္ဂနွေအထိ ဖြစ်သည်။ လနှစ်လကြား ကျသော ရက်သတ္တပတ်ကို လအလိုက်ခွဲလျှင် ရက်စွဲအလိုက် ခွဲသည်။"
+          }
+        }
+      }
+    },
+    "Your cost adds up each month's spending split by the days each person was present, since the last reset. Someone absent for a day does not pay for that day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်ကုန်ကျစရိတ်သည် နောက်ဆုံး ပြန်စပြီးကတည်းက လစဉ်သုံးငွေကို တစ်ဦးချင်း ရှိခဲ့သည့် ရက်အလိုက် ခွဲထားသည့် ပေါင်းလဒ်ဖြစ်သည်။ ရှိမနေသည့်ရက်အတွက် မပေးရပါ။"
+          }
+        }
+      }
+    },
+    "%@: spent %@, topped up %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: သုံးငွေ %2$@၊ ထည့်ငွေ %3$@"
+          }
+        }
+      }
+    },
+    "Balance restarted on %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လက်ကျန်ငွေကို %@ တွင် ပြန်စခဲ့သည်"
+          }
+        }
+      }
+    },
+    "Note": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှတ်ချက်"
+          }
+        }
+      }
+    },
+    "That date is too old to change. You can edit this month and last month, and nothing before the last reset.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲသည် ပြင်ရန် ကြာလွန်းပြီ။ ဤလနှင့် ပြီးခဲ့သောလကို ပြင်နိုင်ပြီး နောက်ဆုံး ပြန်စမှုမတိုင်မီကို မပြင်နိုင်ပါ။"
+          }
+        }
+      }
+    },
+    "That date is in the future. Pick today or an earlier day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤရက်စွဲသည် အနာဂတ်ဖြစ်သည်။ ယနေ့ သို့မဟုတ် အစောပိုင်းနေ့ကို ရွေးပါ။"
+          }
+        }
+      }
+    },
+    "Someone still owes money to the fund.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ရန်ပုံငွေသို့ ပေးရန်ကျန်သူ ရှိသေးသည်။"
+          }
+        }
+      }
+    },
+    "Spent": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သုံးငွေ"
+          }
+        }
+      }
+    },
+    "No members to show for this month. Pull back and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤလအတွက် ပြရန် အဖွဲ့ဝင် မရှိပါ။ နောက်သို့ပြန်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "%lld of %lld approved": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld ဦးအနက် %1$lld ဦး ခွင့်ပြုပြီး"
+          }
+        }
+      }
+    },
+    "%lld waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ခု စောင့်နေသည်"
+          }
+        }
+      }
+    },
+    "Approve": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခွင့်ပြုရန်"
+          }
+        }
+      }
+    },
+    "Approved": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခွင့်ပြုပြီး"
+          }
+        }
+      }
+    },
+    "Reject": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပယ်ချရန်"
+          }
+        }
+      }
+    },
+    "Rejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပယ်ချပြီး"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပယ်ဖျက်ပြီး"
+          }
+        }
+      }
+    },
+    "Expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သက်တမ်းကုန်ပြီး"
+          }
+        }
+      }
+    },
+    "Cancel request": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပယ်ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Ask to remove %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန် တောင်းဆိုမည်"
+          }
+        }
+      }
+    },
+    "Asked by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုသူ %@"
+          }
+        }
+      }
+    },
+    "Choose the new owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်သစ်ကို ရွေးပါ"
+          }
+        }
+      }
+    },
+    "Delete this space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေရာကို ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Ends %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ တွင် ပြီးဆုံးမည်"
+          }
+        }
+      }
+    },
+    "Every other member must approve within 7 days. If they all do, the space leaves everyone's list and is erased after 30 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအဖွဲ့ဝင်အားလုံး ၇ ရက်အတွင်း ခွင့်ပြုရမည်။ အားလုံးခွင့်ပြုလျှင် ဤနေရာသည် လူတိုင်း၏စာရင်းမှ ပျောက်ပြီး ၃၀ ရက်အကြာတွင် ဖျက်ပစ်မည်။"
+          }
+        }
+      }
+    },
+    "Finished": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးဆုံးပြီး"
+          }
+        }
+      }
+    },
+    "Lower my role": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်၏အခန်းကဏ္ဍ လျှော့ရန်"
+          }
+        }
+      }
+    },
+    "Make %@ the owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ပိုင်ရှင်ဖြစ်စေရန်"
+          }
+        }
+      }
+    },
+    "No requests. When someone asks to remove a member, delete the space or hand over ownership, it appears here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု မရှိပါ။ အဖွဲ့ဝင်ဖယ်ရှားရန်၊ နေရာဖျက်ရန် သို့မဟုတ် ပိုင်ရှင်လွှဲရန် တောင်းဆိုလျှင် ဤနေရာတွင် ပေါ်လာမည်။"
+          }
+        }
+      }
+    },
+    "Nobody is removed right away. More than half of the other members must approve in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ချက်ချင်း မည်သူမျှ မဖယ်ရှားပါ။ အခြားအဖွဲ့ဝင် တစ်ဝက်ထက်ပိုများများက တောင်းဆိုမှုများတွင် ခွင့်ပြုရမည်။"
+          }
+        }
+      }
+    },
+    "Rename space": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေရာအမည် ပြောင်းရန်"
+          }
+        }
+      }
+    },
+    "Request sent. Members approve it in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီး။ အဖွဲ့ဝင်များက တောင်းဆိုမှုများတွင် ခွင့်ပြုရမည်။"
+          }
+        }
+      }
+    },
+    "Request sent. Other members vote in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီး။ အခြားအဖွဲ့ဝင်များက တောင်းဆိုမှုများတွင် မဲပေးမည်။"
+          }
+        }
+      }
+    },
+    "Request sent. The new owner accepts it in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီး။ ပိုင်ရှင်သစ်က တောင်းဆိုမှုများတွင် လက်ခံရမည်။"
+          }
+        }
+      }
+    },
+    "Requests": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှုများ"
+          }
+        }
+      }
+    },
+    "Send deletion request": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖျက်ရန် တောင်းဆိုမှု ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Send request": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ရန်"
+          }
+        }
+      }
+    },
+    "Sending": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပို့နေသည်"
+          }
+        }
+      }
+    },
+    "Tap a member to change their role or ask to remove them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်ကို နှိပ်ပြီး အခန်းကဏ္ဍ ပြောင်းနိုင်သည် သို့မဟုတ် ဖယ်ရှားရန် တောင်းဆိုနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "The other members get a request to vote on. If it passes, %@ loses access to the space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခြားအဖွဲ့ဝင်များက မဲပေးရန် တောင်းဆိုမှု ရမည်။ အတည်ပြုခံရလျှင် %@ သည် ဤနေရာကို မသုံးနိုင်တော့ပါ။"
+          }
+        }
+      }
+    },
+    "There is nobody else in this space yet. Invite someone first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေရာတွင် အခြားသူ မရှိသေးပါ။ အရင်ဆုံး တစ်ယောက်ကို ဖိတ်ပါ။"
+          }
+        }
+      }
+    },
+    "They must accept. After that they control the space and you become an Editor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သူတို့ လက်ခံရမည်။ ထို့နောက် သူတို့ ထိန်းချုပ်ပြီး သင်သည် တည်းဖြတ်သူ ဖြစ်လာမည်။"
+          }
+        }
+      }
+    },
+    "Votes on removing a member, deleting the space or handing over ownership.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်ဖယ်ရှားခြင်း၊ နေရာဖျက်ခြင်း သို့မဟုတ် ပိုင်ရှင်လွှဲခြင်းအတွက် မဲများ။"
+          }
+        }
+      }
+    },
+    "Waiting for your vote": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်မဲကို စောင့်နေသည်"
+          }
+        }
+      }
+    },
+    "You approved": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင် ခွင့်ပြုခဲ့သည်"
+          }
+        }
+      }
+    },
+    "You rejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင် ပယ်ချခဲ့သည်"
+          }
+        }
+      }
+    },
+    "You can lower your own role at any time. Only the owner can give it back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်ကိုယ်ပိုင်အခန်းကဏ္ဍကို မည်သည့်အချိန်မဆို လျှော့နိုင်သည်။ ပိုင်ရှင်သာ ပြန်ပေးနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "You will no longer be able to add or edit expenses. Only the owner can give your role back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကုန်ကျစရိတ် ထည့်ရန် သို့မဟုတ် ပြင်ရန် မရတော့ပါ။ ပိုင်ရှင်သာ သင့်အခန်းကဏ္ဍကို ပြန်ပေးနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန်"
+          }
+        }
+      }
+    },
+    "The owner's role cannot be lowered. To hand over the space, transfer ownership first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်၏အခန်းကဏ္ဍကို မလျှော့နိုင်ပါ။ နေရာကို လွှဲရန် ပိုင်ရှင်ပြောင်းလွှဲခြင်းကို အရင်လုပ်ပါ။"
+          }
+        }
+      }
+    },
+    "This member is the owner. Ownership only moves by a transfer the new owner accepts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဖွဲ့ဝင်သည် ပိုင်ရှင်ဖြစ်သည်။ ပိုင်ရှင်သစ်က လက်ခံသော လွှဲပြောင်းမှုဖြင့်သာ ပိုင်ရှင်ပြောင်းနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "The owner's role cannot be changed. To hand over the space, transfer ownership instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်၏အခန်းကဏ္ဍကို မပြောင်းနိုင်ပါ။ နေရာကို လွှဲရန် ပိုင်ရှင်ပြောင်းလွှဲခြင်းကို အသုံးပြုပါ။"
+          }
+        }
+      }
+    },
+    "There is already an open request for this. Find it in Requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအတွက် ဖွင့်ထားသော တောင်းဆိုမှု ရှိပြီးသား ဖြစ်သည်။ တောင်းဆိုမှုများတွင် ရှာပါ။"
+          }
+        }
+      }
+    },
+    "This request has already ended. Pull down to refresh the list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤတောင်းဆိုမှု ပြီးဆုံးပြီ။ စာရင်းကို အောက်ဆွဲ၍ ပြန်လည်ရယူပါ။"
+          }
+        }
+      }
+    },
+    "You have already voted on this request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤတောင်းဆိုမှုအတွက် သင် မဲပေးပြီးပြီ။"
+          }
+        }
+      }
+    },
+    "You cannot vote on this request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤတောင်းဆိုမှုတွင် သင် မဲမပေးနိုင်ပါ။"
+          }
+        }
+      }
+    },
+    "We could not find that member. Pull down to refresh the list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ထိုအဖွဲ့ဝင်ကို ရှာမတွေ့ပါ။ စာရင်းကို အောက်ဆွဲ၍ ပြန်လည်ရယူပါ။"
+          }
+        }
+      }
+    },
+    "Transfer ownership": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်ပြောင်းလွှဲရန်"
+          }
+        }
+      }
+    },
+    "Open": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖွင့်ထားသည်"
+          }
+        }
+      }
+    },
+    "Send a request to remove %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန် တောင်းဆိုမှု ပို့မလား။"
+          }
+        }
+      }
+    },
+    "Transfer ownership to %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်အဖြစ်ကို %@ သို့ လွှဲမလား။"
+          }
+        }
+      }
+    },
+    "Remove a member": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်တစ်ဦးကို ဖယ်ရှားရန်"
+          }
+        }
+      }
+    },
+    "Make a member the owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်တစ်ဦးကို ပိုင်ရှင်ဖြစ်စေရန်"
+          }
+        }
+      }
+    },
+    "If everyone approves, the space is deleted after 30 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လူတိုင်း ခွင့်ပြုလျှင် ဤနေရာကို ၃၀ ရက်အကြာတွင် ဖျက်မည်။"
+          }
+        }
+      }
+    },
+    "If enough members approve, this member loses access to the space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်လုံလောက်စွာ ခွင့်ပြုလျှင် ဤအဖွဲ့ဝင်သည် ဤနေရာကို မသုံးနိုင်တော့ပါ။"
+          }
+        }
+      }
+    },
+    "Approve deleting this space?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤနေရာကို ဖျက်ရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "Approve removing %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖယ်ရှားရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "Approve removing this member?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဖွဲ့ဝင်ကို ဖယ်ရှားရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "Everyone in the space sees the new name. Up to %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေရာထဲရှိ လူတိုင်း နာမည်သစ်ကို မြင်ရမည်။ စာလုံး %lld လုံးအထိ။"
+          }
+        }
+      }
+    },
+    "This member is no longer in the space. Go back to the member list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအဖွဲ့ဝင်သည် ဤနေရာတွင် မရှိတော့ပါ။ အဖွဲ့ဝင်စာရင်းသို့ ပြန်သွားပါ။"
+          }
+        }
+      }
+    },
+    "You are the only member, so nobody needs to approve. The space leaves your list and is erased after 30 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်တစ်ဦးတည်းသာ အဖွဲ့ဝင်ဖြစ်သောကြောင့် မည်သူ့ခွင့်ပြုချက်မျှ မလိုပါ။ ဤနေရာသည် သင့်စာရင်းမှ ပျောက်ပြီး ၃၀ ရက်အကြာတွင် ဖျက်ပစ်မည်။"
+          }
+        }
+      }
+    },
+    "Send a request to delete %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖျက်ရန် တောင်းဆိုမှု ပို့မလား။"
+          }
+        }
+      }
+    },
+    "Sort by": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စီရန်"
+          }
+        }
+      }
+    },
+    "Latest joined": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆုံးဝင်ရောက်ထားသည့်"
+          }
+        }
+      }
+    },
+    "Oldest joined": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အစောဆုံးဝင်ရောက်ထားသည့်"
+          }
+        }
+      }
+    },
+    "Name, A to Z": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အမည်အလိုက်"
+          }
+        }
+      }
+    },
+    "Sort": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စီစဉ်ရန်"
+          }
+        }
+      }
+    },
+    "Activity": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လုပ်ဆောင်ချက်များ"
+          }
+        }
+      }
+    },
+    "Nothing has happened in this Space yet. Adding expenses, top-ups and changes to members will show up here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအိမ်ထောင်စုတွင် မည်သည့်လုပ်ဆောင်ချက်မျှ မရှိသေးပါ။ အသုံးစရိတ်ထည့်ခြင်း၊ ငွေထည့်ခြင်းနှင့် အဖွဲ့ဝင်ပြောင်းလဲမှုများ ဤနေရာတွင် ပေါ်လာပါမည်။"
+          }
+        }
+      }
+    },
+    "Shows who did what and when, for the last 12 months. Amounts and notes are not shown here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လွန်ခဲ့သော ၁၂ လအတွင်း မည်သူက ဘာကို မည်သည့်အချိန်က လုပ်ခဲ့သည်ကို ပြသည်။ ပမာဏနှင့် မှတ်ချက်များကို ဤနေရာတွင် မပြပါ။"
+          }
+        }
+      }
+    },
+    "Expense added": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ် ထည့်ထားသည်"
+          }
+        }
+      }
+    },
+    "Expense restored": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ် ပြန်ယူထားသည်"
+          }
+        }
+      }
+    },
+    "Top-up recorded": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ငွေထည့်ခြင်း မှတ်တမ်းတင်ထားသည်"
+          }
+        }
+      }
+    },
+    "Attendance changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တက်ရောက်မှု ပြောင်းထားသည်"
+          }
+        }
+      }
+    },
+    "Space renamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်ထောင်စုအမည် ပြောင်းထားသည်"
+          }
+        }
+      }
+    },
+    "Ownership transferred": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိုင်ရှင်ပြောင်းလွှဲထားသည်"
+          }
+        }
+      }
+    },
+    "Member joined": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင် ဝင်ရောက်လာသည်"
+          }
+        }
+      }
+    },
+    "Member left": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင် ထွက်သွားသည်"
+          }
+        }
+      }
+    },
+    "Member removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်ကို ဖယ်ရှားထားသည်"
+          }
+        }
+      }
+    },
+    "Request approved": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ခွင့်ပြုထားသည်"
+          }
+        }
+      }
+    },
+    "Request rejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ငြင်းပယ်ထားသည်"
+          }
+        }
+      }
+    },
+    "Request cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပယ်ဖျက်ထားသည်"
+          }
+        }
+      }
+    },
+    "Something was done": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လုပ်ဆောင်ချက် တစ်ခု ရှိသည်"
+          }
+        }
+      }
+    },
+    "By %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လုပ်ဆောင်သူ - %@"
+          }
+        }
+      }
+    },
+    "Open daily spend": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေ့စဉ်အသုံးစရိတ်ကို ဖွင့်ရန်"
+          }
+        }
+      }
+    },
+    "Expense changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ် ပြောင်းထားသည်"
+          }
+        }
+      }
+    },
+    "Balance reset": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လက်ကျန်ကို ပြန်စထားသည်"
+          }
+        }
+      }
+    },
+    "Role changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အခန်းကဏ္ဍ ပြောင်းထားသည်"
+          }
+        }
+      }
+    },
+    "Approval requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခွင့်ပြုချက် တောင်းထားသည်"
+          }
+        }
+      }
+    },
+    "Space created": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အိမ်ထောင်စုကို ဖန်တီးထားသည်"
+          }
+        }
+      }
+    },
+    "Reader": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကြည့်ရှုသူ"
+          }
+        }
+      }
+    },
+    "Lower my role to Reader": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်ုပ်ကို ကြည့်ရှုသူသို့ လျှော့ရန်"
+          }
+        }
+      }
+    },
+    "Lower your role to Reader?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အခန်းကဏ္ဍကို ကြည့်ရှုသူသို့ လျှော့မလား။"
+          }
+        }
+      }
+    },
+    "An Editor adds and edits expenses. A Reader only reads. The change takes effect now, no approval needed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တည်းဖြတ်သူသည် ကုန်ကျစရိတ် ထည့်နိုင်၊ ပြင်နိုင်သည်။ ကြည့်ရှုသူသည် ကြည့်ရုံသာ ဖြစ်သည်။ ပြောင်းလဲမှုသည် ယခုချက်ချင်း အကျိုးသက်ရောက်ပြီး ခွင့်ပြုချက် မလိုပါ။"
+          }
+        }
+      }
+    },
+    "Nothing is paid in the app. The Owner takes cash and records it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အက်ပ်ထဲတွင် ငွေမပေးရပါ။ ပိုင်ရှင်က ငွေသားယူပြီး မှတ်သည်။"
+          }
+        }
+      }
+    },
+    "Only the Owner records the cash members hand over.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်များ ပေးသည့်ငွေသားကို ပိုင်ရှင်သာ မှတ်နိုင်သည်။"
+          }
+        }
+      }
+    },
+    "The Owner records the cash members hand over.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အဖွဲ့ဝင်များ ပေးသည့်ငွေသားကို ပိုင်ရှင်က မှတ်သည်။"
+          }
+        }
+      }
+    },
+    "You do not have permission to do that. Only the Owner records top-ups or deletes expenses, and only Editors and the Owner change expenses or attendance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်တွင် ခွင့်ပြုချက် မရှိပါ။ ငွေထည့်ခြင်း မှတ်တမ်းတင်ခြင်းနှင့် အသုံးစရိတ် ဖျက်ခြင်းကို ပိုင်ရှင်သာ လုပ်နိုင်ပြီး အသုံးစရိတ်နှင့် တက်ရောက်မှုကို တည်းဖြတ်သူနှင့် ပိုင်ရှင်သာ ပြင်နိုင်သည်။"
+          }
+        }
+      }
+    },
+    "Each month's cost is split by the days each person was present. The line under each name is their balance since the last reset. Nobody pays in the app. The Owner records cash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လစဉ် ကုန်ကျစရိတ်ကို တစ်ဦးချင်း ရှိခဲ့သည့် ရက်အလိုက် ခွဲသည်။ အမည်အောက်ရှိ စာကြောင်းသည် နောက်ဆုံး ပြန်စပြီးကတည်းက လက်ကျန်ဖြစ်သည်။ အက်ပ်ထဲတွင် ငွေမပေးရပါ။ ပိုင်ရှင်က ငွေသားကို မှတ်တမ်းတင်သည်။"
+          }
+        }
+      }
+    },
+    "You become an Editor once they accept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သူတို့ လက်ခံလျှင် သင်သည် တည်းဖြတ်သူ ဖြစ်မည်။"
+          }
+        }
+      }
+    },
+    "Each person's share of the whole month, split by the days they were present.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တစ်လလုံးအတွက် တစ်ဦးချင်း၏ ဝေစုကို ရှိခဲ့သည့်ရက်အလိုက် ခွဲထားသည်။"
+          }
+        }
+      }
+    },
+    "Delete an expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ်တစ်ခု ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Approve deleting this expense?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအသုံးစရိတ်ကို ဖျက်ရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "If you approve, the expense is deleted. The Owner can restore it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခွင့်ပြုလျှင် အသုံးစရိတ်ကို ဖျက်မည်။ ပိုင်ရှင်က ပြန်ယူနိုင်သည်။"
+          }
+        }
+      }
+    },
+    "Ask to delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖျက်ရန် တောင်းဆိုမည်"
+          }
+        }
+      }
+    },
+    "Ask to delete %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖျက်ရန် တောင်းဆိုမလား။"
+          }
+        }
+      }
+    },
+    "Another Editor or the Owner has to approve it. Nothing is deleted until they do.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တည်းဖြတ်သူ အခြားတစ်ဦး သို့မဟုတ် ပိုင်ရှင်က ခွင့်ပြုရမည်။ သူတို့ ခွင့်မပြုမချင်း ဘာမျှ မဖျက်ပါ။"
+          }
+        }
+      }
+    },
+    "Request sent. The expense is deleted once another Editor or the Owner approves it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု ပို့ပြီးပါပြီ။ တည်းဖြတ်သူ အခြားတစ်ဦး သို့မဟုတ် ပိုင်ရှင်က ခွင့်ပြုလျှင် အသုံးစရိတ်ကို ဖျက်မည်။"
+          }
+        }
+      }
+    },
+    "This expense was changed by someone else. Pull down to refresh, then ask again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအသုံးစရိတ်ကို တခြားသူက ပြောင်းလိုက်ပါပြီ။ အောက်သို့ ဆွဲချပြီး ပြန်လည်ဆန်းသစ်ကာ ထပ်တောင်းဆိုပါ။"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပိတ်မည်"
+          }
+        }
+      }
+    },
+    "%@\nAnother Editor or the Owner has to approve it. Nothing is deleted until they do.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nတည်းဖြတ်သူ အခြားတစ်ဦး သို့မဟုတ် ပိုင်ရှင်က ခွင့်ပြုရမည်။ သူတို့ ခွင့်မပြုမချင်း ဘာမျှ မဖျက်ပါ။"
+          }
+        }
+      }
+    },
+    "The request was not sent. Check your connection and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "တောင်းဆိုမှု မပို့နိုင်ပါ။ အင်တာနက်ကို စစ်ပြီး ထပ်ကြိုးစားပါ။"
+          }
+        }
+      }
+    },
+    "%@ on %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ တွင် %1$@"
+          }
+        }
+      }
+    },
+    "Approve deleting %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ကို ဖျက်ရန် ခွင့်ပြုမလား။"
           }
         }
       }
