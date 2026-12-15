@@ -25,13 +25,18 @@ final class MembershipViewModel {
 
     private let repository: any MembershipRepository
     private let onSpaceChanged: (SpaceSummary) -> Void
+    private let onExpenseDeleted: () async -> Void
     /// Stays the same across retries so a lost reply never creates two requests.
     private var pendingIDs: [String: UUID] = [:]
 
-    init(space: SpaceSummary, repository: any MembershipRepository, onSpaceChanged: @escaping (SpaceSummary) -> Void) {
+    init(
+        space: SpaceSummary, repository: any MembershipRepository, onSpaceChanged: @escaping (SpaceSummary) -> Void,
+        onExpenseDeleted: @escaping () async -> Void
+    ) {
         self.space = space
         self.repository = repository
         self.onSpaceChanged = onSpaceChanged
+        self.onExpenseDeleted = onExpenseDeleted
     }
 
     var me: SpaceMember? { members.first(where: \.isMe) }
@@ -83,7 +88,11 @@ final class MembershipViewModel {
             hasLoadedRequests = true
             if wasLoaded {
                 if ended.contains(where: { $0.type == .deleteSpace }) { isGone = true }
-                else if !ended.isEmpty { await loadMembers() }
+                else if ended.contains(where: { $0.type != .expenseDelete }) { await loadMembers() }
+            }
+            // Include the first load: an approval may have landed after opening the ledger, before seeing Requests.
+            if !isGone, ended.contains(where: { $0.type == .expenseDelete }) {
+                await onExpenseDeleted()
             }
         } catch {
             guard !Task.isCancelled else { return }
@@ -184,7 +193,7 @@ final class MembershipViewModel {
             switch request.type {
             case .removal, .ownershipTransfer: await loadMembers()
             case .deleteSpace: isGone = true
-            case .expenseDelete: break
+            case .expenseDelete: await onExpenseDeleted()
             }
         }
     }

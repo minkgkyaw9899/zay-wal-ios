@@ -87,7 +87,6 @@ struct DayView: View {
                     // The server finished it at once: show what it did, not what we expected.
                     requestState = .deleted
                     await model.load()
-                    await ledger.load()
                 } else {
                     requestState = .sent
                 }
