@@ -77,6 +77,8 @@ private struct RequestRow: View {
         } message: {
             if request.type == .deleteSpace {
                 Text("If everyone approves, the space is deleted after 30 days.")
+            } else if request.type == .expenseDelete {
+                Text("If you approve, the expense is deleted. The Owner can restore it.")
             } else {
                 Text("If enough members approve, this member loses access to the space.")
             }
@@ -85,6 +87,7 @@ private struct RequestRow: View {
 
     private var approvalTitle: Text {
         if request.type == .deleteSpace { return Text("Approve deleting this space?") }
+        if request.type == .expenseDelete { return Text("Approve deleting this expense?") }
         if let name = request.target?.displayName { return Text("Approve removing \(name)?") }
         return Text("Approve removing this member?")
     }
@@ -96,6 +99,7 @@ private struct RequestRow: View {
         case (.deleteSpace, _): Text("Delete this space")
         case (.ownershipTransfer, let name?): Text("Make \(name) the owner")
         case (.ownershipTransfer, nil): Text("Make a member the owner")
+        case (.expenseDelete, _): Text("Delete an expense")
         }
     }
 

@@ -4,6 +4,8 @@ nonisolated enum RequestType: String, Codable, Sendable {
     case removal
     case deleteSpace = "delete_space"
     case ownershipTransfer = "ownership_transfer"
+    /// An Editor asks to delete an expense. One approval from another Editor or the Owner deletes it.
+    case expenseDelete = "expense_delete"
 }
 
 nonisolated enum RequestStatus: String, Codable, Sendable {
@@ -28,6 +30,8 @@ nonisolated struct SpaceRequest: Codable, Hashable, Identifiable, Sendable {
     let requestedBy: PersonRef
     /// The member being removed or receiving ownership. nil for a space deletion.
     let target: PersonRef?
+    /// The expense an `expense_delete` request is about. nil for other types.
+    let targetExpenseId: String?
     let createdAt: String
     let expiresAt: String
     let approvals: Int

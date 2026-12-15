@@ -161,6 +161,7 @@ final class MembershipViewModel {
             switch request.type {
             case .removal, .ownershipTransfer: await loadMembers()
             case .deleteSpace: isGone = true
+            case .expenseDelete: break
             }
         }
     }

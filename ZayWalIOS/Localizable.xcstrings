@@ -4088,6 +4088,39 @@
           }
         }
       }
+    },
+    "Delete an expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသုံးစရိတ်တစ်ခု ဖျက်ရန်"
+          }
+        }
+      }
+    },
+    "Approve deleting this expense?": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအသုံးစရိတ်ကို ဖျက်ရန် ခွင့်ပြုမလား။"
+          }
+        }
+      }
+    },
+    "If you approve, the expense is deleted. The Owner can restore it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ခွင့်ပြုလျှင် အသုံးစရိတ်ကို ဖျက်မည်။ ပိုင်ရှင်က ပြန်ယူနိုင်သည်။"
+          }
+        }
+      }
     }
   }
 }

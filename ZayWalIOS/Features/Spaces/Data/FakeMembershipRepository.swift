@@ -133,6 +133,9 @@ actor FakeMembershipRepository: MembershipRepository {
             guard state.name != "Sunrise House" else { throw SpaceError.deleteBlocked }
             guard !state.requests.contains(where: { $0.type == .deleteSpace && $0.status == .open }) else { throw SpaceError.requestExists }
             if others.isEmpty { request.status = .approved; state.deleted = true }
+        case .expenseDelete:
+            // Expenses live in the ledger fake, so this fake cannot make one.
+            throw SpaceError.forbidden
         case .ownershipTransfer:
             guard me.role == .owner else { throw SpaceError.forbidden }
             guard let targetMemberID, targetMemberID != me.id, state.people.contains(where: { $0.id == targetMemberID }) else {
@@ -211,6 +214,7 @@ actor FakeMembershipRepository: MembershipRepository {
         case .removal: state.people.filter { $0.id != request.targetID }
         case .deleteSpace: state.people.filter { $0.id != request.requesterID }
         case .ownershipTransfer: state.people.filter { $0.id == request.targetID }
+        case .expenseDelete: state.people.filter { $0.id != request.requesterID && $0.role != .viewer }
         }
     }
 
@@ -219,7 +223,7 @@ actor FakeMembershipRepository: MembershipRepository {
         switch request.type {
         case .removal: return count / 2 + 1
         case .deleteSpace: return count
-        case .ownershipTransfer: return 1
+        case .ownershipTransfer, .expenseDelete: return 1
         }
     }
 
@@ -268,6 +272,14 @@ actor FakeMembershipRepository: MembershipRepository {
                 request.status = .approved
                 state.deleted = true
             }
+        case .expenseDelete:
+            // The ledger fake owns the expenses, so only the request outcome is mimicked here.
+            if request.approvers.count >= 1 {
+                request.status = .approved
+            } else if !request.rejecters.isEmpty {
+                request.status = .rejected
+                request.reason = "rejected"
+            }
         case .ownershipTransfer:
             if request.approvers.count >= 1 {
                 request.status = .approved
@@ -311,7 +323,7 @@ actor FakeMembershipRepository: MembershipRepository {
         return SpaceRequest(
             id: request.id, type: request.type, status: request.status,
             requestedBy: ref(request.requesterID) ?? PersonRef(id: request.requesterID, displayName: "?"),
-            target: ref(request.targetID), createdAt: formatter.string(from: request.created),
+            target: ref(request.targetID), targetExpenseId: nil, createdAt: formatter.string(from: request.created),
             expiresAt: formatter.string(from: request.expires), approvals: request.approvers.count,
             needed: needed(request, in: state), myVote: vote,
             canVote: request.status == .open && isVoter && request.requesterID != me,
