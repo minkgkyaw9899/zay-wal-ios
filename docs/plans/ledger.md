@@ -90,5 +90,7 @@ Spec: `zaywal-docs/features/spaces/spec.md` "Slice 4", BUSINESS_LOGIC 0.10 (docs
 - Deleting a space no longer asks to type the name. The button opens an alert that names the Space. In a space with one member nobody needs to approve (BUSINESS_LOGIC 9.2a). Reset balance still asks for the typed name.
 - Leave, transfer, lower role, removal and approve confirmations are centered alerts, not confirmation dialogs (a dialog anchored to the wrong row on large phones).
 - Request ids are kept only across a lost connection and freed after any server answer.
+- Expense-delete approvals refresh the ledger using the server's summary and member totals. Handle both a local approval and one discovered when reloading requests. Reopening the list with the same approval should not cause another refresh. Contract: `MOBILE_LEDGER_API_INTEGRATION.md` at docs commit `8b750c6`.
+- During live verification the ledger and request lists exposed a shared URL construction issue. Keep the query separate from the route path, preserving percent-encoded pagination cursors.
 - Languages: English and Burmese only (no Vietnamese).
 - Handoff prompts for the other teams: `zaywal-docs/handoff/SERVER_LEDGER_PROMPT.md`, `ANDROID_LEDGER_PROMPT.md`.

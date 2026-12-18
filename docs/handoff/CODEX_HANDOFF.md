@@ -39,8 +39,8 @@ Role rules now in code: `SpaceRole.canRecordTopUp` and `canDeleteExpense` are Ow
 
 ## 5. Open items (suggested order)
 1. **Run the app against the dev server and walk it by hand.** Set `ZAYWAL_LIVE_LEDGER=1` and the membership live flag, `ZAYWAL_API_BASE_URL=https://localhost:8443`. Check `LiveLedgerRepository` and `LiveMembershipRepository` end to end (they were written from the spec). Scenarios: L1 to L30, AL1 to AL5 in `features/ledger/spec.md` and `features/ledger/activity.md`, plus the Editor ask-to-delete and approve path with two accounts. Use `verifier`, and `ledger-reviewer` for money or permission changes, `ui-reviewer` for screens.
-2. **Activity time zone is undecided.** `activity.md` and the handoff say show `at` in the device time zone. The constitution says Space timezone. The app uses the Space timezone (`LedgerCalendar.timeLabel`). Ask the user, it is a one-line change.
-3. **Ledger does not refresh when another person approves an `expense_delete` request.** `MembershipViewModel.afterChange` does nothing for `.expenseDelete`. The Editor sees the change on the next pull to refresh.
+2. **Activity displays timestamps in the Space timezone.** The owner confirmed this on 2026-12-15. The app uses `LedgerCalendar.timeLabel` with the Space timezone.
+3. **Expense-delete approvals refresh the ledger.** The app reloads the server totals after approving on this device or finding a new approval when Requests reloads. Verified both paths against the dev server using a separate synthetic Space.
 4. **No pending marker persists.** `DayView.askedIDs` only hides Ask to delete for the current session. A server-driven marker (open request for that expense) is not shown.
 5. **Fake repositories are thin.** The fake does not simulate `version_conflict` for requests, and it never refuses an Editor top-up or delete (L12 needs the live server). `targetExpense` is nil in the fake.
 6. **Doc gaps sent to the server session** (client followed server behaviour): `GET expenses?date` omits soft-deleted expenses, and a requester approving their own request answers `403 not_a_voter`. Check the handoff for the answers.

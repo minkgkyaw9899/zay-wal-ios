@@ -19,6 +19,7 @@ final class LedgerViewModel {
 
     private let repository: any LedgerRepository
     private var membersTask: Task<Void, Never>?
+    @ObservationIgnored private var needsReloadAfterExpenseDelete = false
     /// Bumped after every successful load, so tab models refetch on pull to refresh too.
     private(set) var refreshCount = 0
     @ObservationIgnored private var dailyModel: DailyViewModel?
@@ -47,6 +48,26 @@ final class LedgerViewModel {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
+        repeat {
+            needsReloadAfterExpenseDelete = false
+            await loadSnapshot()
+            if Task.isCancelled, needsReloadAfterExpenseDelete {
+                // Leaving a view can cancel its read, but the confirmed server write still needs a refresh.
+                Task { await load() }
+                return
+            }
+        } while needsReloadAfterExpenseDelete
+    }
+
+    /// An earlier summary request may already be in flight with pre-deletion data.
+    func refreshAfterExpenseDelete() async {
+        needsReloadAfterExpenseDelete = true
+        guard !isLoading else { return }
+        // The refresh belongs to the Space, even if the Requests screen goes away.
+        await Task { await load() }.value
+    }
+
+    private func loadSnapshot() async {
         do {
             async let summary = repository.summary(spaceID: space.id, month: nil)
             async let people = repository.members(spaceID: space.id, month: nil)

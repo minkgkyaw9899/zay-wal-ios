@@ -24,8 +24,11 @@ struct SpaceDetailView: View {
         self.repository = repository
         self.onRemoved = onRemoved
         _space = State(initialValue: space)
-        _model = State(initialValue: LedgerViewModel(space: space, repository: ledger))
-        _membership = State(initialValue: MembershipViewModel(space: space, repository: membership, onSpaceChanged: onChanged))
+        let model = LedgerViewModel(space: space, repository: ledger)
+        _model = State(initialValue: model)
+        _membership = State(initialValue: MembershipViewModel(
+            space: space, repository: membership, onSpaceChanged: onChanged,
+            onExpenseDeleted: model.refreshAfterExpenseDelete))
     }
 
     var body: some View {

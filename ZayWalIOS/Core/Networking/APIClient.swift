@@ -63,7 +63,13 @@ nonisolated struct APIClient: Sendable {
     }
 
     private func perform(_ path: String, method: Method, body: Data?, accessToken: String?) async throws -> Data {
-        var request = URLRequest(url: baseURL.appending(path: path))
+        // Repositories pass relative routes with already encoded query values, such as pagination cursors.
+        guard let route = URLComponents(string: path), route.scheme == nil, route.host == nil, route.fragment == nil,
+              var components = URLComponents(url: baseURL.appending(path: route.path), resolvingAgainstBaseURL: false)
+        else { throw AuthError.network }
+        components.percentEncodedQuery = route.percentEncodedQuery
+        guard let url = components.url else { throw AuthError.network }
+        var request = URLRequest(url: url)
         request.httpMethod = method.rawValue
         request.timeoutInterval = 20
         request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
