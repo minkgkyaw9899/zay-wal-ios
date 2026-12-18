@@ -4089,6 +4089,17 @@
         }
       }
     },
+    "Deletion requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖျက်ရန် တောင်းဆိုထားသည်"
+          }
+        }
+      }
+    },
     "Delete an expense": {
       "extractionState": "manual",
       "localizations": {

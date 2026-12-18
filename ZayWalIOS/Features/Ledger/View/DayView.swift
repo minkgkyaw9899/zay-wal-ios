@@ -11,8 +11,6 @@ struct DayView: View {
     @State private var pendingRequest: Expense?
     @State private var requestState: RequestState?
     @State private var isSendingRequest = false
-    /// Expenses I already asked to delete in this session, so the action is not offered twice.
-    @State private var askedIDs: Set<String> = []
     @Environment(\.locale) private var locale
 
     private enum RequestState: Equatable {
@@ -38,8 +36,8 @@ struct DayView: View {
                     }
                 }
             }
-            .task { await model.load() }
-            .refreshable { await model.load() }
+            .task { await loadDay() }
+            .refreshable { await loadDay() }
             .sheet(item: $editor) { editor in
                 ExpenseEditorView(model: editor) { model.saved($0) }
             }
@@ -75,14 +73,28 @@ struct DayView: View {
             }
     }
 
+    private func loadDay() async {
+        let knownFinishedIDs = Set(membership.finished.map(\.id))
+        async let requests: Void = membership.loadRequests()
+        await model.load()
+        await requests
+        guard !Task.isCancelled else { return }
+        let visibleIDs = Set(model.expenses.map(\.id))
+        if membership.finished.contains(where: {
+            $0.type == .expenseDelete && $0.status == .approved && !knownFinishedIDs.contains($0.id) &&
+                ($0.targetExpenseId.map(visibleIDs.contains) ?? false)
+        }) {
+            await model.load()
+        }
+    }
+
     private func sendDeleteRequest(for expense: Expense) {
-        guard !isSendingRequest else { return }
+        guard !isSendingRequest, !membership.pendingExpenseDeleteIDs.contains(expense.id) else { return }
         isSendingRequest = true
         membership.clearError()
         Task {
             defer { isSendingRequest = false }
             if await membership.requestExpenseDelete(expense) {
-                askedIDs.insert(expense.id)
                 if membership.lastCreated?.status == .approved {
                     // The server finished it at once: show what it did, not what we expected.
                     requestState = .deleted
@@ -94,6 +106,7 @@ struct DayView: View {
                 requestState = .failed(membership.error)
                 // Someone changed the expense first: reload so the next ask uses the latest version.
                 if membership.error == .versionConflict { await model.load() }
+                if membership.error == .requestExists { await loadDay() }
             }
         }
     }
@@ -245,24 +258,36 @@ struct DayView: View {
     }
 
     @ViewBuilder private func row(_ expense: Expense) -> some View {
-        let currency = ledger.space.currency
+        let isDeletionRequested = membership.pendingExpenseDeleteIDs.contains(expense.id)
         if canEdit {
             Button { editor = ledger.makeEditor(mode: .edit(expense)) } label: {
-                ExpenseRow(expense: expense, currency: currency)
+                expenseLabel(expense, isDeletionRequested: isDeletionRequested)
             }
             .foregroundStyle(Token.textPrimary)
             .swipeActions {
                 if ledger.canDeleteExpense {
                     Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = expense }
-                } else if ledger.canRequestExpenseDelete, !askedIDs.contains(expense.id) {
+                } else if ledger.canRequestExpenseDelete, !isDeletionRequested {
                     Button("Ask to delete", systemImage: "hand.raised") { pendingRequest = expense }
                         .tint(Token.primary)
                         .disabled(isSendingRequest)
                 }
             }
         } else {
-            ExpenseRow(expense: expense, currency: currency)
+            expenseLabel(expense, isDeletionRequested: isDeletionRequested)
         }
+    }
+
+    private func expenseLabel(_ expense: Expense, isDeletionRequested: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            ExpenseRow(expense: expense, currency: ledger.space.currency)
+            if isDeletionRequested {
+                Text("Deletion requested")
+                    .font(.footnote)
+                    .foregroundStyle(Token.textSecondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private func errorBanner(_ error: LedgerError) -> some View {
