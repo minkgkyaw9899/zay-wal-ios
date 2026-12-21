@@ -28,6 +28,9 @@ final class MembershipViewModel {
     private let onExpenseDeleted: () async -> Void
     /// Stays the same across retries so a lost reply never creates two requests.
     private var pendingIDs: [String: UUID] = [:]
+    @ObservationIgnored private var requestsRevision = 0
+    // A capped response can omit known open requests. Index them by request ID until the server closes them.
+    private var pendingExpenseDeleteTargets: [String: String] = [:]
 
     init(
         space: SpaceSummary, repository: any MembershipRepository, onSpaceChanged: @escaping (SpaceSummary) -> Void,
@@ -42,6 +45,9 @@ final class MembershipViewModel {
     var me: SpaceMember? { members.first(where: \.isMe) }
     /// Open requests that need my vote now.
     var waitingOnMe: [SpaceRequest] { open.filter { $0.canVote && $0.myVote == .none } }
+    var pendingExpenseDeleteIDs: Set<String> {
+        Set(pendingExpenseDeleteTargets.values)
+    }
     var canStartRemoval: Bool { space.role != .viewer }
 
     func member(_ id: String) -> SpaceMember? { members.first { $0.id == id } }
@@ -75,15 +81,22 @@ final class MembershipViewModel {
     }
 
     func loadRequests() async {
+        requestsRevision += 1
+        let revision = requestsRevision
         do {
             async let openList = repository.requests(space: space, open: true)
             async let closedList = repository.requests(space: space, open: false)
             let (newOpen, newFinished) = try await (openList, closedList)
+            guard !Task.isCancelled, revision == requestsRevision else { return }
             // A request that ended since the last look may have changed the members or my own role.
             let known = Set(finished.map(\.id))
             let ended = newFinished.filter { $0.status == .approved && !known.contains($0.id) }
             let wasLoaded = hasLoadedRequests
-            (open, finished) = (newOpen, newFinished)
+            // The two reads can straddle a vote. Prefer the terminal status in that case.
+            let closedIDs = Set(newFinished.map(\.id))
+            (open, finished) = (newOpen.filter { !closedIDs.contains($0.id) }, newFinished)
+            if newOpen.count < 200 { pendingExpenseDeleteTargets.removeAll() }
+            for request in open + finished { updatePendingExpenseDelete(request) }
             requestsError = nil
             hasLoadedRequests = true
             if wasLoaded {
@@ -96,6 +109,7 @@ final class MembershipViewModel {
             }
         } catch {
             guard !Task.isCancelled else { return }
+            guard revision == requestsRevision else { return }
             note(error, into: \.requestsError)
         }
     }
@@ -186,6 +200,9 @@ final class MembershipViewModel {
 
     /// Show the server's new request, and refresh what an approved request may have changed.
     private func afterChange(_ request: SpaceRequest) async {
+        // A list read started before this reply must not replace the request with stale state.
+        requestsRevision += 1
+        updatePendingExpenseDelete(request)
         open.removeAll { $0.id == request.id }
         finished.removeAll { $0.id == request.id }
         if request.isOpen { open.insert(request, at: 0) } else { finished.insert(request, at: 0) }
@@ -196,6 +213,11 @@ final class MembershipViewModel {
             case .expenseDelete: await onExpenseDeleted()
             }
         }
+    }
+
+    private func updatePendingExpenseDelete(_ request: SpaceRequest) {
+        guard request.type == .expenseDelete else { return }
+        pendingExpenseDeleteTargets[request.id] = request.isOpen ? request.targetExpenseId : nil
     }
 
     /// My own role may change by a transfer or a self downgrade. Tell the screen and Home.
